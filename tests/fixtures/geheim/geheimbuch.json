@@ -1,0 +1,18 @@
+{
+  "id": "geheimbuch",
+  "title": "Das Geheimbuch",
+  "subtitle": "Test",
+  "emblem": "star",
+  "order": 6,
+  "start": "1",
+  "hero": {
+    "hp": 5
+  },
+  "pages": {
+    "1": {
+      "title": "Leer",
+      "text": "Hier steht nichts.",
+      "ending": "neutral"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "testbuch", "title": "Das Testbuch", "subtitle": "Prüfung in sechs Seiten",
+  "cover_color": "#335577", "emblem": "star", "sealed": false, "order": 1,
+  "start": "1", "death_page": "9",
+  "hero": {"name": "Prüfling", "hp": 10, "attributes": {"staerke": 2, "geschick": 1, "verstand": 0}, "items": ["Seil"]},
+  "pages": {
+    "1": {"title": "Die Weggabelung", "illustration": "path",
+      "text": "„Öffne die Augen“, flüstert eine Stimme. Du stehst an einer Weggabelung. Übermütige Krähen ärgern einen Fuchs, während süßer Nebel über die Straße zieht.\n\nLinks liegt der Wald, rechts führt ein Pfad am Fluss entlang.",
+      "choices": [
+        {"text": "Links in den Wald", "to": "2"},
+        {"text": "Rechts den Pfad entlang", "to": "3"},
+        {"text": "Den Fels hinaufklettern", "effects": {"set_flags": ["geklettert"]},
+          "check": {"attribute": "staerke", "dc": 13, "success": "5", "failure": "4"}},
+        {"text": "Die Truhe aufschließen", "to": "5", "requires": {"item": "Schlüssel"}}
+      ]},
+    "2": {"title": "Der Wald", "illustration": "forest", "text": "Dornen reißen an dir. Im Moos liegt ein Schlüssel.",
+      "effects": {"hp": -3, "add_items": ["Schlüssel"], "remove_items": ["Seil"], "set_flags": ["im_wald"], "attributes": {"verstand": 1}},
+      "choices": [{"text": "Zurück zur Gabelung", "to": "1"}, {"text": "In die Schlucht springen", "to": "4"}]},
+    "3": {"title": "Der Pfad", "illustration": "path", "text": "Eine Quelle heilt dich.",
+      "effects": {"hp": 50}, "choices": [
+        {"text": "Zurück", "to": "1"},
+        {"text": "Blut opfern", "to": "5", "effects": {"hp": -99}}]},
+    "4": {"title": "Der Sturz", "illustration": "cave", "text": "Du fällst sehr tief.", "effects": {"hp": -99},
+      "choices": [{"text": "Weiterkriechen", "to": "5"}]},
+    "5": {"title": "Der Schatz", "illustration": "treasure", "text": "Gold, so weit das Auge reicht.", "ending": "victory"},
+    "9": {"title": "Das Ende", "illustration": "death", "text": "Dunkelheit umfängt dich.", "ending": "death"}
+  }
+}

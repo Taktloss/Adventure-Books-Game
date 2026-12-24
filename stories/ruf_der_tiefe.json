@@ -1,0 +1,1017 @@
+{
+  "id": "ruf_der_tiefe",
+  "title": "Der Ruf der Tiefe",
+  "subtitle": "Ein Albtraum in 36 Seiten",
+  "cover_color": "#1a2a20",
+  "emblem": "deep",
+  "sealed": false,
+  "order": 4,
+  "start": "1",
+  "death_page": "32",
+  "madness_page": "33",
+  "mad_at": 6,
+  "mood": "deep",
+  "aftermath": "wet",
+  "hero": {
+    "name": "Spurensucher",
+    "hp": 10,
+    "sanity": 8,
+    "attributes": {
+      "staerke": 2,
+      "geschick": 2,
+      "wissen": 2
+    },
+    "items": [
+      "Marits Brief",
+      "Sturmlaterne"
+    ]
+  },
+  "pages": {
+    "1": {
+      "title": "Ankunft in Tangmoor",
+      "sound": "meer",
+      "text": "Der Bus hält nur, weil du darum bittest. Der Fahrer sieht dich nicht an, als er die Tür öffnet. „Morgen fährt keiner“, sagt er. „Übermorgen auch nicht.“\n\nDann stehst du allein im Nebel. Es riecht nach Tang und kaltem Rauch. In deiner Tasche steckt der letzte Brief deiner Schwester Marit, nur zwei Sätze lang: „Komm nicht. Und wenn du doch kommst, dann schlaf hier nicht ein.“\n\nVor dir liegt das Dorf. In einem einzigen Fenster brennt Licht. Der Leuchtturm draußen auf der Klippe ist dunkel.",
+      "choices": [
+        {
+          "text": "Zum erleuchteten Fenster gehen",
+          "to": "2"
+        },
+        {
+          "text": "Zum Hafen hinuntersteigen",
+          "to": "3"
+        },
+        {
+          "text": "Den Klippenweg zum Leuchtturm nehmen",
+          "to": "4"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Dreh um. Bitte. M."
+        },
+        {
+          "text": "Du bist spät dran. M.",
+          "again": true
+        }
+      ],
+      "again": {
+        "any": "Der Bus hält nur, weil du darum bittest. Der Fahrer sieht dich diesmal an. „Sie schon wieder“, sagt er.\n\nDann stehst du allein im Nebel. Es riecht nach Tang und kaltem Rauch. In deiner Tasche steckt der letzte Brief deiner Schwester Marit: „Komm nicht. Und wenn du doch kommst, dann schlaf hier nicht ein.“ Das Papier ist an den Falten schon ganz weich.\n\nVor dir liegt das Dorf. In einem einzigen Fenster brennt Licht. Der Leuchtturm draußen auf der Klippe ist dunkel.",
+        "26": "Der Bus hält nur, weil du darum bittest. Der Fahrer sieht dich diesmal an. „Sie haben Ihr Licht unbeaufsichtigt gelassen“, sagt er.\n\nDann stehst du allein im Nebel. Es riecht nach Tang und kaltem Rauch. In deiner Tasche steckt der letzte Brief deiner Schwester Marit: „Komm nicht. Und wenn du doch kommst, dann schlaf hier nicht ein.“ An deinen Fingern klebt Lampenöl.\n\nVor dir liegt das Dorf. In einem einzigen Fenster brennt Licht. Der Leuchtturm draußen auf der Klippe ist dunkel. Das ist deine Schuld.",
+        "31": "Der Bus hält nur, weil du darum bittest. Der Fahrer sieht dich diesmal an. „Sie sehen aus, als hätten Sie lange geschlafen“, sagt er.\n\nDann stehst du allein im Nebel. Es riecht nach Tang und kaltem Rauch. In deiner Tasche steckt der letzte Brief deiner Schwester Marit: „Komm nicht. Und wenn du doch kommst, dann schlaf hier nicht ein.“ Jemand hat darunter geschrieben: „Danke.“\n\nVor dir liegt das Dorf. In einem einzigen Fenster brennt Licht. Du hast das alles schon einmal geträumt. Nur war der Leuchtturm da nicht dunkel.",
+        "32": "Der Bus hält nur, weil du darum bittest. Der Fahrer sieht dich diesmal an. „Diesmal nicht ins Wasser“, sagt er.\n\nDann stehst du allein im Nebel. Es riecht nach Tang und kaltem Rauch. In deiner Tasche steckt der letzte Brief deiner Schwester Marit: „Komm nicht. Und wenn du doch kommst, dann schlaf hier nicht ein.“ Der Brief ist nass.\n\nVor dir liegt das Dorf. In einem einzigen Fenster brennt Licht. Der Leuchtturm draußen auf der Klippe ist dunkel. Du hustest und schmeckst Salz.",
+        "33": "Der Bus hält nur, weil du darum bittest. Der Fahrer sieht dich diesmal an. „Willkommen zu Hause“, sagt er.\n\nDann stehst du allein im Nebel. Es riecht nach Tang und kaltem Rauch. In deiner Tasche steckt der letzte Brief deiner Schwester Marit: „Komm nicht. Und wenn du doch kommst, dann schlaf hier nicht ein.“ Du liest nur noch das letzte Wort.\n\nVor dir liegt das Dorf. In einem einzigen Fenster brennt Licht. Der Leuchtturm auf der Klippe ist dunkel. Dahinter stehen Türme, die gestern noch nicht da waren.",
+        "34": "Der Bus hält nur, weil du darum bittest. Der Fahrer sieht dich diesmal an. „Tangmoor gibt es nicht mehr. Steigen Sie trotzdem aus?“, sagt er.\n\nDann stehst du allein im Nebel. Es riecht nach Tang und kaltem Rauch. In deiner Tasche steckt der letzte Brief deiner Schwester Marit: „Komm nicht. Und wenn du doch kommst, dann schlaf hier nicht ein.“ Marit wohnt bei dir. Wer hat dir dann geschrieben?\n\nVor dir liegt das Dorf. In einem einzigen Fenster brennt Licht. Der Leuchtturm auf der Klippe ist dunkel, dabei liegt die Klippe seit Wochen im Meer.",
+        "35": "Der Bus hält nur, weil du darum bittest. Der Fahrer sieht dich diesmal an. „Alles in Ordnung mit Ihrem Spiegelbild?“, sagt er.\n\nDann stehst du allein im Nebel. Es riecht nach Tang und kaltem Rauch. In deiner Tasche steckt der letzte Brief deiner Schwester Marit: „Komm nicht. Und wenn du doch kommst, dann schlaf hier nicht ein.“ Du hast sie doch gerettet. Warum ist der Brief von heute?\n\nVor dir liegt das Dorf. In einem einzigen Fenster brennt Licht. Der Leuchtturm draußen auf der Klippe ist dunkel.",
+        "36": "Der Bus hält nur, weil du darum bittest. Der Fahrer sieht dich diesmal an. „Ihre Schwester lässt grüßen“, sagt er.\n\nDann stehst du allein im Nebel. Es riecht nach Tang und kaltem Rauch. In deiner Tasche steckt der letzte Brief deiner Schwester Marit: „Komm nicht. Und wenn du doch kommst, dann schlaf hier nicht ein.“ Die Tinte ist noch feucht.\n\nVor dir liegt das Dorf. In einem einzigen Fenster brennt Licht. Der Leuchtturm draußen auf der Klippe ist dunkel. Von dort unten hört man jemanden weinen."
+      },
+      "illustration": "fishing_village"
+    },
+    "2": {
+      "title": "Zum trockenen Anker",
+      "sound": "taverne",
+      "text": "Das Licht gehört zu einem Gasthaus. Ein Dutzend Gäste sitzt vor vollen Gläsern, und keiner trinkt. „Da bist du ja“, sagt die Wirtin. Sie nennt dich beim Namen. Du hast ihn ihr nicht verraten.\n\nAls du nach Marit fragst, lächelt sie. „Ein liebes Mädchen. So müde.“\n\nDu siehst zu Boden, um ihrem Blick auszuweichen. Es hat seit Tagen nicht geregnet. Trotzdem steht unter jedem Stuhl eine kleine Pfütze.",
+      "choices": [
+        {
+          "text": "Der Wirtin die Wahrheit entlocken",
+          "check": {
+            "attribute": "wissen",
+            "dc": 11,
+            "success": "5",
+            "failure": "6"
+          }
+        },
+        {
+          "text": "Ein Zimmer für die Nacht nehmen",
+          "to": "7"
+        },
+        {
+          "text": "Lieber zum Hafen gehen",
+          "to": "3"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Trink hier nichts!"
+        }
+      ],
+      "again": {
+        "any": "Das Licht gehört zu einem Gasthaus. Ein Dutzend Gäste sitzt vor vollen Gläsern, und keiner trinkt. „Da bist du ja“, sagt die Wirtin. „Dein Stuhl ist noch warm.“ Du warst noch nie hier. Oder?\n\nAls du nach Marit fragst, lächelt sie. „Ein liebes Mädchen. So müde.“\n\nDu siehst zu Boden, um ihrem Blick auszuweichen. Es hat seit Tagen nicht geregnet. Trotzdem steht unter jedem Stuhl eine kleine Pfütze."
+      },
+      "shifts": [
+        {
+          "from": "„Ein liebes Mädchen. So müde.“",
+          "to": "„Ein liebes Mädchen. So nass.“"
+        }
+      ],
+      "illustration": "inn"
+    },
+    "3": {
+      "title": "Der Hafen",
+      "sound": "meer",
+      "text": "Kein Boot liegt im Wasser. Man hat sie alle auf den Kies gezogen, umgedreht und mit langen Nägeln am Boden festgeschlagen, als könnten sie von allein davonfahren.\n\nZwischen den Rümpfen sitzt ein alter Mann und knüpft ein Netz. Die Maschen sind so eng, dass kein Wasser hindurchpasst. Er sieht nicht auf.\n\nUnter einem der Boote lugt ein Stück roter Wolle hervor. Marit hatte einen roten Schal.",
+      "choices": [
+        {
+          "text": "Den alten Mann ansprechen",
+          "to": "8"
+        },
+        {
+          "text": "Unter das Boot mit der roten Wolle kriechen",
+          "check": {
+            "attribute": "geschick",
+            "dc": 11,
+            "success": "9",
+            "failure": "10"
+          }
+        },
+        {
+          "text": "Weiter zum Leuchtturm gehen",
+          "to": "4"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Enno lügt nicht."
+        },
+        {
+          "text": "Enno lügt.",
+          "sanity_max": 6
+        }
+      ],
+      "again": {
+        "any": "Kein Boot liegt im Wasser. Man hat sie alle auf den Kies gezogen, umgedreht und mit langen Nägeln am Boden festgeschlagen, als könnten sie von allein davonfahren.\n\nZwischen den Rümpfen sitzt ein alter Mann und knüpft ein Netz. Die Maschen sind so eng, dass kein Wasser hindurchpasst. „Du fragst mich gleich nach der Lampe“, sagt er, ohne aufzusehen. „Wie beim letzten Mal.“\n\nUnter einem der Boote lugt ein Stück roter Wolle hervor. Marit hatte einen roten Schal."
+      },
+      "illustration": "harbor"
+    },
+    "4": {
+      "title": "Der blinde Turm",
+      "sound": "meer",
+      "text": "Der Leuchtturm ragt aus dem Nebel wie ein Finger, der zum Schweigen mahnt. Die Tür ist von außen verriegelt, mit drei Schlössern, und alle drei sind neu. Seine Lampe ist erloschen.\n\nDu legst ein Ohr an das Holz. Dahinter hörst du das Meer. Es klingt nicht, als läge es hinter dem Turm. Es klingt, als läge es darunter.\n\nEin schmales Fenster steht offen, hoch über dir. Im Westen versinkt der letzte Streifen Tag.",
+      "mad_text": "Der Leuchtturm ragt aus dem Nebel wie ein Finger. Er zeigt auf dich. Drei Schlösser hängen an der Tür, und du weißt, wie sich ihre Schlüssel im Mund anfühlen.\n\nDu legst ein Ohr an das Holz. Dahinter atmet das Meer, langsam ein, langsam aus. Nach einer Weile merkst du, dass du im selben Takt atmest.\n\nHoch über dir steht ein Fenster offen. Im Westen macht der Tag die Augen zu.",
+      "choices": [
+        {
+          "text": "Die Schlösser aufschließen",
+          "to": "14",
+          "requires": {
+            "item": "Turmschlüssel"
+          }
+        },
+        {
+          "text": "Zum Fenster hinaufklettern",
+          "check": {
+            "attribute": "geschick",
+            "dc": 13,
+            "success": "14",
+            "failure": "15"
+          }
+        },
+        {
+          "text": "Vor der Dunkelheit ins Gasthaus umkehren",
+          "to": "7"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Oben Licht. Unten ich."
+        },
+        {
+          "text": "Unten Licht. Oben niemand.",
+          "sanity_max": 6
+        }
+      ],
+      "shifts": [
+        {
+          "from": "Seine Lampe ist erloschen.",
+          "to": "Seine Lampe ist geschlossen."
+        }
+      ],
+      "illustration": "lighthouse"
+    },
+    "5": {
+      "title": "Marits Zimmer",
+      "sound": "still",
+      "text": "„Sie hat gesagt, dass du kommst“, flüstert die Wirtin, und für einen Moment sind ihre Augen klar. Hastig drückt sie dir einen Schlüssel in die Hand. „Oben, das letzte Zimmer. Bitte beeil dich. Ich bin gleich wieder müde.“\n\nMarits Bett ist unberührt. An den Wänden hängen Zeichnungen, hunderte, und alle zeigen dasselbe: einen Turm, der auf dem Kopf steht und in die Tiefe leuchtet.\n\nUnter der Matratze liegt ihr Tagebuch. Die Seiten sind vom Salz gewellt.",
+      "effects": {
+        "add_items": [
+          "Marits Tagebuch"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Das Tagebuch lesen",
+          "to": "11"
+        },
+        {
+          "text": "Es ungelesen einstecken und die Nacht abwarten",
+          "to": "7"
+        },
+        {
+          "text": "Mit dem Buch zum Leuchtturm laufen",
+          "to": "4"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Nicht die letzte Seite lesen!"
+        }
+      ],
+      "illustration": "bedroom"
+    },
+    "6": {
+      "title": "Alle auf einmal",
+      "sound": "taverne",
+      "text": "„Schlaf erst einmal“, sagt die Wirtin. „Alle schlafen erst einmal.“\n\nDa heben die Gäste ihre Gläser. Alle zugleich, mit derselben Bewegung, wie Spiegelbilder. Sie trinken nicht. Sie halten sich das Glas ans Ohr und lauschen.\n\nDu beugst dich über das Glas, das vor dir steht. Es ist Meerwasser. Ganz leise ruft darin jemand deinen Namen.",
+      "effects": {
+        "sanity": -1
+      },
+      "choices": [
+        {
+          "text": "Trotzdem ein Zimmer nehmen",
+          "to": "7"
+        },
+        {
+          "text": "Hinaus an die Luft, zum Hafen",
+          "to": "3"
+        }
+      ],
+      "illustration": "inn"
+    },
+    "7": {
+      "title": "Schlaf nicht ein",
+      "sound": "still",
+      "text": "Das Zimmer ist sauber und kalt. Jemand hat das Bett aufgeschlagen und ein Glas Wasser danebengestellt. Du kippst es aus dem Fenster.\n\nStunde um Stunde sitzt du auf dem harten Stuhl. Das Rauschen der Brandung kriecht durch die Wände, immer gleich, wie eine Hand, die dir übers Haar streicht.\n\n„Schlaf hier nicht ein“, hat Marit geschrieben. Deine Lider sind schwer wie nasse Segel.",
+      "mad_text": "Das Zimmer ist sauber und kalt. Jemand hat das Bett aufgeschlagen. Du weißt nicht mehr, ob du es selbst gewesen bist.\n\nStunde um Stunde sitzt du auf dem harten Stuhl. In der Brandung sind Worte. Du verstehst schon fast die Hälfte.\n\n„Schlaf hier ein“, hat Marit geschrieben. Stand da nicht noch ein Wort? Du liest den Brief wieder und wieder. Da stand nie ein anderes Wort.",
+      "choices": [
+        {
+          "text": "Mit aller Kraft wach bleiben",
+          "check": {
+            "attribute": "staerke",
+            "dc": 12,
+            "success": "12",
+            "failure": "13"
+          }
+        },
+        {
+          "text": "Salz auf die Zunge streuen",
+          "to": "12",
+          "requires": {
+            "item": "Beutel Salz"
+          }
+        },
+        {
+          "text": "Nur kurz die Augen schließen",
+          "to": "13"
+        },
+        {
+          "text": "Morgen früh den Bus nehmen",
+          "phantom": true,
+          "phantom_text": "Es fährt kein Bus."
+        }
+      ],
+      "notes": [
+        {
+          "text": "Bleib wach!",
+          "sanity_min": 7
+        },
+        {
+          "text": "Schlaf ruhig. M.",
+          "sanity_max": 6
+        }
+      ],
+      "shifts": [
+        {
+          "from": "Du liest den Brief wieder und wieder.",
+          "to": "Der Brief liest dich wieder und wieder."
+        }
+      ],
+      "illustration": "bedroom"
+    },
+    "8": {
+      "title": "Was Enno weiß",
+      "sound": "meer",
+      "text": "Der Alte heißt Enno. „Alle dreiunddreißig Jahre“, sagt er, „wird das Dorf müde. Dann träumen wir alle dasselbe. Und wer lange genug träumt, der geht.“ Er nickt zum Wasser hin.\n\n„Die Lampe da oben war nie für die Schiffe. Sie scheint nach unten. Damit es liegen bleibt.“ Was „es“ ist, sagt er nicht.\n\nEr drückt dir einen Beutel in die Hand. „Salz aus trockenem Stein. Nicht von hier. Das mag es nicht.“",
+      "effects": {
+        "add_items": [
+          "Beutel Salz"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Zum Leuchtturm gehen",
+          "to": "4"
+        },
+        {
+          "text": "Im Gasthaus auf die Nacht warten",
+          "to": "7"
+        }
+      ],
+      "mad_text": "Der Alte heißt Enno. „Alle dreiunddreißig Jahre“, sagt er, „wird das Dorf wach.“ Du bist sicher, dass er das gesagt hat. Er sieht dich an, als hätte er etwas anderes gesagt.\n\n„Die Lampe da oben war nie für die Schiffe.“ Sein Mund bewegt sich noch, als die Worte schon vorbei sind.\n\nEr drückt dir einen Beutel in die Hand. „Salz. Das mag es nicht.“ Es brennt auf deiner Haut. Du magst es auch nicht.",
+      "illustration": "harbor"
+    },
+    "9": {
+      "title": "Der rote Schal",
+      "sound": "meer",
+      "text": "Du zwängst dich unter den Rumpf. Der Schal ist um die Ruderbank geknotet, mit dem Knoten, den ihr als Kinder erfunden habt. Nur ihr beide könnt ihn lösen.\n\nEin Bund mit drei Schlüsseln fällt dir entgegen. Sie sind neu, und an jedem klebt Wachs von einer Kerze.\n\nInnen im Holz hat Marit etwas eingeritzt: „Wenn ich es vergesse, erinnere du dich. Oben Licht. Unten ich.“",
+      "effects": {
+        "add_items": [
+          "Turmschlüssel"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Mit den Schlüsseln zum Leuchtturm",
+          "to": "4"
+        },
+        {
+          "text": "Den alten Mann danach fragen",
+          "to": "8"
+        },
+        {
+          "text": "Es wird dunkel. Zurück ins Gasthaus",
+          "to": "7"
+        }
+      ],
+      "illustration": "harbor"
+    },
+    "10": {
+      "title": "Klopfen",
+      "sound": "meer",
+      "text": "Du bist halb unter dem Rumpf, als das Boot sich senkt. Es wird nicht schwerer. Es drückt. Ein Nagel reißt dir den Arm auf, und du bekommst kaum noch Luft.\n\nDann klopft es. Dreimal, dicht neben deinem Kopf, von der anderen Seite des Bodens.\n\nAls du dich endlich freigestrampelt hast, liegt das Boot da wie zuvor. Der rote Wollfaden ist fort. Der Alte mit dem Netz hat die ganze Zeit zugesehen. „Und?“, fragt er. „Hast du geantwortet?“",
+      "effects": {
+        "hp": -2,
+        "sanity": -1
+      },
+      "choices": [
+        {
+          "text": "Dich zu ihm setzen",
+          "to": "8"
+        },
+        {
+          "text": "Zurück ins Gasthaus, ins Licht",
+          "to": "7"
+        }
+      ],
+      "mad_text": "Du bist halb unter dem Rumpf, als das Boot sich senkt, behutsam, wie eine Decke. Ein Nagel reißt dir den Arm auf. Es tut nicht weh. Es müsste wehtun.\n\nDann klopft es. Dreimal, dicht neben deinem Kopf. Du klopfst dreimal zurück, bevor du nachdenken kannst.\n\nAls du wieder im Freien stehst, sieht der Alte mit dem Netz dich lange an. „Ach, Kind“, sagt er nur.",
+      "illustration": "harbor"
+    },
+    "11": {
+      "title": "Das Tagebuch",
+      "sound": "still",
+      "text": "„Tag 9. Ich habe wieder von der Stadt geträumt. Jemand schläft darin.“ – „Tag 14. Nicht in der Stadt. Die Stadt IST der Schlafende.“\n\n„Tag 20. Solange einer von uns für ihn träumt, wacht er nicht auf. Früher nahmen sie dafür Fremde. Ich habe mich freiwillig gemeldet. Bitte sei nicht böse.“\n\nAuf der letzten Seite steht nur ein Wort, und du liest es, ehe du dich abwenden kannst. Es ist kein Wort. Es ist ein Geräusch, und jetzt ist es in dir.",
+      "effects": {
+        "sanity": -2,
+        "set_flags": [
+          "kennt_das_wort"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Sofort zum Leuchtturm laufen",
+          "to": "4"
+        },
+        {
+          "text": "Dich im Zimmer einschließen",
+          "to": "7"
+        }
+      ],
+      "illustration": "diary"
+    },
+    "12": {
+      "title": "Der Zug",
+      "sound": "meer",
+      "text": "Um drei Uhr öffnen sich in ganz Tangmoor die Türen. Alle zugleich.\n\nSie kommen im Nachthemd, barfuß, mit offenen Augen, die nichts sehen. Die Wirtin. Die Gäste. Ein kleines Mädchen, das eine Puppe an einem Bein hinter sich herzieht. Niemand spricht. Ihre Schritte fallen im Takt der Brandung.\n\nDer Zug bewegt sich zum Strand hinunter. Auf der Klippe steht die Tür des Leuchtturms jetzt weit offen.",
+      "mad_text": "Um drei Uhr öffnen sich in ganz Tangmoor die Türen. Auch deine. Du hast sie nicht angefasst.\n\nSie kommen im Nachthemd, barfuß, und wie schön sie gehen! Die Wirtin. Die Gäste. Ein kleines Mädchen mit einer Puppe. In der Mitte haben sie eine Lücke gelassen. Sie ist genau so breit wie du.\n\nDer Zug bewegt sich zum Strand hinunter. Deine Füße sind schon nass. Auf der Klippe steht die Tür des Leuchtturms weit offen.",
+      "choices": [
+        {
+          "text": "Dem Zug zum Strand folgen",
+          "to": "16"
+        },
+        {
+          "text": "Das Mädchen festhalten",
+          "check": {
+            "attribute": "staerke",
+            "dc": 12,
+            "success": "18",
+            "failure": "19"
+          }
+        },
+        {
+          "text": "Zum offenen Leuchtturm rennen",
+          "to": "17"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Zähl sie. Einer ist zu viel."
+        }
+      ],
+      "shifts": [
+        {
+          "from": "Ein kleines Mädchen, das eine Puppe an einem Bein hinter sich herzieht.",
+          "to": "Eine kleine Puppe, die ein Mädchen an einem Bein hinter sich herzieht."
+        }
+      ],
+      "illustration": "procession"
+    },
+    "13": {
+      "title": "Der Traum, den alle träumen",
+      "text": "Du gehst durch eine Stadt unter dem Meer. Ihre Türme sind zu hoch, und ihre Winkel stimmen nicht. Jede Straße führt abwärts, auch wenn du umkehrst.\n\nAlle Fenster sind dunkel, und doch wirst du angesehen.\n\nAm Ende der längsten Straße steht Marit in ihrem roten Schal. Sie bewegt die Lippen. Kein Laut erreicht dich, aber du siehst, was sie ruft: Wach auf.",
+      "effects": {
+        "sanity": -2
+      },
+      "choices": [
+        {
+          "text": "Dich an ihre Stimme erinnern und zu ihr gehen",
+          "check": {
+            "attribute": "wissen",
+            "dc": 12,
+            "success": "20",
+            "failure": "21"
+          }
+        },
+        {
+          "text": "Dir auf die Zunge beißen und aufwachen",
+          "to": "12",
+          "effects": {
+            "hp": -1
+          }
+        }
+      ],
+      "mad_text": "Du gehst durch die Stadt unter dem Meer. Du kennst den Weg. An der dritten Ecke links hast du als Kind gewohnt.\n\nAlle Fenster sind dunkel, damit die Überraschung nicht verdorben wird.\n\nAm Ende der längsten Straße steht eine Fremde mit einem roten Schal. Sie bewegt die Lippen. Du siehst genau, was sie ruft: Schlaf weiter.",
+      "illustration": "sunken_city"
+    },
+    "14": {
+      "title": "Im Leuchtturm",
+      "sound": "wind",
+      "text": "Innen ist der Turm größer, als er sein dürfte. Eine eiserne Treppe windet sich nach oben zur Lampe. Eine zweite, aus Stein und viel älter, führt hinab.\n\nAuf dem Tisch des Wärters liegt das Dienstbuch. Der letzte Eintrag ist drei Wochen alt: „Öl reicht. Hände reichen nicht mehr. Bin so müde.“\n\nWährend du liest, wird es draußen Nacht. Von unten dringt ein Atemzug herauf. Er dauert fast eine Minute.",
+      "mad_text": "Innen ist der Turm größer, als er sein dürfte. Natürlich. Du bist ja auch größer geworden. Eine Treppe führt hinauf, eine hinab, und wenn du blinzelst, tauschen sie die Plätze.\n\nIm Dienstbuch steht auf jeder Zeile dein Name, in deiner Schrift. Der letzte Eintrag ist von morgen.\n\nVon unten dringt ein Atemzug herauf. Er dauert fast eine Minute. Du hältst so lange die Luft an, aus Höflichkeit.",
+      "choices": [
+        {
+          "text": "Hinauf zur Lampe steigen",
+          "to": "22"
+        },
+        {
+          "text": "Die alten Stufen hinabgehen",
+          "to": "23"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Das ist nicht meine Schrift.",
+          "sanity_max": 6
+        }
+      ],
+      "shifts": [
+        {
+          "from": "Er dauert fast eine Minute.",
+          "to": "Er dauert, seit du hier bist."
+        }
+      ],
+      "illustration": "tower_stairs"
+    },
+    "15": {
+      "title": "Der Sturz",
+      "sound": "meer",
+      "text": "Fast hast du den Sims erreicht. Da legt sich von innen eine Hand auf deine Finger, nass und beinahe zärtlich, und löst sie einen nach dem anderen vom Stein.\n\nDu schlägst hart auf. Neben dir zerspringt die Sturmlaterne, und das Öl versickert zwischen den Steinen.\n\nAls du wieder Luft bekommst, ist das Fenster leer. Unten aber steht die Tür einen Spalt offen. Alle drei Schlösser liegen ordentlich nebeneinander auf der Schwelle.",
+      "effects": {
+        "hp": -3,
+        "sanity": -1,
+        "remove_items": [
+          "Sturmlaterne"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Durch die offene Tür treten",
+          "to": "14"
+        },
+        {
+          "text": "Ins Dorf zurückhumpeln",
+          "to": "7"
+        }
+      ],
+      "mad_text": "Fast hast du den Sims erreicht. Da legt sich von innen eine Hand auf deine. Es ist deine eigene. Sie löst deine Finger vom Stein, einen nach dem anderen.\n\nDu schlägst hart auf. Die Sturmlaterne zerspringt, und du bist erleichtert. Sie war viel zu hell.\n\nOben am Fenster winkst du dir zu. Dann steht unten die Tür offen.",
+      "illustration": "lighthouse"
+    },
+    "16": {
+      "title": "Am Strand",
+      "sound": "meer",
+      "text": "Das Meer hat sich zurückgezogen, weiter, als es jemals sollte. Wo sonst Wellen brechen, liegt nackter Schlick, und mitten darin beginnt eine Treppe. Jede ihrer Stufen ist so hoch wie ein Mensch.\n\nDie Dorfbewohner stehen bis zu den Knöcheln im Schlick und summen. Es ist ein Wiegenlied. Du kennst es. Eure Mutter hat es gesungen.\n\nWeit draußen hebt sich der Horizont und senkt sich wieder.",
+      "mad_text": "Das Meer hat Platz gemacht. Wie freundlich. Mitten im Schlick beginnt eine Treppe, und ihre Stufen haben jetzt genau die richtige Höhe.\n\nDie anderen stehen bis zu den Knöcheln im Schlick und summen. Eure Mutter hat dieses Lied gesungen. Sie steht ganz vorn. Du weißt, dass sie seit Jahren tot ist. Es macht nichts.\n\nWeit draußen hebt sich der Horizont. Er schläft unruhig.",
+      "choices": [
+        {
+          "text": "Einen Kreis aus Salz um sie streuen",
+          "to": "25",
+          "requires": {
+            "item": "Beutel Salz"
+          }
+        },
+        {
+          "text": "Die Treppe im Watt hinabsteigen",
+          "to": "24"
+        },
+        {
+          "text": "Zum Leuchtturm hinaufrennen",
+          "to": "17"
+        },
+        {
+          "text": "Mitsummen. Nur einmal.",
+          "to": "33",
+          "requires": {
+            "sanity_max": 4
+          }
+        }
+      ],
+      "notes": [
+        {
+          "text": "Nicht mitsummen!",
+          "sanity_min": 5
+        },
+        {
+          "text": "Es ist doch nur ein Lied.",
+          "sanity_max": 4
+        }
+      ],
+      "shifts": [
+        {
+          "from": "Du kennst es. Eure Mutter hat es gesungen.",
+          "to": "Du summst es. Seit einer Weile schon."
+        }
+      ],
+      "illustration": "beach"
+    },
+    "17": {
+      "title": "Der Turm bei Nacht",
+      "sound": "wind",
+      "text": "Die drei Schlösser liegen auf der Schwelle, ordentlich nebeneinander. Drinnen läuft Wasser die Stufen herab. Dann siehst du genauer hin. Es läuft sie hinauf.\n\nEine eiserne Treppe führt nach oben zur erloschenen Lampe. Eine zweite, aus uraltem Stein, führt in die Tiefe.\n\nAus der Tiefe dringt ein Summen herauf, als sänge der Stein. Es wird lauter. Viel Zeit bleibt dir nicht.",
+      "mad_text": "Drei Schlösser liegen auf der Schwelle. Eines für die Augen, eines für den Mund, eines für den Namen. Drinnen läuft das Wasser die Stufen hinauf, und das ist richtig so.\n\nEine Treppe führt nach oben, wo es dunkel ist. Eine führt nach unten, wo es noch dunkler ist und wo man auf dich wartet.\n\nDu summst. Seit wann summst du?",
+      "choices": [
+        {
+          "text": "Hinauf zur Lampe steigen",
+          "to": "22"
+        },
+        {
+          "text": "Dem Atem in die Tiefe folgen",
+          "to": "23"
+        },
+        {
+          "text": "Umkehren und alles vergessen",
+          "phantom": true,
+          "phantom_text": "Du hast es schon einmal vergessen.",
+          "requires": {
+            "sanity_max": 6
+          }
+        }
+      ],
+      "notes": [
+        {
+          "text": "Beeil dich.",
+          "sanity_min": 7
+        },
+        {
+          "text": "Lass dir Zeit.",
+          "sanity_max": 6
+        }
+      ],
+      "shifts": [
+        {
+          "from": "Viel Zeit bleibt dir nicht.",
+          "to": "Viel Zeit bleibt dir. Bleib."
+        }
+      ],
+      "illustration": "tower_stairs"
+    },
+    "18": {
+      "title": "Levke",
+      "sound": "wind",
+      "text": "Du hältst das Mädchen fest, obwohl es mit der Kraft eines Erwachsenen zieht. Du rufst, du bittest, und schließlich singst du ihm das Erste vor, was dir einfällt. Da blinzelt es.\n\n„Mir ist kalt“, sagt Levke mit ganz gewöhnlicher Kinderstimme, und nie hast du etwas Schöneres gehört.\n\nDu wickelst sie in deine Jacke und setzt sie in die warme Küche des Gasthauses. „Deine Schwester ist unter dem Turm“, sagt sie. „Sie schläft für uns alle. Aber sie weint dabei.“",
+      "effects": {
+        "sanity": 2,
+        "set_flags": [
+          "levke"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Zum Leuchtturm rennen",
+          "to": "17"
+        },
+        {
+          "text": "Erst den anderen am Strand helfen",
+          "to": "16"
+        }
+      ],
+      "illustration": "girl"
+    },
+    "19": {
+      "title": "Zu stark",
+      "sound": "meer",
+      "text": "Du greifst nach dem Arm des Mädchens. Es bleibt nicht stehen. Es wird nicht einmal langsamer. Du wirst mitgeschleift, über Kies und Muscheln, bis deine Knie bluten und deine Finger nachgeben.\n\nDa dreht es den Kopf zu dir, viel zu weit. „Du bist auch gleich dran“, sagt es mit der Stimme deiner Schwester.\n\nDann schließt sich der Zug um die Kleine, und du verlierst sie aus den Augen.",
+      "effects": {
+        "hp": -2,
+        "sanity": -1
+      },
+      "choices": [
+        {
+          "text": "Hinterher, zum Strand",
+          "to": "16"
+        },
+        {
+          "text": "Zum Leuchtturm. Dort muss es enden",
+          "to": "17"
+        }
+      ],
+      "illustration": "procession"
+    },
+    "20": {
+      "title": "Marits Stimme",
+      "text": "Du denkst an ihr Lachen, an ihr schiefes Pfeifen, an den Sommer mit dem Floß. Die Straße gibt nach, und plötzlich stehst du vor ihr.\n\n„Du Dummkopf“, sagt Marit und weint. „Ich habe doch geschrieben, du sollst nicht kommen.“ Sie nimmt deine Hände. „Hör zu. Es will nur schlafen. Mutters Lied beruhigt es. Aber du musst es rückwärts singen.“\n\nSie singt es dir vor, dreimal, bis du es kannst. Dann stößt sie dich von sich, und du wachst auf.",
+      "effects": {
+        "sanity": 2,
+        "set_flags": [
+          "lied"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Die Augen öffnen",
+          "to": "12"
+        }
+      ],
+      "mad_text": "Du denkst an ihr Lachen, und die Straße gibt nach. „Du Dummkopf“, sagt Marit und weint. „Es hat dich ja schon halb.“\n\nSie hält dein Gesicht fest, bis du wieder weißt, wo es aufhört. „Mutters Lied. Rückwärts. Sing es mir nach.“\n\nDreimal singt sie es dir vor. Beim ersten Mal hörst du nur Wasser. Beim dritten Mal hörst du sie. Dann stößt sie dich von sich, und du wachst auf.",
+      "illustration": "sunken_city"
+    },
+    "21": {
+      "title": "Das Lid",
+      "text": "Du rennst, aber Marit wird nur kleiner. Der Platz, über den du läufst, ist rund und gewölbt, Steinring um Steinring. Er ist warm.\n\nGenau in der Mitte klafft ein feiner Spalt im Pflaster. Du bleibst stehen. Dir wird klar, was so gebaut ist, Ring um Ring, mit einem Spalt in der Mitte.\n\nUnter deinen Füßen beginnt es zu zucken, wie im Traum.",
+      "effects": {
+        "sanity": -3
+      },
+      "choices": [
+        {
+          "text": "Schreien, bis du aufwachst",
+          "to": "12"
+        }
+      ],
+      "illustration": "eye"
+    },
+    "22": {
+      "title": "Die Lampe",
+      "sound": "wind",
+      "text": "Die Linse ist so groß wie eine Kutsche und vollkommen klar. Doch sie weist nicht aufs Meer hinaus. Sie ist nach unten gerichtet, in einen Schacht, der durch den ganzen Turm fällt und noch viel weiter.\n\nDer Docht ist trocken, aber der Tank ist voll. Eine einzige Flamme würde genügen.\n\nTief unten im Schacht glänzt etwas Feuchtes. Es ist rund, und es bewegt sich langsam hin und her, als suchte es etwas.",
+      "mad_text": "Die Linse ist so groß wie eine Kutsche, und in jeder ihrer Kanten steht jemand und winkt. Du winkst zurück. Sie winken nicht gleichzeitig.\n\nDer Tank ist voll, der Docht ist trocken. Licht wäre grausam. Wer wird denn gern geblendet, wenn er gerade aufwachen möchte?\n\nTief unten im Schacht glänzt es rund und feucht. Es hat dich gefunden. Es freut sich.",
+      "choices": [
+        {
+          "text": "Die Lampe mit der Sturmlaterne entzünden",
+          "to": "26",
+          "requires": {
+            "item": "Sturmlaterne"
+          }
+        },
+        {
+          "text": "Die Linse zerschlagen, damit es endet",
+          "check": {
+            "attribute": "staerke",
+            "dc": 12,
+            "success": "27",
+            "failure": "28"
+          }
+        },
+        {
+          "text": "Hinunter zum Grund des Schachts",
+          "to": "23"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Mach Licht!",
+          "sanity_min": 5
+        },
+        {
+          "text": "Bitte kein Licht.",
+          "sanity_max": 4
+        }
+      ],
+      "shifts": [
+        {
+          "from": "als suchte es etwas.",
+          "to": "als läse es etwas."
+        }
+      ],
+      "illustration": "lamp_room"
+    },
+    "23": {
+      "title": "Unter dem Turm",
+      "sound": "hoehle",
+      "text": "Die Stufen enden in einer Höhle, deren Boden das Meer ist. Im schwarzen Wasser liegt Marit. Ihr Haar treibt um sie wie Tang. Ihre Augen sind offen, und ihre Brust hebt und senkt sich mit der Flut.\n\nOder die Flut hebt und senkt sich mit ihr.\n\nHinter ihr ist keine Wand. Da ist nur etwas, das zu groß ist, um es auf einmal zu sehen. Es schläft. Noch.",
+      "mad_text": "Die Stufen enden dort, wo alles anfängt. Im Wasser liegt Marit und lächelt. Ihr Haar treibt um sie und schreibt Wörter, die du inzwischen lesen kannst.\n\nKomm, steht da. Es ist warm.\n\nHinter ihr ist keine Wand. Hinter ihr ist jemand. Du hast dein Leben lang geglaubt, du wärst allein, und dabei lag er die ganze Zeit hier und hat von dir geträumt.",
+      "effects": {
+        "sanity": -1
+      },
+      "choices": [
+        {
+          "text": "Mit Marit nach Hause fahren",
+          "phantom": true,
+          "phantom_text": "Sie ist zu Hause.",
+          "requires": {
+            "sanity_min": 4,
+            "sanity_max": 5
+          }
+        },
+        {
+          "text": "Marit wecken",
+          "to": "29"
+        },
+        {
+          "text": "Mutters Lied rückwärts singen",
+          "to": "30",
+          "requires": {
+            "flag": "lied"
+          }
+        },
+        {
+          "text": "Dich an ihrer Stelle ins Wasser legen",
+          "to": "31"
+        },
+        {
+          "text": "Hinauf zur Lampe steigen",
+          "to": "22",
+          "requires": {
+            "not_flag": "linse_kaputt"
+          }
+        },
+        {
+          "text": "Sie hat dir einen Platz freigehalten.",
+          "to": "33",
+          "requires": {
+            "sanity_max": 3
+          }
+        }
+      ],
+      "notes": [
+        {
+          "text": "Weck mich nicht."
+        }
+      ],
+      "shifts": [
+        {
+          "from": "Es schläft. Noch.",
+          "to": "Es liest. Mit."
+        }
+      ],
+      "illustration": "cavern"
+    },
+    "24": {
+      "title": "Die Treppe im Watt",
+      "text": "Stufe um Stufe lässt du dich hinab. Über dir schließt sich das Wasser wie ein Dach, und du atmest trotzdem. Du beschließt, nicht darüber nachzudenken.\n\nRings um dich steigen Türme auf, schief und endlos. Keine Flamme brennt so tief unter Wasser, und doch bleibt es hell. Das Licht kommt von unten.\n\nVor dir öffnet sich ein Tunnel im Fels, und darin leuchtet etwas Rotes. Die Strömung zerrt an dir. Sie will dich an diesem Tunnel vorbeitragen, weiter hinab.",
+      "effects": {
+        "sanity": -2,
+        "remove_items": [
+          "Sturmlaterne"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Gegen die Strömung zum Tunnel kämpfen",
+          "check": {
+            "attribute": "staerke",
+            "dc": 12,
+            "success": "23",
+            "failure": "32"
+          }
+        },
+        {
+          "text": "Umkehren, solange es noch ein Oben gibt",
+          "to": "17"
+        }
+      ],
+      "mad_text": "Stufe um Stufe steigst du hinab. Das Wasser schließt sich über dir, und zum ersten Mal seit deiner Ankunft bekommst du richtig Luft.\n\nRings um dich stehen Türme, kerzengerade. Hier unten brennt keine Flamme, und endlich kannst du sehen.\n\nVor dir öffnet sich ein Tunnel, und darin leuchtet etwas Rotes. Du hast vergessen, warum dir das wichtig war. Deine Füße wissen es noch.",
+      "illustration": "sunken_city"
+    },
+    "25": {
+      "title": "Der Salzkreis",
+      "sound": "meer",
+      "text": "Du streust das Salz um die Menschen, so schnell du kannst. Als der Kreis sich schließt, bricht das Summen ab. Einer nach dem anderen sinkt in den Sand und schläft, tief und traumlos.\n\nEnno steht plötzlich neben dir, das dichte Netz über der Schulter. „Bis zur Flut hält das“, sagt er. „Ich passe auf sie auf. Vor dreiunddreißig Jahren habe ich es nicht getan.“\n\nEr reicht dir seine brennende Laterne. „Bring sie nach oben. Nach oben, hörst du?“",
+      "effects": {
+        "sanity": 1,
+        "remove_items": [
+          "Beutel Salz"
+        ],
+        "add_items": [
+          "Sturmlaterne"
+        ],
+        "set_flags": [
+          "dorf_sicher"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Mit Ennos Licht zum Leuchtturm",
+          "to": "17"
+        }
+      ],
+      "illustration": "beach"
+    },
+    "26": {
+      "title": "Der neue Wärter",
+      "sound": "wind",
+      "text": "Die Flamme springt über, und die Linse frisst sie gierig. Ein weißer Strahl stürzt in den Schacht. Tief unten schließt sich etwas, langsam und widerwillig. In Tangmoor schrecken die Menschen aus demselben Traum hoch und wissen nicht mehr, wovon er handelte.\n\nUnter den Stufen aber atmet jemand mit der Flut. Du kennst diesen Atem. Du bist neben ihm aufgewachsen.\n\nJeden Abend steigst du nun hinauf und entzündest das Licht. Und jeden Abend liest du Marit durch den Schacht etwas vor. Manchmal lacht sie im Schlaf.",
+      "choices": [],
+      "ending": "neutral",
+      "ending_label": "Ende – Der neue Wärter",
+      "illustration": "lamp_room"
+    },
+    "27": {
+      "title": "Scherben",
+      "sound": "flut",
+      "text": "Die Linse zerspringt mit einem Ton, den du noch in den Zähnen spürst. Tausend Scherben stürzen in den Schacht. Du wartest darauf, dass sie unten aufschlagen.\n\nEs bleibt still. Dann, ganz sacht, stockt das Atmen.\n\nWas dort unten liegt, schläft nur noch halb. Der Turm neigt sich, ein kleines Stück nur, so wie man den Kopf neigt, um besser zu sehen. Aus dem Schacht steigt ein grünes Leuchten.",
+      "effects": {
+        "sanity": -3,
+        "set_flags": [
+          "linse_kaputt"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Hinunter zu Marit, bevor alles einstürzt",
+          "to": "23"
+        },
+        {
+          "text": "In das Leuchten hinabsehen",
+          "to": "33"
+        }
+      ],
+      "mad_text": "Die Linse zerspringt, und tausend kleine Gestalten hören auf zu winken. Du wartest darauf, dass die Scherben unten aufschlagen. Jemand fängt sie auf.\n\nDann stockt das Atmen. Deines auch.\n\nDer Turm neigt sich, so wie man den Kopf neigt, um besser zu sehen. Aus dem Schacht steigt ein grünes Leuchten, und es fragt schlaftrunken, wie spät es ist.",
+      "illustration": "lamp_room"
+    },
+    "28": {
+      "title": "Das Bild in der Linse",
+      "sound": "wind",
+      "text": "Du holst aus, doch das Glas ist härter als dein Schlag. Der Rückstoß wirft dich gegen das Geländer, und etwas in deiner Schulter knirscht.\n\nBenommen siehst du auf. In jeder Kante der Linse steht dein Spiegelbild. Alle halten sich die Schulter, nur eines nicht. Es legt einen Finger an die Lippen und zeigt nach unten.\n\nDie Linse hat nicht einmal einen Kratzer. Tief unter dir summt etwas. Es klingt zufrieden.",
+      "effects": {
+        "hp": -3,
+        "sanity": -1
+      },
+      "choices": [
+        {
+          "text": "Die Lampe doch lieber entzünden",
+          "to": "26",
+          "requires": {
+            "item": "Sturmlaterne"
+          }
+        },
+        {
+          "text": "Nach unten gehen, wohin es zeigt",
+          "to": "23"
+        }
+      ],
+      "mad_text": "Du holst aus, und in der Linse holen alle anderen auch aus. Sie sind schneller. Etwas in deiner Schulter knirscht.\n\nBenommen siehst du auf. Alle Spiegelbilder halten sich die Schulter, nur eines nicht. Es legt einen Finger an die Lippen und zeigt nach unten. Du nickst. Das Spiegelbild nickt nicht.\n\nDie Linse hat keinen Kratzer. Du hast jetzt einen, quer über dem Gesicht. Er blutet nicht.",
+      "illustration": "lamp_room"
+    },
+    "29": {
+      "title": "Marit erwacht",
+      "sound": "hoehle",
+      "text": "Du reißt sie hoch und rufst ihren Namen. Marit holt Luft, als wäre es ihr erster Atemzug. Dann erkennt sie dich, und auf ihrem Gesicht liegt keine Freude.\n\n„Was hast du getan?“, flüstert sie. „Jetzt träumt niemand mehr.“\n\nDas Wasser wird vollkommen glatt. Hinter ihr verschiebt sich die Dunkelheit wie jemand, der sich im Bett umdreht. Vom Turm rieselt Staub.",
+      "mad_text": "Du reißt sie hoch, und der Traum reißt mit. Marit holt Luft. Sie sieht dich an und weicht zurück. „Deine Augen“, sagt sie. „Was ist mit deinen Augen?“\n\n„Jetzt träumt niemand mehr“, flüstert sie. Du möchtest ihr sagen, dass das nicht stimmt. Dass du längst angefangen hast.\n\nDas Wasser wird glatt. Die Dunkelheit hinter ihr dreht sich um.",
+      "choices": [
+        {
+          "text": "Mit ihr hinauf und die Lampe entzünden",
+          "to": "35",
+          "requires": {
+            "item": "Sturmlaterne",
+            "not_flag": "linse_kaputt"
+          }
+        },
+        {
+          "text": "Marits Hand nehmen und fliehen",
+          "check": {
+            "attribute": "geschick",
+            "dc": 12,
+            "success": "34",
+            "failure": "32"
+          }
+        },
+        {
+          "text": "Sie ins Wasser zurücklegen",
+          "to": "36"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Ich hatte dich gebeten."
+        }
+      ],
+      "illustration": "cavern"
+    },
+    "30": {
+      "title": "Das Lied, rückwärts",
+      "sound": "hoehle",
+      "text": "Deine Stimme zittert, aber sie trägt. Die Melodie läuft rückwärts, vom Ende zum Anfang, wie Wasser, das bergauf fließt. Das Atmen in der Dunkelheit wird tiefer und ruhiger.\n\nMarit schließt die Augen und öffnet sie wieder, und nun sieht sie dich wirklich. Leise singt sie mit.\n\nZwischen den Strophen flüstert sie: „Es schläft jetzt von allein. Aber nur, solange das Lied im Stein nachklingt. Es braucht Licht, oder es braucht einen von uns.“",
+      "effects": {
+        "sanity": 1
+      },
+      "choices": [
+        {
+          "text": "Gemeinsam hinauf und die Lampe entzünden",
+          "to": "35",
+          "requires": {
+            "item": "Sturmlaterne",
+            "not_flag": "linse_kaputt"
+          }
+        },
+        {
+          "text": "Ihr sagen, dass du bleibst",
+          "to": "31"
+        },
+        {
+          "text": "Mit ihr fliehen, solange es nachklingt",
+          "check": {
+            "attribute": "geschick",
+            "dc": 9,
+            "success": "34",
+            "failure": "32"
+          }
+        }
+      ],
+      "mad_text": "Deine Stimme gehört dir nicht ganz, aber sie trägt. Die Melodie läuft rückwärts, und mit ihr läuft alles andere zurück: die Nacht, der Nebel, die Tür, der Bus. Für einen Atemzug bist du wieder du.\n\nMarit öffnet die Augen und singt leise mit.\n\n„Es schläft jetzt von allein“, flüstert sie. „Aber nur, solange das Lied im Stein nachklingt. Es braucht Licht, oder es braucht einen von uns. Bitte sag mir, dass du noch weißt, was Licht ist.“",
+      "illustration": "cavern"
+    },
+    "31": {
+      "title": "Der Platz im Wasser",
+      "sound": "hoehle",
+      "text": "Das Wasser ist nicht kalt. Marit schreit, als sie begreift, aber da hältst du ihren Traum schon in den Händen, und er ist so schwer, dass du nicht mehr aufstehen könntest.\n\n„Erzähl mir vom Floß“, bittest du sie. Sie erzählt. Irgendwann hörst du nur noch ihre Stimme und dann nur noch das Meer.\n\nDu träumst für ein ganzes Dorf. Es ist ein guter Traum, du gibst dir Mühe. Und einmal im Jahr, das spürst du genau, sitzt jemand mit einem roten Schal am Wasser und pfeift schief.",
+      "choices": [],
+      "ending": "neutral",
+      "ending_label": "Ende – Der Träumende",
+      "illustration": "cavern"
+    },
+    "32": {
+      "title": "Die Tiefe",
+      "text": "Das Meer lässt sich Zeit. Es war immer da, und es wird immer da sein. Es nimmt dich auf, wie es Flüsse aufnimmt und Regen.\n\nDas Letzte, was du siehst, ist der dunkle Turm hoch über dir. Er steht auf dem Kopf, genau wie auf Marits Zeichnungen.\n\nIn Tangmoor wird man eine Laterne ans Ufer stellen und deinen Namen vergessen. Doch Bücher sind geduldig. Irgendwann hält wieder ein Bus im Nebel, und jemand steigt aus.",
+      "choices": [],
+      "ending": "death",
+      "ending_label": "Ende – Die Tiefe",
+      "again": {
+        "any": "Das Meer lässt sich Zeit. Es war immer da, und es wird immer da sein. Es nimmt dich auf wie jemanden, der oft zu Besuch kommt.\n\nDas Letzte, was du siehst, ist der dunkle Turm hoch über dir. Er steht auf dem Kopf, genau wie auf Marits Zeichnungen.\n\nIn Tangmoor wird man eine Laterne ans Ufer stellen und deinen Namen vergessen. Doch Bücher sind geduldig. Irgendwann hält wieder ein Bus im Nebel, und jemand steigt aus."
+      },
+      "illustration": "deep_death"
+    },
+    "33": {
+      "title": "Heimkehr",
+      "sound": "still",
+      "text": "Mit einem Mal ist alles ganz einfach. Du hast die Angst gehalten wie ein schweres Paket, und nun darfst du sie absetzen.\n\nDie Türme stehen gerade. Es war immer nur die Welt, die schief war. In allen Fenstern brennt Licht, und in jedem steht jemand und kennt deinen Namen. Den richtigen. Den langen.\n\nDu hast vergessen, wen du gesucht hast. Aber jemand hält dir die Tür auf, und drinnen singen sie. Es wäre unhöflich, sie warten zu lassen. schlafhiernichtein schlafhiernicht schlafhier schlaf",
+      "choices": [],
+      "ending": "madness",
+      "ending_label": "Ende – Heimkehr",
+      "illustration": "madness"
+    },
+    "34": {
+      "title": "Der letzte Bus",
+      "sound": "regen",
+      "text": "Ihr rennt, bis die Klippe hinter euch wegbricht und das Brüllen zu einem Flüstern wird. Im Morgengrauen steht auf der Landstraße ein Bus mit offener Tür. Der Fahrer stellt keine Fragen.\n\nIn der Zeitung liest du später von einer Sturmflut. Von Tangmoor sei nichts geblieben. Marit wohnt jetzt bei dir. Sie schläft nie, und ihr sprecht nicht darüber.\n\nHeute früh hat dich der Nachbar gegrüßt, freundlich und sehr müde. Unter seinen Schuhen stand eine kleine Pfütze. Es hat seit Tagen nicht geregnet.",
+      "choices": [],
+      "ending": "neutral",
+      "ending_label": "Ende – Der letzte Bus",
+      "notes": [
+        {
+          "text": "Hast du heute geschlafen?"
+        }
+      ],
+      "shifts": [
+        {
+          "from": "Marit wohnt jetzt bei dir.",
+          "to": "Etwas wohnt jetzt bei dir."
+        }
+      ],
+      "illustration": "bus"
+    },
+    "35": {
+      "title": "Morgen in Tangmoor",
+      "sound": "meer",
+      "text": "Zu zweit haltet ihr die Laterne an den Docht. Weißes Licht stürzt in die Tiefe und fegt hinaus über die tobende See, und etwas Uraltes seufzt und legt sich wieder hin. Gegen Morgen ist nur noch das Meer zu hören, ganz gewöhnlich, mit Möwen darüber.\n\nIn Tangmoor reiben sich die Menschen den Schlaf aus den Augen. Von nun an wollen sie das Licht gemeinsam hüten, jede Nacht ein anderer. Marit lehnt sich an dich. „Ich habe Hunger“, sagt sie, und ihr lacht, bis euch die Tränen kommen.\n\nNur abends, wenn du den Schacht hinunterschaust, siehst du dein Spiegelbild. Es blinzelt immer einen Augenblick später als du.",
+      "choices": [],
+      "ending": "victory",
+      "ending_label": "Ende – Morgen in Tangmoor",
+      "shifts": [
+        {
+          "from": "Es blinzelt immer einen Augenblick später als du.",
+          "to": "Es blinzelt immer einen Augenblick früher als du."
+        }
+      ],
+      "illustration": "lighthouse_lit"
+    },
+    "36": {
+      "title": "Schlaf, Marit",
+      "sound": "hoehle",
+      "text": "„Nein“, sagt sie. „Bitte nicht noch einmal.“ Aber sie wehrt sich nicht. Vielleicht hat sie es immer gewusst. Behutsam legst du sie zurück in das schwarze Wasser und hältst ihre Hand, bis die Augen leer werden.\n\nDas Atmen beginnt von Neuem. Wer in Tangmoor im Schlaf umhergeht, kehrt um und geht nach Hause.\n\nZwei Tage später fährt doch ein Bus. Die Wirtin winkt dir nach. Du hast ein ganzes Dorf gerettet, sagst du dir. Du sagst es dir jede Nacht. Eine Antwort bekommst du nur im Traum.",
+      "choices": [],
+      "ending": "neutral",
+      "ending_label": "Ende – Schlaf, Marit",
+      "notes": [
+        {
+          "text": "Ich bin noch wach."
+        }
+      ],
+      "illustration": "cavern"
+    }
+  }
+}

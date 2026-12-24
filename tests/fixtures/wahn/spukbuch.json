@@ -1,0 +1,29 @@
+{
+  "id": "spukbuch", "title": "Das Spukbuch", "subtitle": "Prüfung der Extras", "order": 2, "mood": "deep", "aftermath": "wet",
+  "note_color": "#5a2018", "start": "1", "death_page": "8", "madness_page": "9", "mad_at": 3, "madness_text": "Alles wird laut …",
+  "hero": {"name": "Suchende", "hp": 10, "sanity": 6, "sanity_name": "Stille", "sanity_color": "#6a5a78",
+    "attributes": {"wissen": 2, "mut": 1}, "items": []},
+  "pages": {
+    "1": {"title": "Das Ufer", "illustration": "cave",
+      "text": "Das Meer liegt still. Du zählst die Wellen, eine nach der anderen. Es schläft. Noch.\n\nHinter dir knirscht der Kies.",
+      "mad_text": "Das Meer sieht dich an.",
+      "again": {"any": "Du warst schon hier.", "4": "Der Bus hat dich zurückgebracht."},
+      "shifts": [
+        {"from": "Es schläft. Noch.", "to": "Es liest. Mit."},
+        {"from": "Das Meer sieht dich an.", "to": "Das Meer hat dich angesehen, und es hat genug gesehen.", "sanity_max": 3},
+        {"from": "Hinter dir knirscht der Kies.", "to": "Hinter dir knirscht nichts.", "item": "Muschel"}],
+      "notes": [{"text": "Dreh um. Bitte."}, {"text": "Bleib wach!", "sanity_min": 4}, {"text": "Schlaf ruhig.", "sanity_max": 3},
+        {"text": "Du bist spät dran.", "again": true}],
+      "choices": [
+        {"text": "Den Bus nehmen", "phantom": true, "phantom_text": "Es fährt kein Bus. Es fuhr nie einer."},
+        {"text": "In die Tiefe blicken", "to": "2"},
+        {"text": "Alles vergessen", "phantom": true, "phantom_text": "Das hast du schon.", "requires": {"sanity_max": 3}},
+        {"text": "Umkehren", "to": "4"}
+      ]},
+    "2": {"title": "Der Blick", "illustration": "cave", "text": "Du schaust hinab.", "effects": {"sanity": -3},
+      "choices": [{"text": "Zurück", "to": "1"}, {"text": "Springen", "to": "8"}, {"text": "Lachen", "to": "9"}]},
+    "4": {"title": "Der Bus", "illustration": "path", "text": "Du steigst ein.", "ending": "neutral", "aftermath": "gold"},
+    "8": {"title": "Tod", "illustration": "death", "text": "Stille.", "ending": "death"},
+    "9": {"title": "Wahn", "illustration": "cave", "text": "Du lachst.", "ending": "madness"}
+  }
+}

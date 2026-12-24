@@ -1,0 +1,960 @@
+{
+  "id": "krone_der_toten",
+  "title": "Die Krone der Toten",
+  "subtitle": "Ein Abenteuer in 36 Seiten",
+  "cover_color": "#1f3a2e",
+  "emblem": "skull",
+  "sealed": false,
+  "order": 2,
+  "start": "1",
+  "death_page": "36",
+  "hero": {
+    "name": "Totengräber",
+    "hp": 10,
+    "attributes": {
+      "staerke": 2,
+      "mut": 1,
+      "verstand": 1
+    },
+    "items": [
+      "Spaten",
+      "Silberstück"
+    ]
+  },
+  "pages": {
+    "1": {
+      "title": "Unruhige Erde",
+      "sound": "wind",
+      "illustration": "graveyard_dusk",
+      "text": "In einer Stunde ist es dunkel. Dann stehen sie wieder auf. Jeden Abend seit dem Winter verlassen die Toten von Hallgrund ihre Gräber, steigen zur alten Königsgruft hinauf und liegen vor dem Morgen wieder da. Das Brot, das die Leute ihnen hinlegen, nehmen sie mit.\n\nDu bist der Totengräber. Du gehst die Reihen ab, den Spaten über der Schulter, um das Blatt einen Lappen gewickelt. Du magst das Geräusch nicht mehr. Überall ist die Erde aufgeworfen. Nur bei den dreiundzwanzig Bergleuten liegt sie glatt.\n\nDie Vögtin hat nach dir geschickt. Sie will die Krone aus der Gruft, noch heute Nacht. Bei Sonnenaufgang lässt sie dort alles unter Wasser setzen.",
+      "again": {
+        "any": "In einer Stunde ist es dunkel. Du kennst diese Stunde. Auch der Lappen um das Blatt deines Spatens ist noch derselbe, und du weißt noch immer, warum er dort ist.\n\nDie Toten von Hallgrund werden aufstehen, das Brot von ihren Steinen nehmen und zur alten Königsgruft hinaufsteigen, wie jede Nacht seit dem Winter. Überall ist die Erde aufgeworfen. Nur bei den dreiundzwanzig Bergleuten liegt sie glatt.\n\nDie Vögtin hat wieder nach dir geschickt. Sie will die Krone aus der Gruft. Bei Sonnenaufgang lässt sie dort alles unter Wasser setzen.",
+        "36": "In einer Stunde ist es dunkel. An deinen Schuhen klebt Gruftstaub, und du hast das Gefühl, irgendwo aus einer Reihe getreten zu sein. Man hält dir den Platz frei.\n\nUm dich liegen die Gräber von Hallgrund. Überall ist die Erde aufgeworfen, denn jeden Abend seit dem Winter steigen die Toten zur alten Königsgruft hinauf. Nur bei den dreiundzwanzig Bergleuten liegt sie glatt.\n\nDie Vögtin hat nach dir geschickt. Sie will die Krone aus der Gruft, noch heute Nacht. Bei Sonnenaufgang lässt sie dort alles unter Wasser setzen.",
+        "34": "In einer Stunde ist es dunkel. Um das Blatt deines Spatens sind zwei Lappen gewickelt. Du erinnerst dich nur an einen.\n\nJeden Abend seit dem Winter steigen die Toten von Hallgrund zur alten Königsgruft hinauf, das Grabbrot in den Händen. Heute denkst du zum ersten Mal darüber nach, für wen. Überall ist die Erde aufgeworfen. Nur bei den dreiundzwanzig Bergleuten liegt sie glatt.\n\nDie Vögtin hat nach dir geschickt. Sie will die Krone aus der Gruft, noch heute Nacht. Bei Sonnenaufgang lässt sie dort alles unter Wasser setzen."
+      },
+      "shifts": [
+        {
+          "from": "Nur bei den dreiundzwanzig Bergleuten liegt sie glatt.",
+          "to": "Nur bei den dreiundzwanzig Bergleuten klopft sie."
+        }
+      ],
+      "notes": [
+        {
+          "text": "Hör hin."
+        },
+        {
+          "text": "Hast du diesmal gehört?",
+          "again": true
+        }
+      ],
+      "choices": [
+        {
+          "text": "Zur Vögtin gehen",
+          "to": "2"
+        },
+        {
+          "text": "Bei den Bergleuten ein Grab öffnen",
+          "to": "4"
+        },
+        {
+          "text": "Im Geräteschuppen auf die Nacht warten",
+          "to": "5"
+        }
+      ]
+    },
+    "2": {
+      "title": "Im Vogtshaus",
+      "sound": "kamin",
+      "illustration": "magistrate",
+      "text": "An der Tür fehlt der Klopfer. In ganz Hallgrund hat man sie im Winter abgeschraubt, und wer irgendwo hineinwill, muss rufen. Du rufst.\n\nSabeth Rauch, die Vögtin, sitzt zwischen Grubenplänen und hat die Augen einer Frau, die schlecht schläft. „Die Krone ruft sie“, sagt sie. „Wer sie trägt, dem gehorchen die Toten. Bringt sie mir, und ich schicke sie in ihre Gräber zurück. Für immer.“\n\nSie schiebt dir den Schlüssel zur Gruft über den Tisch. „Ihr habt schon im Winter bewiesen, dass man sich auf Euch verlassen kann.“ Das Silberstück in deiner Tasche wiegt auf einmal schwer.",
+      "effects": {
+        "add_items": [
+          "Gruftschlüssel"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Mit dem Schlüssel zum Bronzetor aufbrechen",
+          "to": "6"
+        },
+        {
+          "text": "Fragen, was im Winter wirklich geschah",
+          "to": "3"
+        }
+      ]
+    },
+    "3": {
+      "title": "Neun Tage",
+      "sound": "kamin",
+      "illustration": "magistrate",
+      "text": "„Der Stollen ist eingebrochen“, sagt sie. „Dreiundzwanzig Tote, auf einen Schlag. Dahinter steht der Grubensee. Hätte ich graben lassen, wäre die Unterstadt ertrunken. Dreihundert Menschen. Ich habe neun Tage nicht geschlafen.“\n\n„Warum neun?“, fragst du.\n\nDie Feder in ihrer Hand bleibt stehen. Dann nimmt sie den Schlüssel wieder an sich. „Damals habt Ihr nicht gefragt. Das war klug von Euch.“ Auf dem Plan hinter ihr läuft eine rote Linie vom Barbaraschacht bis an die Gruft. Sie führt quer unter dem Friedhof hindurch.",
+      "effects": {
+        "remove_items": [
+          "Gruftschlüssel"
+        ],
+        "attributes": {
+          "verstand": 1
+        }
+      },
+      "choices": [
+        {
+          "text": "Zum vernagelten Barbaraschacht gehen",
+          "to": "10"
+        },
+        {
+          "text": "Auch ohne Schlüssel zum Bronzetor gehen",
+          "to": "6"
+        }
+      ]
+    },
+    "4": {
+      "title": "Zu leicht",
+      "sound": "wind",
+      "illustration": "empty_coffin",
+      "text": "Die Erde ist noch hart vom Winter. Du gräbst, bis dir der Schweiß in den Augen brennt, und die Sonne ist fort, als der Spaten auf Holz trifft.\n\nDer Deckel ist unversehrt. Niemand hat ihn von innen aufgestoßen. Du hebelst ihn auf. Kein Kissen, kein Leintuch, nur blanke Bretter, hell wie am ersten Tag. Hier hat nie jemand gelegen.\n\nDu solltest überrascht sein. Auf dem Blechschild am Deckel steht: Jette Amsel, Haspelkind, dreizehn Jahre. Du drehst es los und steckst es ein. Hinter dir, in den anderen Reihen, beginnt sich die Erde zu bewegen.",
+      "shifts": [
+        {
+          "from": "Du solltest überrascht sein.",
+          "to": "Du bist nicht überrascht."
+        }
+      ],
+      "effects": {
+        "add_items": [
+          "Blechschild"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Stehen bleiben und zusehen",
+          "to": "5"
+        },
+        {
+          "text": "Zum Barbaraschacht laufen, wo sie gestorben sein soll",
+          "to": "10"
+        }
+      ]
+    },
+    "5": {
+      "title": "Sie stehen auf",
+      "sound": "wind",
+      "illustration": "dead_rising",
+      "text": "Sie kommen ohne Hast. Eine Hand schiebt die Erde beiseite, dann die zweite, und dann sitzt jemand am Rand seines Grabes und streicht sich das Totenhemd glatt. Eine alte Frau harkt ihren Hügel, bevor sie geht.\n\nJeder bückt sich nach dem Brot auf seinem Stein. Keiner isst. Sie tragen es mit beiden Händen vor sich her, behutsam, wie etwas, das man jemandem mitbringt, und reihen sich auf dem Weg zur Gruft ein.\n\nEiner bleibt stehen und sieht zu dir herüber. Den krummen Rücken kennst du. Er hat dir das Graben beigebracht.",
+      "choices": [
+        {
+          "text": "Zu ihm gehen",
+          "to": "7"
+        },
+        {
+          "text": "Dem Zug in die Gruft folgen",
+          "to": "9"
+        }
+      ]
+    },
+    "6": {
+      "title": "Das Bronzetor",
+      "sound": "gruft",
+      "illustration": "bronze_gate",
+      "text": "Die Königsgruft liegt im Berg über der Stadt. Das Tor ist ein Gitter aus Bronze, und dahinter ist ein Bild in den Stein gehauen: König Edmar, den man den Hörenden nannte, die Krone auf dem Kopf und eine Hand hinter dem Ohr. Vor ihm stehen Menschen in einer langen Reihe. Keiner von ihnen trägt eine Waffe.\n\nAm Gitter hängt ein Türklopfer, schwer wie ein Amboss. Es ist der letzte in Hallgrund, und er ist blank gegriffen. Auf der Schwelle liegen Brotkrumen.\n\nDrinnen hörst du Schritte, sehr viele, und dann lange nichts.",
+      "choices": [
+        {
+          "text": "Das Tor aufschließen",
+          "to": "9",
+          "requires": {
+            "item": "Gruftschlüssel"
+          }
+        },
+        {
+          "text": "Den Klopfer heben und anklopfen",
+          "to": "7"
+        },
+        {
+          "text": "Zum Barbaraschacht hinübergehen",
+          "to": "10"
+        }
+      ]
+    },
+    "7": {
+      "title": "Meister Korbin",
+      "sound": "wind",
+      "illustration": "old_gravedigger",
+      "text": "„Du hältst den Spaten immer noch wie einen Besen“, sagt Meister Korbin. Er ist seit sechs Jahren tot. Du hast ihn selbst hinuntergelassen, und sein Sarg hat dir fast die Schulter ausgerenkt.\n\nEr mustert den Lappen um das Blatt. Er mustert deine Hände. Vor seinem Mund steht kein Atem in der Kälte.\n\n„Im Winter hast du dreiundzwanzig an einem Tag begraben“, sagt er. „Allein. Ich lag unten und habe mitgezählt. Sag mir nur eines, von Handwerk zu Handwerk: Wie schwer waren sie?“",
+      "again": {
+        "any": "„Du hältst den Spaten immer noch wie einen Besen“, sagt Meister Korbin. Er ist seit sechs Jahren tot, und er sieht dich an, als hättet ihr dieses Gespräch schon einmal geführt.\n\nEr mustert den Lappen um das Blatt. Vor seinem Mund steht kein Atem in der Kälte.\n\n„Dreiundzwanzig an einem Tag“, sagt er. „Allein, im Winter. Ich frage dich, sooft du herkommst. Von Handwerk zu Handwerk: Wie schwer waren sie?“"
+      },
+      "choices": [
+        {
+          "text": "„Zu leicht“, sagen",
+          "to": "8",
+          "effects": {
+            "set_flags": [
+              "ehrlich"
+            ]
+          }
+        },
+        {
+          "text": "„So schwer wie alle anderen“, sagen",
+          "to": "9",
+          "effects": {
+            "set_flags": [
+              "gelogen"
+            ]
+          }
+        },
+        {
+          "text": "Nicht antworten und weitergehen",
+          "to": "9"
+        }
+      ]
+    },
+    "8": {
+      "title": "Von Handwerk zu Handwerk",
+      "sound": "gruft",
+      "illustration": "old_gravedigger",
+      "text": "Korbin nickt lange. „Gut“, sagt er. „Das Schwerste an einem Grab ist der erste Stich.“ Er führt dich durch einen Seitengang, den einst die Steinmetze benutzt haben, tief in den Berg.\n\n„Die Krone befiehlt niemandem“, sagt er im Gehen. „Das haben sich Leute ausgedacht, die gern befehlen. Wer sie trägt, der hört uns. Das ist alles. Edmar hat Gericht gehalten, und auch wir durften aussagen.“\n\nAn einer Gabelung bleibt er stehen. Links riecht es nach Brot, rechts nach kaltem Stein. „Nach links, wenn du wissen willst, warum wir aufgestanden sind. Sag, dass ich dich schicke. Sie ist misstrauisch.“",
+      "effects": {
+        "attributes": {
+          "mut": 1
+        }
+      },
+      "choices": [
+        {
+          "text": "Links, dem Brotgeruch nach",
+          "to": "15"
+        },
+        {
+          "text": "Rechts, zur Halle des Königs",
+          "to": "12"
+        }
+      ]
+    },
+    "9": {
+      "title": "Die Reihe",
+      "sound": "gruft",
+      "illustration": "queue_of_dead",
+      "text": "Die Gruft ist keine Kammer, sie ist eine Straße. Zwischen den Säulen stehen die Toten, einer hinter dem anderen, Hunderte, von frisch Begrabenen bis zu solchen, die nur noch aus Geduld bestehen. Keiner greift nach dir. Eine Frau rückt ein Stück, damit du vorbeikannst.\n\nJeder hält etwas in den Händen. Einen Becher. Einen Brief. Einen gerissenen Strick. Einer trägt sein eigenes Kissen. Sie halten die Dinge so, wie man etwas hält, das man vorzeigen will.\n\nDie Reihe bewegt sich nicht. Nur die mit dem Brot biegen in einen Seitengang ab.",
+      "shifts": [
+        {
+          "from": "Die Reihe bewegt sich nicht.",
+          "to": "Die Reihe wartet auf dich."
+        }
+      ],
+      "notes": [
+        {
+          "text": "„So schwer wie alle“? Aha. K.",
+          "flag": "gelogen"
+        }
+      ],
+      "choices": [
+        {
+          "text": "An der Reihe vorbei nach vorn gehen",
+          "to": "12"
+        },
+        {
+          "text": "Dem Brot in den Seitengang folgen",
+          "to": "15"
+        },
+        {
+          "text": "Dich hinten anstellen",
+          "phantom": true,
+          "phantom_text": "Noch nicht. Man hält dir den Platz frei."
+        }
+      ]
+    },
+    "10": {
+      "title": "Der Barbaraschacht",
+      "sound": "hoehle",
+      "illustration": "boarded_shaft",
+      "text": "Im Winter hat man den Schacht vernagelt, Brett über Brett, und die Fugen mit Werg verstopft. So dichtet man ein Boot ab. Oder ein Fenster, durch das kein Laut dringen soll.\n\nDavor sitzt Tamm, der Sohn des Bäckers, und hält sich die Ohren zu. „Ich darf keinen durchlassen“, sagt er, lauter als nötig. „Es ist ja auch keiner drin.“ Er sieht dich nicht an. „Für ein Silberstück würde ich mir die Beine vertreten.“\n\nWeiter unten am Hang, wo er nicht hinsieht, ist eines der Bretter gesplittert.",
+      "choices": [
+        {
+          "text": "Tamm dein Silberstück geben",
+          "to": "11",
+          "requires": {
+            "item": "Silberstück"
+          },
+          "effects": {
+            "remove_items": [
+              "Silberstück"
+            ]
+          }
+        },
+        {
+          "text": "Dich zwischen den Splittern hindurchzwängen",
+          "to": "11",
+          "effects": {
+            "hp": -2
+          }
+        },
+        {
+          "text": "Lieber zum Bronzetor gehen",
+          "to": "6"
+        }
+      ]
+    },
+    "11": {
+      "title": "Hinter dem Bruch",
+      "sound": "hoehle",
+      "illustration": "miners_chamber",
+      "text": "Du kriechst über nasses Geröll, bis sich der Stollen zu einer Kammer weitet. Hinter der linken Wand gluckst Wasser, viel Wasser. An der rechten liegen Grubenhelme auf einem Felssims, ordentlich nebeneinander. Du zählst zweimal. Es sind nur zweiundzwanzig.\n\nNeun Striche sind in den Fels geritzt, einer für jeden Tag. Darunter liegt ein faustgroßer Stein, auf einer Seite glatt geschlagen. Auch die Decke ist dort voller Kerben. Den Stein nimmst du mit.\n\nIn der Rückwand klafft ein Loch. Es wurde nicht von hier aus gegraben, sondern von der anderen Seite. Im Schutt stecken Fingerknochen.",
+      "notes": [
+        {
+          "text": "Zähl die Helme."
+        }
+      ],
+      "effects": {
+        "add_items": [
+          "Klopfstein"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Hindurchkriechen und dem Geruch nach Brot folgen",
+          "to": "15"
+        },
+        {
+          "text": "Hindurchkriechen und den breiten Gang nehmen",
+          "to": "9"
+        }
+      ]
+    },
+    "12": {
+      "title": "Der Erste in der Reihe",
+      "sound": "gruft",
+      "illustration": "first_in_line",
+      "text": "Vor der Thronhalle endet die Reihe, oder sie beginnt hier. Der Erste ist ein Mann in altmodischer Rüstung, einen Strick um den Hals. Er steht schon so lange da, dass seine Füße zwei Mulden in die Steinplatte getreten haben.\n\nDie Halle vor ihm ist offen. Niemand hält ihn auf. Trotzdem geht er nicht hinein, und darum kommt auch sonst keiner voran.\n\nSeine Lippen bewegen sich. Ohne die Krone ist es kaum ein Hauch. Du müsstest dein Ohr dicht an seinen Mund legen.",
+      "notes": [
+        {
+          "text": "Dreihundert Jahre kalte Füße."
+        }
+      ],
+      "effects": {
+        "set_flags": [
+          "schwelle"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Das Ohr an seinen Mund legen",
+          "check": {
+            "attribute": "mut",
+            "dc": 11,
+            "success": "13",
+            "failure": "14"
+          }
+        },
+        {
+          "text": "An ihm vorbei in die Halle treten",
+          "to": "18"
+        },
+        {
+          "text": "Zum Seitengang mit dem Brotgeruch gehen",
+          "to": "15",
+          "requires": {
+            "not_flag": "kammer"
+          }
+        }
+      ]
+    },
+    "13": {
+      "title": "Was Falk sagt",
+      "sound": "gruft",
+      "illustration": "first_in_line",
+      "text": "„Falk“, haucht er. „Edmars Bruder. Die Königin lag tot im Saal. Er setzte die Krone auf und fragte sie, wer es war. Sie sagte: Falk.“\n\nEr lächelt schief. „Die Toten lügen nicht, heißt es. Sie hat gelogen. Es war ihr kleiner Sohn, beim Spielen mit der Armbrust. Sie wollte ihn schützen. Ich hätte es genauso gemacht.“\n\n„Edmar hat es gehört. Man hört es, wenn eine Stimme lügt. Und er hat trotzdem genickt.“ Er berührt den Strick. „Ich will nichts von ihm. Er soll es nur einmal laut sagen.“",
+      "effects": {
+        "set_flags": [
+          "falk"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Zum König hineingehen",
+          "to": "18"
+        },
+        {
+          "text": "Zuvor zum Seitengang mit dem Brotgeruch gehen",
+          "to": "15",
+          "requires": {
+            "not_flag": "kammer"
+          }
+        }
+      ]
+    },
+    "14": {
+      "title": "Alle zugleich",
+      "sound": "gruft",
+      "illustration": "whispering_dead",
+      "text": "Du beugst dich vor, doch die Kälte fährt dir ins Ohr wie ein Nagel. Du zuckst zurück und stößt gegen die Frau hinter ihm.\n\nDa beginnen sie alle zu sprechen, dreihundert Jahre Warten auf einmal. Es ist nur Luft, aber sie reißt dich um. Du schlägst mit der Schläfe auf den Stein.\n\nDann schämen sie sich. Du siehst es genau. Eine knochige Hand hilft dir auf, und der Mann mit dem Strick senkt den Kopf. Er würde es noch einmal versuchen, wenn du es auch tust.",
+      "effects": {
+        "hp": -2
+      },
+      "choices": [
+        {
+          "text": "Noch einmal hinhören, trotz der Kälte",
+          "to": "13",
+          "effects": {
+            "hp": -2
+          }
+        },
+        {
+          "text": "In die Halle des Königs treten",
+          "to": "18"
+        },
+        {
+          "text": "Zum Seitengang mit dem Brotgeruch gehen",
+          "to": "15",
+          "requires": {
+            "not_flag": "kammer"
+          }
+        }
+      ]
+    },
+    "15": {
+      "title": "Die Brotkammer",
+      "sound": "hoehle",
+      "illustration": "bread_chamber",
+      "text": "Eine Grabkammer, aber die Särge hat man beiseitegeschoben. Auf einem liegt Brot in geraden Reihen, das alte vorn, das frische hinten. Aus Leichentüchern hat jemand ein Bett gebaut. Daneben brennt eine Grubenlampe.\n\nTote brauchen kein Licht. Und kein Bett.\n\n„Keinen Schritt weiter“, sagt eine Stimme. Hinter der Lampe steht ein Mädchen im Grubenkittel, einen Hammer in beiden Händen. Ihr Atem macht Wolken. Sie sieht nicht dich an, sondern deinen Spaten.",
+      "effects": {
+        "set_flags": [
+          "kammer"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Ihr das Blechschild hinhalten",
+          "to": "16",
+          "requires": {
+            "item": "Blechschild"
+          }
+        },
+        {
+          "text": "Sagen, dass Meister Korbin dich schickt",
+          "to": "16",
+          "requires": {
+            "flag": "ehrlich"
+          }
+        },
+        {
+          "text": "Den Spaten hinlegen und mit ihr reden",
+          "check": {
+            "attribute": "verstand",
+            "dc": 12,
+            "success": "16",
+            "failure": "17"
+          }
+        },
+        {
+          "text": "Rückwärts hinausgehen, zum König",
+          "to": "18"
+        }
+      ]
+    },
+    "16": {
+      "title": "Die Dreiundzwanzigste",
+      "sound": "hoehle",
+      "illustration": "bread_chamber",
+      "text": "Sie heißt Jette Amsel. Für die Stadt liegt sie seit dem Winter unter der Erde. „Wir haben geklopft“, sagt sie. „Dreimal, Pause, dreimal. Neun Tage lang. Von den Lebenden kam keiner.“ Sie nickt zur Tür, wo eine Tote einen Laib ablegt. „Aber die da. Die sind aufgestanden und haben gegraben.“\n\nFür zweiundzwanzig kamen sie zu spät. Auch für ihren Vater. Seither bringen sie Jette jede Nacht Brot.\n\n„Einmal war über uns ein Spaten“, sagt sie. „Einen ganzen Tag lang. Wir haben gesungen, so froh waren wir.“ Sie sieht dich an. „Dann ist er weggegangen.“",
+      "shifts": [
+        {
+          "from": "„Dann ist er weggegangen.“",
+          "to": "„Dann wurde er leiser.“"
+        }
+      ],
+      "effects": {
+        "set_flags": [
+          "jette"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Ihr versprechen, dass man sie anhören wird",
+          "to": "18",
+          "effects": {
+            "attributes": {
+              "mut": 1
+            }
+          }
+        },
+        {
+          "text": "Zum Ersten in der Reihe gehen",
+          "to": "12",
+          "requires": {
+            "not_flag": "schwelle"
+          }
+        },
+        {
+          "text": "Mit ihr aus der Stadt fliehen",
+          "phantom": true,
+          "phantom_text": "„Erst wird Vater angehört“, sagt sie und setzt sich."
+        }
+      ]
+    },
+    "17": {
+      "title": "Drei Schläge",
+      "sound": "hoehle",
+      "illustration": "sealed_gap",
+      "text": "„Ich habe nichts gehört“, sagst du. Du weißt nicht, warum du ausgerechnet das sagst. Sie hat gar nicht gefragt.\n\nDer Hammer trifft dein Knie. Ehe du wieder stehst, ist sie in einem Spalt zwischen den Särgen verschwunden, zu schmal für dich. Dann hörst du sie, irgendwo im Stein. Drei Schläge, eine Pause, drei Schläge.\n\nDir wird übel. Zwei Tote treten ein und legen ihr Brot ab. Dann stellen sie sich vor den Spalt, die Hände gefaltet, und warten, bis du gehst.",
+      "effects": {
+        "hp": -2
+      },
+      "choices": [
+        {
+          "text": "Weiter zum König humpeln",
+          "to": "18"
+        },
+        {
+          "text": "Erst den Anfang der Reihe suchen",
+          "to": "12",
+          "requires": {
+            "not_flag": "schwelle"
+          }
+        }
+      ]
+    },
+    "18": {
+      "title": "Der Hörende",
+      "sound": "gruft",
+      "illustration": "listening_king",
+      "text": "König Edmar sitzt, wo man ihn eingemauert hat. Die Steine liegen zu seinen Füßen. Die Krone ist kein Schmuckstück. Sie ist ein eiserner Reif mit stumpfen Zacken. Erst aus der Nähe siehst du die beiden Muscheln an den Seiten, wie Ohren.\n\n„Ein Lebender“, sagt er. Es klingt wie Kies. „Ihr wollt sie tragen, oder ihr wollt sie zerstören. Zuhören wollt ihr nie.“\n\nEr beugt sich vor. „Mein Gericht steht still. Kein Richter hört sich selbst. Ich weiß das am besten. Also, Totengräber: Was hast du mir zu sagen?“",
+      "notes": [
+        {
+          "text": "Er weiß, wie leicht sie waren.",
+          "flag": "gelogen"
+        }
+      ],
+      "choices": [
+        {
+          "text": "Das Silberstück auf die Stufe legen und gestehen",
+          "to": "19",
+          "requires": {
+            "item": "Silberstück"
+          }
+        },
+        {
+          "text": "Ihm sagen, was Falk von ihm will",
+          "to": "20",
+          "requires": {
+            "flag": "falk"
+          }
+        },
+        {
+          "text": "Ihm die Krone vom Kopf reißen",
+          "check": {
+            "attribute": "staerke",
+            "dc": 12,
+            "success": "21",
+            "failure": "22"
+          }
+        }
+      ]
+    },
+    "19": {
+      "title": "Was es gekostet hat",
+      "sound": "gruft",
+      "illustration": "iron_crown",
+      "text": "Das Silber klingt auf dem Stein. „Das hat mir die Vögtin nach dem letzten Grab gegeben“, sagst du. „Ich habe nicht gefragt, wofür. Die Särge waren leer, und ich wusste es. Und da war noch etwas.“ Weiter kommst du nicht.\n\nEdmar wartet lange. „Das genügt für den Anfang“, sagt er dann. „Es ist mehr, als ich je über die Lippen gebracht habe.“\n\nEr nimmt die Krone ab und legt sie dir in die Hände. Ohne sie ist er nur ein alter Mann. Er steht auf, geht an dir vorbei und stellt sich hinten in der Reihe an.",
+      "effects": {
+        "remove_items": [
+          "Silberstück"
+        ],
+        "add_items": [
+          "Krone der Toten"
+        ],
+        "attributes": {
+          "mut": 2
+        }
+      },
+      "choices": [
+        {
+          "text": "Die Krone aufsetzen",
+          "to": "23"
+        },
+        {
+          "text": "Sie in den Mantel wickeln und der Vögtin bringen",
+          "to": "24"
+        },
+        {
+          "text": "Sie mit dem Spaten zerschlagen",
+          "to": "25"
+        }
+      ]
+    },
+    "20": {
+      "title": "Zwei Brüder",
+      "sound": "gruft",
+      "illustration": "iron_crown",
+      "text": "„Falk steht vor deiner Tür“, sagst du. „Er will, dass du es laut sagst.“\n\nDreihundert Jahre lang hat der König gelauscht. Jetzt muss er reden, und man merkt, dass er es verlernt hat. „Ich habe gehört, dass sie lügt“, sagt er. „Ich habe genickt, weil es einfacher war.“\n\nAuf der Schwelle hebt der Mann mit dem Strick den Fuß aus seiner Mulde. Er kommt herein und setzt sich neben seinen Bruder auf die Stufe. Der König nimmt die Krone ab und reicht sie dir, ohne hinzusehen. Hinter dir rückt die ganze Reihe einen Schritt vor.",
+      "effects": {
+        "add_items": [
+          "Krone der Toten"
+        ],
+        "attributes": {
+          "mut": 1
+        }
+      },
+      "choices": [
+        {
+          "text": "Die Krone aufsetzen",
+          "to": "23"
+        },
+        {
+          "text": "Sie in den Mantel wickeln und der Vögtin bringen",
+          "to": "24"
+        },
+        {
+          "text": "Sie mit dem Spaten zerschlagen",
+          "to": "25"
+        }
+      ]
+    },
+    "21": {
+      "title": "Mit Gewalt",
+      "sound": "gruft",
+      "illustration": "iron_crown",
+      "text": "Die Krone löst sich mit einem Ruck. Edmar greift nicht nach ihr. Er sieht dich nur an, erstaunt, beinahe erleichtert. Dann ist er Staub auf einem Stuhl.\n\nDas Eisen ist so kalt, dass dir die Haut an den Fingern reißt.\n\nHinter dir ist es still geworden. Du drehst dich um. Sie haben alle die Köpfe gewandt, die ganze Reihe entlang, bis hinaus ins Dunkel. Niemand droht dir. Sie treten nur einen Schritt zurück, alle zugleich, so wie man vor einem Kranken zurücktritt.",
+      "effects": {
+        "hp": -1,
+        "add_items": [
+          "Krone der Toten"
+        ],
+        "set_flags": [
+          "geraubt"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Die Krone aufsetzen",
+          "to": "23"
+        },
+        {
+          "text": "Sie in den Mantel wickeln und der Vögtin bringen",
+          "to": "24"
+        },
+        {
+          "text": "Sie mit dem Spaten zerschlagen",
+          "to": "25"
+        }
+      ]
+    },
+    "22": {
+      "title": "Eine kalte Hand",
+      "sound": "gruft",
+      "illustration": "listening_king",
+      "text": "Seine Hand schließt sich um dein Gelenk, ehe du die Krone berührst. Die Kälte kriecht dir bis in die Schulter. Er ist stärker als alles, was du je aus der Erde gehoben hast.\n\n„Dreihundert Jahre“, sagt er, „und immer noch greift ihr zu, statt zu reden.“ Er lässt los. Auf deinem Arm bleiben fünf weiße Streifen.\n\nEr lehnt sich zurück. Es ist keine Strafe, es ist Müdigkeit. „Versuch es noch einmal“, sagt er. „Mit dem Mund.“",
+      "effects": {
+        "hp": -3
+      },
+      "choices": [
+        {
+          "text": "Das Silberstück hinlegen und gestehen",
+          "to": "19",
+          "requires": {
+            "item": "Silberstück"
+          }
+        },
+        {
+          "text": "Ihm sagen, was Falk von ihm will",
+          "to": "20",
+          "requires": {
+            "flag": "falk"
+          }
+        },
+        {
+          "text": "Nachsehen, wer draußen als Erster wartet",
+          "to": "12",
+          "requires": {
+            "not_flag": "schwelle"
+          }
+        },
+        {
+          "text": "Mit dem Spaten den Thron umstürzen",
+          "to": "21",
+          "effects": {
+            "hp": -2
+          }
+        }
+      ]
+    },
+    "23": {
+      "title": "Was sie sagen",
+      "sound": "hoehle",
+      "illustration": "wrapped_spade",
+      "text": "Das Eisen wird warm. Dann hörst du sie. Zweiundzwanzig Stimmen, eine nach der anderen, höflich wie Leute, die lange gewartet haben.\n\n„Wir waren unter dem Friedhof“, sagt ein Mann. „Keine vier Ellen unter dir. Wir haben geklopft, und du hast aufgehört zu graben. Du hast gelauscht. Wir dachten: Jetzt.“\n\nDu erinnerst dich. Du hast es nie vergessen. Drei Schläge unter deinem Spaten, eine Pause, drei Schläge. Da hast du einen Lappen um das Blatt gewickelt und weitergegraben, dreiundzwanzig Gräber für Menschen, die noch lebten. „Es soll nur jemand sagen“, sagt der Mann.",
+      "notes": [
+        {
+          "text": "Darum der Lappen."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Mit ihnen hinunter in die Stadt gehen",
+          "to": "27"
+        },
+        {
+          "text": "Ihnen befehlen, sich die Stadt zu holen",
+          "to": "33"
+        },
+        {
+          "text": "Die Krone abreißen und zerschlagen",
+          "to": "25"
+        }
+      ]
+    },
+    "24": {
+      "title": "Am Rad",
+      "sound": "flut",
+      "illustration": "sluice_wheel",
+      "text": "Die Vögtin wartet am Bronzetor, zwei Büttel hinter sich, die Hand am Rad der Schleuse. Sie sieht auf das Bündel unter deinem Arm, und ihre Schultern sinken herab.\n\n„Ihr haltet mich für ein Ungeheuer“, sagt sie. „Dort unten schlafen dreihundert Menschen, weil ich im Winter nicht graben ließ. Jemand musste rechnen.“ Ihre Stimme bricht nur kurz. „Gebt sie mir. Dann ist es endlich still.“\n\nIn der Gruft hinter dir ist kein Laut zu hören. Sie warten, was du tust.",
+      "choices": [
+        {
+          "text": "Ihr die Krone geben",
+          "to": "32",
+          "effects": {
+            "remove_items": [
+              "Krone der Toten"
+            ]
+          }
+        },
+        {
+          "text": "Zurück in die Gruft laufen und sie selbst aufsetzen",
+          "to": "23"
+        },
+        {
+          "text": "Sie fragen, ob sie es auch gehört hat",
+          "phantom": true,
+          "phantom_text": "„Natürlich“, sagt sie. „Ihr nicht?“"
+        }
+      ]
+    },
+    "25": {
+      "title": "Stille",
+      "sound": "still",
+      "illustration": "broken_crown",
+      "text": "Ein Hieb genügt. Das Eisen springt entzwei, und ein Ton geht durch den Berg. Dann setzen sie sich hin. Überall, wo sie stehen, setzen sich die Toten auf den Boden, lehnen die Köpfe aneinander und sind nur noch, was sie sind.\n\nSo still war es seit dem Winter nicht mehr. Du hörst dein eigenes Herz.\n\nUnd dann hörst du das andere. Es kommt aus der Tiefe der Gruft. Drei Schläge, eine Pause, drei Schläge. So klopft nur, wer noch atmet.",
+      "notes": [
+        {
+          "text": "Bitte."
+        }
+      ],
+      "effects": {
+        "remove_items": [
+          "Krone der Toten"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Dem Klopfen nachgehen",
+          "to": "26"
+        },
+        {
+          "text": "Weitergehen. Du hast nichts gehört.",
+          "to": "34"
+        }
+      ]
+    },
+    "26": {
+      "title": "Die verschüttete Kammer",
+      "sound": "hoehle",
+      "illustration": "rubble_light",
+      "text": "Der Schlag hat mehr zerbrochen als die Krone. Im Seitengang ist die Decke herabgekommen. Zwischen den Trümmern dringt Lampenlicht hervor. Dahinter klopft jemand.\n\nUm deine Stiefel steht Wasser. Die Vögtin hat die Schleuse geöffnet, früher als versprochen, und es steigt schnell.\n\n„Ist da wer?“, ruft eine Mädchenstimme. Sie klingt nicht hoffnungsvoll. Sie klingt wie jemand, der das schon oft gerufen hat.",
+      "choices": [
+        {
+          "text": "Den Spaten ansetzen und die Trümmer aufhebeln",
+          "check": {
+            "attribute": "staerke",
+            "dc": 11,
+            "success": "35",
+            "failure": "36"
+          }
+        },
+        {
+          "text": "Mit dem Klopfstein antworten und auf ihr Zeichen graben",
+          "to": "35",
+          "requires": {
+            "item": "Klopfstein"
+          }
+        },
+        {
+          "text": "Mit bloßen Händen graben, Stein für Stein",
+          "to": "35",
+          "effects": {
+            "hp": -5
+          }
+        }
+      ]
+    },
+    "27": {
+      "title": "Schwarzes Wasser",
+      "sound": "flut",
+      "illustration": "flooded_crypt",
+      "text": "Oben kreischt Eisen. Die Vögtin hat nicht bis zum Morgen gewartet. Dann kommt das Wasser, erst ein Rinnsal, dann knietief, schwarz und so kalt, dass es brennt.\n\nDie Toten weichen ihm nicht aus. Sie drehen sich alle zum Seitengang um, und einen Atemzug später hörst du es auch. Drei Schläge, eine Pause, drei Schläge. Dort hinten lebt jemand, und das Wasser drückt schon gegen die Tür.\n\nBis zum Tor hinauf sind es fünfzig Schritte. Du könntest es leicht schaffen.",
+      "shifts": [
+        {
+          "from": "Du könntest es leicht schaffen.",
+          "to": "Du hast es schon einmal geschafft."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Die Toten bitten, sich in die Flut zu stellen",
+          "to": "28",
+          "requires": {
+            "not_flag": "geraubt"
+          }
+        },
+        {
+          "text": "Selbst durch das Wasser zu der Tür waten",
+          "check": {
+            "attribute": "staerke",
+            "dc": 12,
+            "success": "28",
+            "failure": "29"
+          },
+          "effects": {
+            "hp": -3
+          }
+        },
+        {
+          "text": "Zum Tor hinauflaufen",
+          "to": "29"
+        }
+      ]
+    },
+    "28": {
+      "title": "Schulter an Schulter",
+      "sound": "flut",
+      "illustration": "flooded_crypt",
+      "text": "Sie kommen, aber nicht deinetwegen. Schulter an Schulter stellen sie sich in den Gang, und die Flut staut sich an ihnen wie an einer Mauer. Manche verlieren einen Arm an die Strömung und bleiben trotzdem stehen.\n\nDu stemmst die Tür auf. Jette Amsel steht bis zur Brust im Wasser, die Grubenlampe hoch über dem Kopf. Sie ist dreizehn Jahre alt, und auf dem Friedhof hat sie ein Grab.\n\nSie sieht die Krone. Sie sieht den Spaten. „Diesmal hast du es gehört“, sagt sie. Ein toter Bergmann mit denselben hellen Augen hebt sie auf seine Schultern.",
+      "effects": {
+        "set_flags": [
+          "jette"
+        ],
+        "attributes": {
+          "mut": 1
+        }
+      },
+      "choices": [
+        {
+          "text": "Den Lappen vom Spaten wickeln und vorangehen",
+          "to": "29",
+          "effects": {
+            "attributes": {
+              "mut": 1
+            }
+          }
+        },
+        {
+          "text": "Jette die Krone leihen, damit sie ihren Vater hört",
+          "to": "29",
+          "effects": {
+            "set_flags": [
+              "vater"
+            ]
+          }
+        }
+      ]
+    },
+    "29": {
+      "title": "Der Marktplatz",
+      "sound": "dorf",
+      "illustration": "village",
+      "text": "Ganz Hallgrund steht im Nachthemd auf dem Markt. Vor den Leuten stehen die Toten in ihrer Reihe, und niemand schreit. Auf den Schultern eines Bergmanns sitzt Jette Amsel, nass und blass und lebendig.\n\n„Das ist Blendwerk“, ruft die Vögtin. „Die Toten lügen!“ Aber die Leute sehen zu Boden. Manche sehen zu ihren Haustüren, auf die vier kleinen Löcher, wo einmal der Klopfer saß.\n\nDa begreifst du, dass du nicht der Einzige warst. Unter der Krone verstummen die Stimmen, eine nach der anderen, damit du reden kannst.",
+      "notes": [
+        {
+          "text": "Sag es. Ich bin hier. J.",
+          "flag": "jette"
+        }
+      ],
+      "choices": [
+        {
+          "text": "Alles sagen, auch deinen eigenen Teil",
+          "check": {
+            "attribute": "mut",
+            "dc": 13,
+            "success": "30",
+            "failure": "31"
+          }
+        },
+        {
+          "text": "Den Klopfstein dreimal auf den Brunnenrand schlagen",
+          "to": "30",
+          "requires": {
+            "item": "Klopfstein"
+          }
+        },
+        {
+          "text": "Nur von der Schuld der Vögtin sprechen",
+          "to": "31"
+        }
+      ]
+    },
+    "30": {
+      "title": "Gerichtstag",
+      "sound": "dorf",
+      "illustration": "door_knocker",
+      "text": "Dann ist es heraus. Drei Schläge, eine Pause, drei Schläge, und du hast weitergegraben. Es ist sehr still. „Ich habe es auch gehört“, sagt der Bäcker. Dann sagt es die Hebamme. Dann eine ganze Straße. Als Letzte nimmt die Vögtin ihre Kette ab. „Neun Tage“, sagt sie.\n\nDu gräbst zweiundzwanzig neue Gräber, mit blankem Spaten, und diesmal sind die Särge schwer. Jette steht daneben und zählt mit. Die Krone liegt im Rathaus. Einmal im Jahr setzt jemand sie auf und hört zu.\n\nAn den Türen sitzen wieder Klopfer. Spät am Abend schlägt deiner an, dreimal. Du machst auf.",
+      "notes": [
+        {
+          "text": "Vater sagt danke. J.",
+          "flag": "vater"
+        }
+      ],
+      "ending": "victory",
+      "ending_label": "Ende – Gerichtstag"
+    },
+    "31": {
+      "title": "Die halbe Wahrheit",
+      "sound": "taverne",
+      "illustration": "tavern",
+      "text": "Deine Stimme trägt über den ganzen Platz, bis sie zu deinem eigenen Teil kommt. Dort hört sie auf. Es fällt niemandem auf. Fast niemandem.\n\nDie Vögtin wird noch am selben Morgen über die Grenze gebracht. Die Toten gehen in ihre Gräber zurück, und in der Schenke trinkt man auf dich. Alle erzählen, sie hätten nichts gewusst. Du nickst dazu.\n\nJette Amsel zieht zu einer Tante ins Nachbartal. Zum Abschied drückt sie dir einen Lappen in die Hand, den von deinem Spaten. Sie sagt nichts dazu. Seitdem klopft es nachts unter deinem Fußboden, sehr leise. Du hast dir Werg für die Ohren gekauft.",
+      "shifts": [
+        {
+          "from": "Alle erzählen, sie hätten nichts gewusst.",
+          "to": "Alle erzählen, sie hätten nichts gehört."
+        }
+      ],
+      "ending": "neutral",
+      "ending_label": "Ende – Die halbe Wahrheit"
+    },
+    "32": {
+      "title": "Stilles Silber",
+      "sound": "dorf",
+      "illustration": "scribe_queue",
+      "text": "Die Vögtin setzt die Krone auf. „Geht in eure Gräber“, befiehlt sie. Keiner geht. Die Krone befiehlt niemandem. Man hört nur. Du siehst, wie ihr das Blut aus dem Gesicht weicht.\n\nSie nimmt sie nicht mehr ab. Nacht für Nacht sitzt sie im Vogtshaus und schreibt mit, und die Reihe der Toten reicht durch die ganze Stadt bis an ihren Tisch. Lesen darf es niemand.\n\nDir hat sie einen Beutel Silber geschickt. Du hast dir Vorhänge gekauft, dicke. Nur das Brot tragen die Toten noch immer den Berg hinauf. Du fragst nicht, für wen.",
+      "ending": "neutral",
+      "ending_label": "Ende – Stilles Silber"
+    },
+    "33": {
+      "title": "Der Herr von Hallgrund",
+      "sound": "still",
+      "illustration": "empty_town",
+      "text": "„Willst du das wirklich?“, fragt der Mann. Du sagst ja. Einen Augenblick lang hoffst du, dass sie sich weigern.\n\nSie tun niemandem etwas. Sie stellen sich nur in die Häuser, in jede Küche, an jedes Bett, und sehen die Leute an. Am dritten Tag ist Hallgrund leer. Die Vögtin ist barfuß über den Pass gelaufen. Als Letzte geht ein Mädchen im Grubenkittel. Sie dreht sich nicht um.\n\nJetzt sitzt du im Vogtshaus, und keiner widerspricht dir. Abends bringen sie dir Brot, so hart wie Stein. Dann stehen sie da, die Hände voller Beweise, und warten darauf, dass du endlich zu Gericht sitzt. Du sagst jedes Mal: morgen.",
+      "ending": "neutral",
+      "ending_label": "Ende – Der Herr von Hallgrund"
+    },
+    "34": {
+      "title": "Ruhe",
+      "sound": "fluss",
+      "illustration": "closed_gate",
+      "text": "Du gehst hinaus und ziehst das Bronzetor hinter dir zu. Bei Sonnenaufgang öffnet die Vögtin die Schleuse. Das Wasser braucht eine Stunde, bis es oben ansteht. So lange hörst du es noch. Dann nicht mehr.\n\nHallgrund schläft wieder gut. Die Leute sagen, du hättest die Toten erlöst, und stellen dir Suppe vor die Tür. Das Brot auf den Gräbern wird hart. Niemand holt es mehr.\n\nDu wickelst einen zweiten Lappen um deinen Spaten. Er hilft nicht. Es war auch im Winter nicht der Spaten, der geklopft hat.",
+      "ending": "neutral",
+      "ending_label": "Ende – Ruhe",
+      "aftermath": "wet"
+    },
+    "35": {
+      "title": "Über den Pass",
+      "sound": "wind",
+      "illustration": "mountain_pass",
+      "text": "Der letzte Stein gibt nach, und sie fällt dir entgegen, nass und mager, eine Grubenlampe in der Faust. Es ist Jette Amsel, dreizehn Jahre alt. Auf dem Friedhof hat sie ein Grab, das du gegraben hast.\n\nNoch vor Sonnenaufgang geht ihr über den Pass. Hinter euch füllt sich der Berg mit Wasser. Die Toten sagen nichts mehr, und in Hallgrund wird nie jemand aussprechen, was im Winter war. Aber Jette lebt. Das ist viel.\n\nAm vierten Abend sieht sie lange auf deinen Spaten. „Warum hast du den eingewickelt?“, fragt sie. Das Feuer knackt. Du hattest den ganzen Weg Zeit, dir eine Antwort zu überlegen.",
+      "ending": "neutral",
+      "ending_label": "Ende – Über den Pass"
+    },
+    "36": {
+      "title": "Hinten in der Reihe",
+      "sound": "still",
+      "illustration": "death",
+      "text": "Es tut nicht weh. Du stehst auf, streichst dir den Staub von den Kleidern und wunderst dich, wie leicht das geht.\n\nVor dir steht eine lange Reihe von Menschen. Jeder hält etwas in den Händen. Du hältst deinen Spaten. Der Mann vor dir dreht sich um und rückt ein Stück, damit du Platz hast. „Und was hast du zu sagen?“, fragt er freundlich. Du denkst nach. Du hast viel Zeit.\n\nUnten in Hallgrund hebt jemand ein Grab für dich aus. Der Sarg wird leer sein. Er wird es merken, und er wird nicht fragen.",
+      "ending": "death",
+      "ending_label": "Ende – Hinten in der Reihe"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{"id":"warn","title":"Warnungen","start":"1","hero":{"name":"X","hp":5,"attributes":{"staerke":1}},"pages":{
+ "1":{"title":"A","text":"T","illustration":"gibtsnicht","choices":[{"text":"x","to":"2"},{"text":"y","to":"4"}]},
+ "2":{"title":"Sackgasse","text":"T"},
+ "3":{"title":"Insel","text":"T","ending":"neutral"},
+ "4":{"title":"Bedingt","text":"T","effekts":{"hp":1},"choices":[{"text":"z","to":"1","requires":{"item":"Seil"}}]}}}

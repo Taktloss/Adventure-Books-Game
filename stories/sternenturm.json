@@ -1,0 +1,863 @@
+{
+  "id": "sternenturm",
+  "title": "Der Sternenturm",
+  "subtitle": "Ein Abenteuer in 32 Seiten",
+  "cover_color": "#1c2b52",
+  "emblem": "star",
+  "sealed": false,
+  "order": 3,
+  "mad_at": 3,
+  "madness_text": "Dir fällt nicht mehr ein, warum du hier bist …",
+  "note_color": "#2b3f7a",
+  "start": "1",
+  "death_page": "31",
+  "madness_page": "32",
+  "hero": {
+    "name": "Kartenzeichner",
+    "hp": 8,
+    "sanity": 8,
+    "sanity_name": "Erinnerung",
+    "sanity_color": "#2f4a8c",
+    "attributes": {
+      "geschick": 2,
+      "wissen": 2,
+      "mut": 1
+    },
+    "items": [
+      "Landkarte",
+      "Tuschfeder"
+    ]
+  },
+  "pages": {
+    "1": {
+      "title": "Zwei Tassen",
+      "sound": "kamin",
+      "illustration": "map_workshop",
+      "text": "Jeden Morgen stellst du zwei Tassen auf den Tisch, und jeden Morgen räumst du eine wieder weg. Du wohnst allein über deiner Werkstatt. Auf der zweiten Tasse ist ein kleiner blauer Stern.\n\nDu zeichnest Landkarten. Auf deiner besten führt eine Brücke über den Fluss. Draußen ist dort keine, und jeder, den du fragst, sagt: Da war nie eine. Am oberen Rand hat jemand den Himmel dazugezeichnet. Es ist nicht deine Schrift. Und seit heute früh steht auf der Hohen Heide ein Turm, den du nie eingetragen hast.\n\nVor der Tür liegt der struppige Hund. Er kommt seit einem Jahr jeden Tag. Er gehört dir nicht.",
+      "again": {
+        "any": "Zwei Tassen stehen auf dem Tisch. Du willst eine wegräumen und hältst inne. Auf der zweiten ist ein kleiner blauer Stern, und einen Herzschlag lang weißt du, wem sie gehört. Dann ist es fort.\n\nAuf deiner besten Landkarte führt eine Brücke über den Fluss, die es draußen nicht gibt. Der Himmel am oberen Rand ist nicht in deiner Schrift. Auf der Hohen Heide steht ein Turm. Du hast ihn nie eingetragen, aber du kennst die Zahl seiner Stufen.\n\nVor der Tür liegt der struppige Hund. Er kommt seit einem Jahr jeden Tag. Heute steht er sofort auf, als du die Tür öffnest.",
+        "32": "Zwei Tassen stehen auf dem Tisch, daneben liegt ein weiches Tuch, blau vom Sternenstaub. Du weißt nicht, woher du es hast. Auf der zweiten Tasse ist ein kleiner blauer Stern.\n\nAuf deiner besten Landkarte führt eine Brücke über den Fluss, die es draußen nicht gibt. Der Himmel am oberen Rand ist nicht in deiner Schrift. Und auf der Hohen Heide steht ein Turm, den du nie eingetragen hast.\n\nVor der Tür liegt der struppige Hund. Er kommt seit einem Jahr jeden Tag. Er gehört dir nicht. Diesmal, denkst du, solltest du dir besser merken, warum du gehst."
+      },
+      "shifts": [
+        {
+          "from": "Du wohnst allein über deiner Werkstatt.",
+          "to": "Seit einem Jahr wohnst du allein hier."
+        }
+      ],
+      "notes": [
+        {
+          "text": "Norden zuerst!"
+        },
+        {
+          "text": "Ihr wart schon einmal hier.",
+          "again": true
+        }
+      ],
+      "choices": [
+        {
+          "text": "Zum Fluss gehen, wo die Brücke fehlt",
+          "to": "3"
+        },
+        {
+          "text": "Die fremde Schrift unter die Lupe nehmen",
+          "to": "2"
+        },
+        {
+          "text": "Sofort zur Hohen Heide aufbrechen",
+          "to": "4"
+        }
+      ]
+    },
+    "2": {
+      "title": "Unter der Lupe",
+      "sound": "kamin",
+      "illustration": "map_workshop",
+      "text": "Unter der Lupe ist die fremde Schrift klein und eifrig. Wer das geschrieben hat, hatte dabei die Zunge zwischen den Zähnen. Die Bögen sind so, wie du sie machst, wie du sie jedem beibringen würdest. Nur hast du nie jemanden unterrichtet.\n\nNeben dem Turm steht ein Merksatz für Lehrlinge: „Norden zuerst, dann mit der Sonne.“ Darunter, winzig: „Aber wer nach oben schaut, hat den Osten links.“\n\nDas stimmt. Himmelskarten sind seitenverkehrt, weil man sie sich über den Kopf hält. Du weißt noch, wie du es erklärt hast. Du weißt nicht mehr, wem.",
+      "shifts": [
+        {
+          "from": "Du weißt nicht mehr, wem.",
+          "to": "Ihr habt es mir erklärt."
+        }
+      ],
+      "effects": {
+        "attributes": {
+          "wissen": 1
+        }
+      },
+      "choices": [
+        {
+          "text": "Zum Fluss gehen, wo die Brücke fehlt",
+          "to": "3"
+        },
+        {
+          "text": "Zur Hohen Heide aufbrechen",
+          "to": "4"
+        }
+      ]
+    },
+    "3": {
+      "title": "Der siebte Stern",
+      "sound": "fluss",
+      "illustration": "river_stars",
+      "text": "Als du ans Wasser kommst, ist es Nacht. An beiden Ufern steht ein gemauerter Pfeiler. „Die waren schon immer da“, sagt der Fährmann. „Wozu, weiß keiner.“ Er rudert wie jemand, der es noch nicht lange tut.\n\nIn der Mitte des Flusses zieht er die Ruder ein. Über dir steht ein Sternbild, das auf deiner Karte die Brücke heißt. Du zählst sechs Sterne und eine Lücke.\n\nDann blickst du ins Wasser. Dort sind es sieben.",
+      "notes": [
+        {
+          "text": "Es tut mir leid um die Brücke."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Den siebten Stern mit einem Fläschchen aus dem Wasser schöpfen",
+          "to": "4",
+          "effects": {
+            "add_items": [
+              "Sternwasser"
+            ]
+          }
+        },
+        {
+          "text": "Das Sternbild samt der Lücke genau abzeichnen",
+          "to": "4",
+          "effects": {
+            "attributes": {
+              "wissen": 1
+            }
+          }
+        }
+      ]
+    },
+    "4": {
+      "title": "Die Hohe Heide",
+      "sound": "wind",
+      "illustration": "star_tower",
+      "text": "Die Hohe Heide liegt offen unter dem Nachthimmel. Mitten darin steht der Turm, schlank und ohne ein einziges Licht. Laut deiner Karte müsste hier ein Dorf sein, Lerchenau, vierzig Häuser. Du gehst durch kniehohes Gras.\n\nÜber dir erlischt ein Stern, lautlos wie eine Kerze, und in deinem Kopf erlischt etwas mit ihm. Eben wusstest du noch, wie der Berg dort drüben heißt. Dort drüben ist kein Berg.\n\nHinter dir raschelt es. Der struppige Hund ist dir gefolgt. Er sieht nicht dich an, sondern den Turm, und er wedelt.",
+      "effects": {
+        "sanity": -1
+      },
+      "choices": [
+        {
+          "text": "Den Hund zu dir rufen und mit ihm weitergehen",
+          "to": "5",
+          "effects": {
+            "add_items": [
+              "Hund"
+            ]
+          }
+        },
+        {
+          "text": "Ihn nach Hause schicken und allein weitergehen",
+          "to": "5"
+        }
+      ]
+    },
+    "5": {
+      "title": "Die Tür ohne Griff",
+      "sound": "nacht",
+      "illustration": "star_door",
+      "text": "Der Turm hat eine Tür, aber weder Griff noch Schloss. Vier Sterne aus Messing sitzen im Holz: einer oben, einer rechts, einer unten, einer links. Man kann sie drücken wie Tasten.\n\nDarüber ist etwas eingeritzt. Den Anfang hat der Regen verwaschen. Lesbar ist nur noch: „… dann mit der Sonne.“\n\nEfeu wächst an der Mauer empor. Weit oben steht ein Fenster offen, und davor zieht ein Stern vorbei, so nah, dass er die Blätter beleuchtet.",
+      "choices": [
+        {
+          "text": "Oben, rechts, unten, links drücken",
+          "to": "7"
+        },
+        {
+          "text": "Oben, links, unten, rechts drücken",
+          "to": "6"
+        },
+        {
+          "text": "Rechts, unten, links, oben drücken",
+          "to": "6"
+        },
+        {
+          "text": "Am Efeu hinaufklettern",
+          "check": {
+            "attribute": "geschick",
+            "dc": 12,
+            "success": "9",
+            "failure": "6"
+          },
+          "requires": {
+            "not_item": "Hund"
+          }
+        }
+      ]
+    },
+    "6": {
+      "title": "Im Heidekraut",
+      "sound": "wind",
+      "illustration": "star_door",
+      "text": "Der Turm schüttelt sich. Nicht heftig, eher wie ein Pferd, das eine Fliege loswird. Der Boden kippt, der Himmel kippt mit, und du landest mit dem Rücken im Heidekraut.\n\nAls du wieder Luft bekommst, zählst du die Sterne und kommst auf einen weniger. Du tastest in deinem Kopf nach der Lücke, wie man mit der Zunge nach einem fehlenden Zahn tastet.\n\nDie vier Messingsterne glänzen geduldig. Auf jeder Landkarte liegt Norden oben. Das wenigstens weißt du noch.",
+      "effects": {
+        "hp": -2,
+        "sanity": -1
+      },
+      "choices": [
+        {
+          "text": "Bei Norden beginnen, dann Osten, Süden, Westen",
+          "to": "7"
+        },
+        {
+          "text": "Am Efeu hinaufklettern",
+          "check": {
+            "attribute": "geschick",
+            "dc": 11,
+            "success": "9",
+            "failure": "6"
+          },
+          "requires": {
+            "not_item": "Hund"
+          }
+        }
+      ]
+    },
+    "7": {
+      "title": "Die Garderobe",
+      "sound": "still",
+      "illustration": "cloakroom",
+      "text": "Hinter der Tür hängen Mäntel. Hunderte, aus allen Jahrhunderten, und keiner wurde je wieder abgeholt. Zwischen ihnen hängt ein kleiner grauer, zu klein für jemanden, der ausgewachsen ist. An den Ärmeln klebt Tusche.\n\nAm Fuß der Treppe steht eine Messingkasse mit offener Klappe. „Eintritt: eine Erinnerung“, liest du. „Schwere Erinnerungen machen leichte Füße. Es wird nichts herausgegeben.“\n\nIn der Kasse leuchtet es schwach, wie in einem Glas voller Glühwürmchen.",
+      "notes": [
+        {
+          "text": "Nicht den Sommer. Bitte."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Den Geschmack von Honig einwerfen",
+          "to": "8",
+          "effects": {
+            "sanity": -1
+          }
+        },
+        {
+          "text": "Den ganzen letzten Sommer einwerfen",
+          "to": "8",
+          "effects": {
+            "sanity": -3,
+            "attributes": {
+              "geschick": 1,
+              "mut": 2
+            }
+          }
+        },
+        {
+          "text": "Nichts zahlen, aber den kleinen Mantel mitnehmen",
+          "to": "8",
+          "effects": {
+            "hp": -2,
+            "add_items": [
+              "Kleiner Mantel"
+            ]
+          }
+        }
+      ]
+    },
+    "8": {
+      "title": "Die Treppe der Jahre",
+      "sound": "still",
+      "illustration": "tower_stairs",
+      "text": "Du zündest eine Kerze an. Nach zwanzig Stufen ist sie heruntergebrannt. Bei der zweiten siehst du zu, wie sie zusammensinkt. Unten im Treppenschacht hängt ein Nachtfalter reglos in der Luft, mitten im Flügelschlag.\n\nJe höher du steigst, desto schneller vergeht die Zeit. Du rechnest es um wie einen Maßstab. Ein Jahr in deiner Werkstatt wäre ganz oben ein halbes Leben. Oder ein ganzes.\n\nAus einem Gang duftet es nach Tee. Daneben liegt hinter einer Glastür ein dunkler Saal.",
+      "notes": [
+        {
+          "text": "Ist Krümel bei Euch?",
+          "item": "Hund"
+        }
+      ],
+      "choices": [
+        {
+          "text": "Dem Teeduft folgen",
+          "to": "15"
+        },
+        {
+          "text": "Durch die Glastür in den Saal treten",
+          "to": "11"
+        },
+        {
+          "text": "Ohne Rast bis ganz nach oben steigen",
+          "to": "16",
+          "effects": {
+            "sanity": -1
+          }
+        }
+      ]
+    },
+    "9": {
+      "title": "Zwischen den Sternen",
+      "sound": "sterne",
+      "illustration": "climbing_stars",
+      "text": "Du kletterst, bis der Wind nach nichts mehr riecht. Unter dir wird die Heide zu einer Landkarte, wie du sie zeichnen würdest, mit dünnen Wegen und einem Fluss wie ein Federstrich.\n\nDann ziehen die Sterne vorbei. Aus der Nähe sind sie nicht größer als Äpfel, und sie summen. Jeder ist durch einen feinen Faden aus Licht mit dem nächsten verbunden. Wo einer fehlt, wehen die Fäden lose im Wind.\n\nEiner kommt so nah, dass du nach ihm greifen könntest. Neben dir steht das Fenster offen.",
+      "choices": [
+        {
+          "text": "Durch das Fenster in den dunklen Saal steigen",
+          "to": "11"
+        },
+        {
+          "text": "Nach dem Stern greifen",
+          "check": {
+            "attribute": "geschick",
+            "dc": 12,
+            "success": "10",
+            "failure": "11"
+          }
+        },
+        {
+          "text": "Weiter hinauf bis zur Kuppel klettern",
+          "check": {
+            "attribute": "geschick",
+            "dc": 13,
+            "success": "16",
+            "failure": "6"
+          }
+        }
+      ]
+    },
+    "10": {
+      "title": "Eine Handvoll Licht",
+      "sound": "sterne",
+      "illustration": "climbing_stars",
+      "text": "Du bekommst ihn zu fassen. Er ist heiß und kalt zugleich, und er zappelt wie ein Fisch. Du willst ihm nicht wehtun. Kaum hast du das gedacht, hält er still.\n\nDann ist er fort. In deiner Hand liegt ein Splitter, dünn wie eine Nadel. Er hat dir die Finger verbrannt, und er leuchtet wie frische Tusche im Lampenlicht.\n\nVom Fenstersims aus gibt es zwei Wege. Drinnen liegt ein dunkler Saal voller Regale. Draußen führt eine eiserne Leiter hinauf zur Kuppel.",
+      "effects": {
+        "hp": -1,
+        "add_items": [
+          "Sternsplitter"
+        ]
+      },
+      "choices": [
+        {
+          "text": "In den dunklen Saal steigen",
+          "to": "11"
+        },
+        {
+          "text": "Die Leiter zur Kuppel nehmen",
+          "to": "16"
+        }
+      ]
+    },
+    "11": {
+      "title": "Das Archiv der verlorenen Orte",
+      "sound": "sterne",
+      "illustration": "glass_archive",
+      "text": "Regale bis unter die Decke, und darauf Kästen aus Glas. In jedem steht ein Ort. Ein Bergsee, über den der Wind geht. Eine Mühle, deren Rad sich dreht. Vierzig winzige Häuser mit Licht in den Fenstern. Jemand deckt dort gerade den Tisch und merkt nichts.\n\nIm untersten Fach steht eine Brücke mit sieben Bögen. Sie würde in deine Tasche passen.\n\nAuf dem Lesepult sitzt eine Eule aus Messing. „Eine Frage“, schnarrt sie. „Eine einzige. Die meisten verschwenden sie an die Uhrzeit.“",
+      "mad_text": "Regale bis unter die Decke, und darauf Kästen aus Glas. In jedem steht ein Ort. Ein See. Eine Mühle. Vierzig winzige Häuser mit Licht in den Fenstern. Du würdest gern dort wohnen. Vielleicht hast du das.\n\nIm untersten Fach steht eine Brücke mit sieben Bögen. Es ging um eine Brücke, glaubst du. Oder um eine Tasse.\n\nAuf dem Lesepult sitzt eine Eule aus Messing. „Eine Frage“, schnarrt sie. „Eine einzige. Und frag nicht, wer du bist. Das fragen sie alle, wenn sie so aussehen wie du.“",
+      "effects": {
+        "set_flags": [
+          "archiv"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Fragen, wer die Sterne nimmt",
+          "to": "12"
+        },
+        {
+          "text": "Fragen, was den Himmel hält",
+          "to": "13"
+        },
+        {
+          "text": "Die Brücke einstecken",
+          "to": "14"
+        },
+        {
+          "text": "Ohne eine Frage zur Kuppel hinaufsteigen",
+          "to": "16"
+        }
+      ]
+    },
+    "12": {
+      "title": "Die erste Antwort",
+      "sound": "sterne",
+      "illustration": "brass_owl",
+      "text": "„Einer, der nicht gern nimmt“, sagt die Eule. „Vor einem Jahr eurer Zeit lockerte sich der Nagel, an dem der Himmel hängt. Da kam jemand heraufgelaufen und stopfte den Riss mit dem erstbesten Stern.“\n\n„Mit welchem?“\n\n„Mit seinem. Wessen Stern dort steckt, den hat es unten nie gegeben. Noch am selben Abend deckte jemand im Tal den Tisch und wunderte sich über den zweiten Teller.“ Sie legt den Kopf schief. „Das war mehr als eine Antwort. Geh hinauf, ehe ich mich ärgere.“",
+      "notes": [
+        {
+          "text": "Sie redet zu viel.",
+          "sanity_min": 4
+        }
+      ],
+      "effects": {
+        "sanity": 1,
+        "attributes": {
+          "wissen": 1
+        }
+      },
+      "choices": [
+        {
+          "text": "Zur Kuppel hinaufsteigen",
+          "to": "16"
+        },
+        {
+          "text": "Erst dem Teeduft nebenan nachgehen",
+          "to": "15",
+          "requires": {
+            "not_flag": "stube"
+          }
+        }
+      ]
+    },
+    "13": {
+      "title": "Die zweite Antwort",
+      "sound": "sterne",
+      "illustration": "brass_owl",
+      "text": "„Die Sterne jedenfalls nicht“, sagt die Eule. „Sterne sind Punkte. Es sind die Linien. Ein Sternbild hält, weil jemand die Punkte verbunden und gesagt hat: Das ist eine Brücke.“\n\n„Dann müsste man nur neue Linien ziehen?“\n\n„Nur“, sagt die Eule. „Mit Tinte, die leuchtet. Und mit zwei Händen, denn eine Karte hat Erde und Himmel, und niemand zeichnet beides gleich gut. Der da oben hat es allein versucht. Dreihundertmal.“ Sie schließt die Augen. „Ihm fehlt jemand.“",
+      "shifts": [
+        {
+          "from": "„Ihm fehlt jemand.“",
+          "to": "„Du fehlst ihm.“"
+        }
+      ],
+      "effects": {
+        "set_flags": [
+          "linien"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Zur Kuppel hinaufsteigen",
+          "to": "16"
+        },
+        {
+          "text": "Erst dem Teeduft nebenan nachgehen",
+          "to": "15",
+          "requires": {
+            "not_flag": "stube"
+          }
+        }
+      ]
+    },
+    "14": {
+      "title": "Sieben Bögen",
+      "sound": "fluss",
+      "illustration": "glass_archive",
+      "text": "Das Glas ist warm. Als du es anhebst, hörst du den Fluss rauschen und eine Frau, die auf der Brücke Kirschen verkauft. Du hast bei ihr gekauft, jeden Juni, immer zwei Tüten. Wie konntest du das vergessen?\n\nHoch über dir reißt etwas, mit einem Geräusch wie nasses Segeltuch. Die Kästen klirren. Die Eule öffnet beide Augen.\n\n„Ihr Stern hält dort oben gerade etwas zu“, sagt sie. „Trägst du die Brücke hinaus, geht er mit.“ Bis zur Treppe sind es zehn Schritte.",
+      "effects": {
+        "sanity": 1
+      },
+      "choices": [
+        {
+          "text": "Mit der Brücke die Treppe hinunterlaufen",
+          "to": "30"
+        },
+        {
+          "text": "Sie zurückstellen und fragen, was den Himmel hält",
+          "to": "13"
+        },
+        {
+          "text": "Sie zurückstellen und zur Kuppel steigen",
+          "to": "16"
+        }
+      ]
+    },
+    "15": {
+      "title": "Tee für einen",
+      "sound": "kamin",
+      "illustration": "tea_room",
+      "text": "Ein Bett, ein Ofen, ein Kessel, der leise singt. An der Wand hängen Zeichnungen, alle vom selben struppigen Hund, erst ungelenk, dann meisterhaft, dann mit zitternder Hand. Auf dem Bord stehen Tassen mit einem blauen Stern.\n\nAuf dem Tisch liegt ein Heft. „1. Stern: meiner. 2. Stern: die Brücke. Es tut mir leid um die Kirschen.“ So geht es über viele Seiten.\n\nAuf der letzten steht: „Neue Linien statt neuer Sterne? Tinte, die leuchtet. Zwei Hände. Ich habe nur meine.“ Das Wort „zwei“ ist so oft unterstrichen, dass das Papier gerissen ist.",
+      "effects": {
+        "set_flags": [
+          "stube",
+          "linien"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Einen Tee trinken und dich ausruhen",
+          "to": "16",
+          "effects": {
+            "hp": 3
+          }
+        },
+        {
+          "text": "Jede der Hundezeichnungen genau ansehen",
+          "to": "16",
+          "effects": {
+            "sanity": 1
+          }
+        },
+        {
+          "text": "Nebenan in den dunklen Saal sehen",
+          "to": "11",
+          "requires": {
+            "not_flag": "archiv"
+          }
+        }
+      ]
+    },
+    "16": {
+      "title": "Der Himmel über dir",
+      "sound": "sterne",
+      "illustration": "sky_dome",
+      "text": "Die Kuppel ist eine einzige Himmelskarte. Silberne Sterne stecken in blauem Glas, verbunden durch goldene Linien. In der Mitte des Bodens steht eine Kurbel, und hoch oben dreht sich mit ihr ein Zeiger. Wo der Norden ist, sitzt ein schwarzer Nagel.\n\nAn der Luke zum Dach hängt ein Schild: „Norden zuerst, dann mit der Sonne.“\n\nDu legst den Kopf in den Nacken und zögerst. Auf einer Landkarte wüsstest du sofort, wo Osten liegt. Aber diese Karte liegt nicht vor dir. Sie hängt über dir.",
+      "mad_text": "Die Kuppel ist blau und voller silberner Punkte. Jemand hat sie mit goldenen Linien verbunden. Du hast einmal gewusst, wie man so etwas nennt. In der Mitte des Bodens steht eine Kurbel, und hoch oben dreht sich mit ihr ein Zeiger.\n\nAn der Luke zum Dach hängt ein Schild: „Norden zuerst, dann mit der Sonne.“ Norden. Das ist dort, wo der schwarze Nagel sitzt.\n\nDu legst den Kopf in den Nacken und zögerst. Es gab einen Trick dabei. Jemand hat ihn sich immer aufgeschrieben, ganz klein, an den Rand.",
+      "choices": [
+        {
+          "text": "Den Zeiger vom Norden aus linksherum drehen",
+          "to": "18"
+        },
+        {
+          "text": "Den Zeiger vom Norden aus rechtsherum drehen",
+          "to": "17"
+        },
+        {
+          "text": "Dir deine eigene Karte zum Vergleich über den Kopf halten",
+          "check": {
+            "attribute": "wissen",
+            "dc": 10,
+            "success": "18",
+            "failure": "17"
+          }
+        }
+      ]
+    },
+    "17": {
+      "title": "Nach oben gefallen",
+      "sound": "sterne",
+      "illustration": "sky_dome",
+      "text": "Der Zeiger knirscht, und oben und unten tauschen die Plätze. Du fällst in die Kuppel hinauf. Es geht sehr langsam. Silberne Sterne treiben an dir vorbei wie Fische, und du hast Zeit, sie schön zu finden, bevor du aufschlägst.\n\nDu liegst mit dem Gesicht auf der Himmelskarte, dicht neben dem schwarzen Nagel. Links von ihm, nicht rechts, steht in winziger Schrift: Osten.\n\nNeben dir geht die Luke auf. Eine alte Hand streckt sich herein, voller Tuscheflecken. „Linksherum“, sagt jemand. „Das habe ich beim ersten Mal auch falsch gemacht.“",
+      "notes": [
+        {
+          "text": "Festhalten! Auch den Hund!",
+          "item": "Hund"
+        }
+      ],
+      "effects": {
+        "hp": -2,
+        "sanity": -1
+      },
+      "choices": [
+        {
+          "text": "Die Hand ergreifen",
+          "to": "18"
+        },
+        {
+          "text": "Vorher mit dem Finger einer goldenen Linie folgen",
+          "to": "18",
+          "effects": {
+            "hp": -1,
+            "set_flags": [
+              "linien"
+            ]
+          }
+        }
+      ]
+    },
+    "18": {
+      "title": "Der Sternsetzer",
+      "sound": "sterne",
+      "illustration": "star_setter",
+      "text": "Auf dem Dach ist der Himmel zum Greifen nah. Der alte Mann, der dort arbeitet, hält einen Stern in einer langen Zange. Sein Haar ist weiß, und an seiner Nase klebt Tusche.\n\n„Ihr solltet nicht hier sein“, sagt er. Dann sieht er dich zum ersten Mal richtig an, und der Stern fällt ihm beinahe aus der Zange.\n\n„Jemand vom Fach“, sagt er nach einer Weile. „Das sieht man an den Fingern.“ Er redet sehr schnell, vom Wind, von der Kälte. Er fragt nicht, wie du heißt. Er fragt, ob du noch immer so viel Honig in den Tee nimmst.",
+      "again": {
+        "any": "Auf dem Dach ist der Himmel zum Greifen nah. Der alte Mann, der dort arbeitet, hält einen Stern in einer langen Zange. Sein Haar ist weiß, und an seiner Nase klebt Tusche.\n\n„Ihr solltet nicht hier sein“, sagt er. „Nicht schon wieder.“ Dann beißt er sich auf die Lippe, denn das hätte er nicht sagen dürfen.\n\nEr redet sehr schnell weiter, vom Wind, von der Kälte. Er fragt nicht, wie du heißt. Er fragt, ob du noch immer so viel Honig in den Tee nimmst, und sieht dabei auf deine Hände, als wollte er sie sich merken."
+      },
+      "notes": [
+        {
+          "text": "Bitte erkennt mich nicht.",
+          "sanity_min": 4
+        },
+        {
+          "text": "Ihr habt mich vergessen. Gut.",
+          "sanity_max": 3
+        }
+      ],
+      "choices": [
+        {
+          "text": "Den Hund zu ihm laufen lassen",
+          "to": "19",
+          "requires": {
+            "item": "Hund"
+          }
+        },
+        {
+          "text": "Ihm den kleinen Mantel hinhalten",
+          "to": "20",
+          "requires": {
+            "item": "Kleiner Mantel"
+          }
+        },
+        {
+          "text": "In deiner Erinnerung nach ihm suchen",
+          "check": {
+            "attribute": "wissen",
+            "dc": 13,
+            "success": "20",
+            "failure": "21"
+          },
+          "requires": {
+            "sanity_min": 4
+          }
+        },
+        {
+          "text": "Fragen, was er mit den Sternen tut",
+          "to": "21"
+        }
+      ]
+    },
+    "19": {
+      "title": "Der Hund weiß es",
+      "sound": "wind",
+      "illustration": "dog_reunion",
+      "text": "Der Hund wartet nicht auf deine Erlaubnis. Er rennt über das Dach, dass seine Pfoten auf dem Schiefer rutschen, und wirft den alten Mann einfach um.\n\n„Krümel“, sagt der Alte in das struppige Fell. „Krümel, du Dummkopf. Für dich war es nur ein Jahr.“\n\nUnd da weißt du es. Ein Junge, vierzehn, der den Himmel an den Rand deiner Karten malt. Ein Hocker, den du zu niedrig gebaut hast. Eine Tasse mit einem blauen Stern. „Jori“, sagst du. Dein Lehrling sieht auf, siebzig Jahre alt. „Ihr dürft Euch nicht erinnern“, sagt er. „Das war doch der Sinn.“",
+      "effects": {
+        "sanity": 2,
+        "set_flags": [
+          "erkannt"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Dir den Riss zeigen lassen",
+          "to": "21"
+        },
+        {
+          "text": "Fragen, was er schon alles versucht hat",
+          "to": "21",
+          "effects": {
+            "set_flags": [
+              "linien"
+            ]
+          }
+        },
+        {
+          "text": "Ihn auf der Stelle mit nach Hause nehmen",
+          "phantom": true,
+          "phantom_text": "„Und wer hält dann den Himmel?“, fragt Jori."
+        }
+      ]
+    },
+    "20": {
+      "title": "Der kleine Finger",
+      "sound": "sterne",
+      "illustration": "memory_stool",
+      "text": "Es ist der kleine Finger. Er spreizt ihn ab, wenn er die Zange hält. So hältst du jede Feder, und so hält sie nur, wer es bei dir gelernt hat.\n\nUnd da weißt du es. Ein Junge im grauen Mantel, vierzehn, der den Himmel an den Rand deiner Karten malt. Ein Hocker, den du zu niedrig gebaut hast. Eine Tasse mit einem blauen Stern. Vor einem Jahr lief er abends hinaus, und du hast vergessen, auf ihn zu warten.\n\n„Jori“, sagst du. Dein Lehrling setzt sich hin, siebzig Jahre alt. „Ihr dürft Euch nicht erinnern“, sagt er. „Das war doch der Sinn.“",
+      "effects": {
+        "sanity": 2,
+        "set_flags": [
+          "erkannt"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Dir den Riss zeigen lassen",
+          "to": "21"
+        },
+        {
+          "text": "Fragen, was er schon alles versucht hat",
+          "to": "21",
+          "effects": {
+            "set_flags": [
+              "linien"
+            ]
+          }
+        },
+        {
+          "text": "Ihn auf der Stelle mit nach Hause nehmen",
+          "phantom": true,
+          "phantom_text": "„Und wer hält dann den Himmel?“, fragt Jori."
+        }
+      ]
+    },
+    "21": {
+      "title": "Der Riss",
+      "sound": "wind",
+      "illustration": "sky_rift",
+      "text": "Im Norden, rings um einen schwarzen Nagel, hat der Himmel einen Riss. Dahinter ist es nicht dunkel. Dahinter ist gar nichts, und es zieht wie unter einer Tür.\n\n„Jeder Stern, den ich davorsetze, hält eine Weile“, sagt der Alte. „Was er unten bedeutet hat, kommt in einen Glaskasten und wird vergessen. Vor Mitternacht brauche ich den nächsten.“\n\nEr zeigt auf den Stern des Flusses. Daneben steht noch einer, sehr hell. „Das seid Ihr“, sagt er, als du fragst. „Den nehme ich nicht. Eher springe ich selbst hinein.“",
+      "mad_text": "Im Himmel ist ein Riss, rings um einen schwarzen Nagel. Dahinter ist gar nichts. Es kommt dir bekannt vor. So sieht es inzwischen auch in deinem Kopf aus.\n\n„Jeder Stern, den ich davorsetze, hält eine Weile“, sagt der Alte langsam, als spräche er mit einem Kind. „Was er unten bedeutet hat, wird vergessen. Vor Mitternacht brauche ich den nächsten.“\n\nEr zeigt auf den Stern des Flusses. Daneben steht noch einer, der schwach flackert. „Das seid Ihr“, sagt er. „Den nehme ich nicht. Eher springe ich selbst hinein.“",
+      "effects": {
+        "sanity": -1
+      },
+      "choices": [
+        {
+          "text": "Deinen eigenen Stern in den Riss setzen",
+          "to": "28"
+        },
+        {
+          "text": "Ihn den Stern des Flusses nehmen lassen",
+          "to": "27"
+        },
+        {
+          "text": "Den schwarzen Nagel herausziehen",
+          "to": "22"
+        },
+        {
+          "text": "Statt der Sterne neue Linien setzen",
+          "to": "23",
+          "requires": {
+            "flag": "linien"
+          }
+        }
+      ]
+    },
+    "22": {
+      "title": "Der Nagel",
+      "sound": "wind",
+      "illustration": "sky_rift",
+      "text": "„Nicht“, sagt der Alte. Aber du hast die Hände schon am Nagel. Er ist so dick wie dein Arm, und er brummt wie ein Bienenstock.\n\nDu begreifst, was er hält. Jeden Stern auf seinem Platz, jedes Bild und jede Geschichte, die sich jemand dazu ausgedacht hat. Ohne ihn gäbe es nichts mehr zu flicken. Alles Verlorene käme frei. Und der Himmel wäre ein leeres Blatt.\n\nDer Nagel gibt ein kleines Stück nach. Der Wind zerrt an deinen Kleidern, und zwar nach oben.",
+      "choices": [
+        {
+          "text": "Den Nagel mit aller Kraft herausziehen",
+          "check": {
+            "attribute": "mut",
+            "dc": 12,
+            "success": "29",
+            "failure": "31"
+          }
+        },
+        {
+          "text": "Loslassen und den Stern des Flusses hergeben",
+          "to": "27"
+        },
+        {
+          "text": "Loslassen und es mit neuen Linien versuchen",
+          "to": "23",
+          "requires": {
+            "flag": "linien"
+          }
+        }
+      ]
+    },
+    "23": {
+      "title": "Tinte, die leuchtet",
+      "sound": "sterne",
+      "illustration": "starlit_ink",
+      "text": "„Linien“, sagt der Alte. „Ich habe es versucht. Sie halten nicht, wenn nur einer zieht.“ Aber er räumt schon seinen Zeichentisch frei, und seine Hände zittern vor Eile.\n\nDu breitest deine Landkarte aus. Da ist der Fluss, da ist die Heide, und da ist Lerchenau, das nur noch auf diesem Papier steht. Darüber liegt der schmale Streifen Himmel in der anderen Schrift.\n\nNur die Tinte fehlt. Gewöhnliche Tusche verschwindet im Nachtblau, ehe sie trocknet. Es muss etwas sein, das leuchtet. Zur Not leuchtet auch, woran man sich gern erinnert.",
+      "choices": [
+        {
+          "text": "Die Feder in das Sternwasser tauchen",
+          "to": "24",
+          "requires": {
+            "item": "Sternwasser"
+          },
+          "effects": {
+            "remove_items": [
+              "Sternwasser"
+            ]
+          }
+        },
+        {
+          "text": "Mit dem Sternsplitter schreiben",
+          "to": "24",
+          "requires": {
+            "item": "Sternsplitter"
+          },
+          "effects": {
+            "remove_items": [
+              "Sternsplitter"
+            ]
+          }
+        },
+        {
+          "text": "Mit deinen eigenen Erinnerungen schreiben",
+          "to": "24",
+          "effects": {
+            "sanity": -4
+          }
+        }
+      ]
+    },
+    "24": {
+      "title": "Norden zuerst",
+      "sound": "sterne",
+      "illustration": "drawing_lines",
+      "text": "Du beginnst mit der Erde, denn die kannst du. Eine Linie für die Brücke, eine für die Mühle, vierzig kleine Striche für Lerchenau. Jede leuchtet auf, hebt sich vom Papier und spannt sich über den Riss wie ein Faden über einen offenen Saum.\n\nDie untere Hälfte hält. Dann kommst du an den oberen Rand, und deine Hand wird unsicher. Den Himmel hast du nie gut gezeichnet.\n\nDer alte Mann steht hinter dir und atmet nicht. Ohne es zu merken, hält er die Finger so, als läge eine Feder darin.",
+      "mad_text": "Du beginnst mit der Erde. Deine Hand weiß noch, wie das geht, auch wenn du es nicht mehr weißt. Eine Linie für die Brücke, vierzig kleine Striche für ein Dorf. Jede leuchtet auf, hebt sich vom Papier und spannt sich über den Riss.\n\nDie untere Hälfte hält. Dann kommst du an den oberen Rand, und deine Hand bleibt stehen. Hier hat immer jemand anders weitergezeichnet.\n\nDer alte Mann steht hinter dir und atmet nicht. Ohne es zu merken, hält er die Finger so, als läge eine Feder darin.",
+      "choices": [
+        {
+          "text": "Ihm die Feder geben. Du weißt, wer er ist.",
+          "to": "25",
+          "requires": {
+            "flag": "erkannt"
+          }
+        },
+        {
+          "text": "Ihm die Feder geben und auf seine Schrift achten",
+          "check": {
+            "attribute": "wissen",
+            "dc": 12,
+            "success": "25",
+            "failure": "26"
+          },
+          "requires": {
+            "sanity_min": 4
+          }
+        },
+        {
+          "text": "Den Himmel allein zu Ende zeichnen",
+          "to": "26"
+        }
+      ]
+    },
+    "25": {
+      "title": "Die neue Karte",
+      "sound": "kamin",
+      "illustration": "two_cups",
+      "text": "Er zeichnet mit der Zunge zwischen den Zähnen. Es ist die Schrift vom Rand deiner Karte, und es ist Jori, dein Lehrling, ein Jahr fort und ein Leben lang hier oben. Eure Linien treffen sich, und der Riss geht zu.\n\nIm ganzen Turm springen Gläser auf. Unten im Tal steht wieder eine Brücke, und Lerchenau macht Licht.\n\nAm Morgen stellst du zwei Tassen auf den Tisch und lässt sie beide stehen. Jori ist jetzt älter als du, aber auf dem niedrigen Hocker besteht er. Unter dem Tisch schläft der Hund. „Norden zuerst“, sagst du, nur um ihn lachen zu hören.",
+      "notes": [
+        {
+          "text": "Danke. Mit viel Honig. J."
+        }
+      ],
+      "ending": "victory",
+      "ending_label": "Ende – Die neue Karte"
+    },
+    "26": {
+      "title": "Die halbe Karte",
+      "sound": "kamin",
+      "illustration": "half_map",
+      "text": "Der obere Rand wird schief. Die Linien treffen sich trotzdem, gerade so. Der Riss schließt sich bis auf einen Spalt, durch den es leise zieht.\n\n„Das hält“, sagt der Alte. „Wenn jemand hierbleibt und nachsieht.“ Er sagt es schnell, ehe du widersprechen kannst. Dann winkt er dir nach, bis du ihn nicht mehr siehst.\n\nUnten steht die Brücke wieder, und die Leute gehen darüber, als wäre nie etwas gewesen. Schon auf halbem Weg nach Hause ist dir, als hättest du etwas liegen lassen. Am Morgen stellst du zwei Tassen auf den Tisch. Eine räumst du wieder weg.",
+      "ending": "neutral",
+      "ending_label": "Ende – Die halbe Karte"
+    },
+    "27": {
+      "title": "Eine Tasse",
+      "sound": "kamin",
+      "illustration": "one_cup",
+      "text": "Er setzt den Stern des Flusses vor den Riss, und es zieht nicht mehr. „Geht nach Hause“, sagt der Alte. „Morgen wisst Ihr nichts mehr davon. Das ist das Gute daran.“ Er hat dabei Tränen in den Augen.\n\nAm Morgen sitzt du in deiner Werkstatt. Quer durch deine Karte zieht sich ein leerer Streifen, vermutlich ein Fehler im Papier. Wasser holt man hier aus Brunnen. Das war nie anders.\n\nDu stellst eine Tasse auf den Tisch. Es ist die einzige, die du hast. Vor der Tür liegt ein struppiger Hund und sieht zur Heide hinüber. Du fragst dich, auf wen er wartet.",
+      "shifts": [
+        {
+          "from": "Es ist die einzige, die du hast.",
+          "to": "Es ist die einzige, die noch da ist."
+        }
+      ],
+      "ending": "neutral",
+      "ending_label": "Ende – Eine Tasse"
+    },
+    "28": {
+      "title": "Der hellste Stern",
+      "sound": "sterne",
+      "illustration": "brightest_star",
+      "text": "Er schreit auf, aber du hast deinen Stern schon in der Hand. Er ist warm und wiegt nicht viel. Du setzt ihn in den Riss, und es wird windstill.\n\nIm Tal steht eine Werkstatt leer. Niemand weiß, wer dort Karten gezeichnet hat und warum sie so gut sind. Man benutzt sie gern.\n\nOben auf dem Turm fragt ein alter Mann, woher du kommst. Du weißt es nicht. Er weiß es auch nicht. Ihr teilt euch den Tee, und er bringt dir bei, den Himmel zu zeichnen. Vor der leeren Werkstatt liegt ein struppiger Hund. Jetzt wartet er auf zwei.",
+      "ending": "neutral",
+      "ending_label": "Ende – Der hellste Stern"
+    },
+    "29": {
+      "title": "Der leere Himmel",
+      "sound": "sterne",
+      "illustration": "falling_stars",
+      "text": "Der Nagel fährt heraus, und der Himmel lässt los. Alle Sterne fallen zugleich, langsam wie Schnee, und erlöschen im Gras. Der Riss ist fort. Es gibt nichts mehr, was reißen könnte.\n\nAlles Vergessene kommt zurück, auch in die Köpfe. „Jori!“, rufen die Leute, als der alte Mann neben dir über die Brücke geht. „Wo hast du gesteckt?“ Er war dein Lehrling. Er ist es noch, ein Jahr und ein ganzes Leben später.\n\nDie Nächte sind seitdem schwarz. Die Schiffe bleiben im Hafen, und die Zugvögel finden nicht mehr her. Abends malst du mit Jori helle Punkte auf dunkles Papier. Die Kinder fragen, was das sein soll.",
+      "ending": "neutral",
+      "ending_label": "Ende – Der leere Himmel"
+    },
+    "30": {
+      "title": "Die Brücke im Glas",
+      "sound": "fluss",
+      "illustration": "seven_arches",
+      "text": "Niemand verfolgt dich. Am Fluss zerspringt das Glas ganz von selbst, und da steht sie, sieben Bögen, nass vom Tau. Eine Frau baut ihren Kirschenstand auf. „Zwei Tüten, wie immer?“, fragt sie. Du hattest recht, die ganze Zeit.\n\nAber nachts steht im Norden jetzt ein schwarzer Strich am Himmel, und er wird länger. Es zieht im ganzen Tal. Dinge fehlen, und keiner kann sagen, welche.\n\nAuf deiner Karte ist dort, wo der Turm stand, ein Loch mit ausgefransten Rändern. Draußen auf der Heide sitzt der struppige Hund davor und heult.",
+      "ending": "neutral",
+      "ending_label": "Ende – Die Brücke im Glas"
+    },
+    "31": {
+      "title": "Der Fall nach oben",
+      "sound": "sterne",
+      "illustration": "falling_up",
+      "text": "Du fällst, aber in die falsche Richtung. Die Heide wird klein, dann das Tal, dann alles. Es ist nicht kalt, wie du gedacht hättest. Es summt.\n\nRings um dich hängen die Sterne an ihren Fäden. Einer nach dem anderen rückt zur Seite, um dir Platz zu machen. Du bist sehr hell. Es ist dir beinahe unangenehm.\n\nWeit unten hebt ein struppiger Hund den Kopf. In einem Dorf zeigt ein Kind nach oben. „Ein neuer!“, sagt es und wünscht sich etwas. Du gibst dir Mühe.",
+      "ending": "death",
+      "ending_label": "Ende – Der Fall nach oben"
+    },
+    "32": {
+      "title": "Vergessen",
+      "sound": "still",
+      "illustration": "polishing_stars",
+      "text": "Du bist wegen etwas gekommen. Es war wichtig, da bist du dir fast sicher. Es hatte mit Wasser zu tun. Oder mit Tassen.\n\nEs ist schön hier im Turm. Du hängst deinen Mantel an einen Haken, zwischen hundert andere. Jemand gibt dir ein weiches Tuch, und du putzt die silbernen Sterne, bis sie summen.\n\nManchmal bringt dir eine alte Frau Tee mit viel Honig. Der Mann vom Dach schickt ihn, sagt sie, und er lässt einen Namen ausrichten. Es ist ein hübscher Name. Du fragst, wem er gehört. „Jemandem, der ihm das Zeichnen beigebracht hat“, sagt sie und schenkt dir nach.",
+      "ending": "madness",
+      "ending_label": "Ende – Vergessen"
+    }
+  }
+}

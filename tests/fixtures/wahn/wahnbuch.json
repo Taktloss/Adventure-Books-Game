@@ -1,0 +1,25 @@
+{
+  "id": "wahnbuch", "title": "Das Wahnbuch", "subtitle": "Prüfung des Verstands", "order": 1,
+  "start": "1", "death_page": "8", "madness_page": "9", "mad_at": 3,
+  "hero": {"name": "Suchende", "hp": 10, "sanity": 6, "attributes": {"wissen": 2}, "items": []},
+  "pages": {
+    "1": {"title": "Das Ufer", "illustration": "cave", "text": "Das Meer liegt still.", "mad_text": "Das Meer sieht dich an.",
+      "choices": [
+        {"text": "Dem Flüstern folgen", "to": "3", "requires": {"sanity_max": 3}},
+        {"text": "In die Tiefe blicken", "mad_text": "Zurückblicken", "to": "2"},
+        {"text": "Einen klaren Gedanken fassen", "to": "4", "requires": {"sanity_min": 5}},
+        {"text": "Die Zeichen deuten", "effects": {"sanity": -3},
+          "check": {"attribute": "wissen", "dc": 12, "success": "4", "failure": "3"}},
+        {"text": "Den Namen aussprechen", "to": "4", "effects": {"sanity": -99}},
+        {"text": "Springen", "to": "4", "effects": {"sanity": -99, "hp": -99}}
+      ]},
+    "2": {"title": "Der Blick", "illustration": "cave", "text": "Du schaust hinab.", "mad_text": "Es schaut herauf.",
+      "effects": {"sanity": -3}, "choices": [{"text": "Zurück", "to": "1"}, {"text": "Weiter hinab", "to": "3"}]},
+    "3": {"title": "Der Abgrund", "illustration": "cave", "text": "Alles dreht sich.", "effects": {"sanity": -99},
+      "choices": [{"text": "Weiter", "to": "4"}]},
+    "4": {"title": "Der Bus", "illustration": "path", "text": "Du steigst ein.", "effects": {"sanity": 2},
+      "ending": "neutral", "ending_label": "Ende – Der letzte Bus"},
+    "8": {"title": "Tod", "illustration": "death", "text": "Stille.", "ending": "death"},
+    "9": {"title": "Wahn", "illustration": "cave", "text": "Du lachst.", "ending": "madness"}
+  }
+}

@@ -1,0 +1,38 @@
+ADVENTURE BOOKS
+===============
+
+Starten
+  Windows:  AdventureBooks.exe doppelt anklicken.
+            Meldet Windows "Der Computer wurde durch Windows geschützt", liegt das daran, dass das Programm
+            nicht signiert ist: "Weitere Informationen", dann "Trotzdem ausführen".
+  Linux:    AdventureBooks.x86_64 starten (falls nötig vorher ausführbar machen: chmod +x AdventureBooks.x86_64).
+  Die Datei AdventureBooks.pck muss immer im selben Ordner liegen.
+
+Bücher von Freunden lesen
+  Hauptmenü > Buchwerkstatt > "Datei öffnen (.abook)", dann liegt das Buch auf dem Tisch.
+  Eigene Bücher gibst du dort mit "Weitergeben" weiter.
+
+Voraussetzungen
+  Eine Grafikkarte mit Vulkan (Windows auch Direct3D 12). Läuft es ruckelig:
+  Einstellungen > Grafik > Grafikstufe "Niedrig" oder "Mittel".
+
+Steuerung
+  Maus, Zifferntasten für Bücher und Entscheidungen, Esc zurück, F11 Vollbild.
+  Beim Lesen: K zeigt die Karte deiner Wege, L zeigt die Seite groß im Lesefenster, V liest sie vor.
+
+Dein Held und Spieleabend
+  Im Hauptmenü unter "Dein Held" bekommt deine Figur Name, Porträt und eine Gabe.
+  Unter "Spieleabend" spielen zwei bis sechs Leute an einem Bildschirm: Ihr stimmt ab und würfelt reihum.
+
+Barrierefreiheit
+  Einstellungen > Barrierefrei: Lesefenster mit großer Schrift und starkem Kontrast, klare Schriftart, Vorlesen.
+  Unter "Stimme" stehen eine Erzählerin und ein Erzähler zur Wahl. Ihre Aufnahmen hat eine KI gesprochen (Qwen3-TTS).
+  Selbst gebaute Bücher liest die Stimme des Betriebssystems; unter Linux braucht es dafür "speech-dispatcher".
+
+Versiegelte Bücher
+  Ein Ende im einen Buch öffnet das nächste. Alle sofort: Einstellungen > Gameplay > "Alle Bücher öffnen".
+
+Altershinweis
+  "Der Ruf der Tiefe" ist Horror, "Das schreiende Buch" ist ab 18.
+
+Lizenzen: siehe Ordner "lizenzen".

@@ -1,0 +1,222 @@
+{
+  "id": "lebendig",
+  "title": "Das Buch, das mitliest",
+  "subtitle": "Eine Geschichte mit Eigenleben",
+  "cover_color": "#22355c",
+  "emblem": "star",
+  "order": 100,
+  "start": "1",
+  "madness_page": "6",
+  "mad_at": 2,
+  "madness_text": "Die Buchstaben tanzen dir davon …",
+  "mood": "deep",
+  "aftermath": "scale",
+  "note_color": "#5a1512",
+  "hero": {
+    "name": "Leser",
+    "hp": 10,
+    "sanity": 4,
+    "sanity_name": "Ruhe",
+    "sanity_color": "#6a5a78",
+    "attributes": {
+      "wissen": 2,
+      "mut": 1
+    },
+    "items": [
+      "Bleistift"
+    ]
+  },
+  "pages": {
+    "1": {
+      "title": "Die Bibliothek",
+      "illustration": "library",
+      "text": "Du sitzt allein in der Bibliothek und schlägst ein Buch auf. Es ist nur ein Buch.\n\nSchau lange genug auf eine Zeile, und sie überlegt es sich anders.",
+      "shifts": [
+        {
+          "from": "Es ist nur ein Buch.",
+          "to": "Es sieht dich auch."
+        }
+      ],
+      "notes": [
+        {
+          "text": "Du schon wieder!",
+          "again": true
+        },
+        {
+          "text": "Psst! Hier oben.",
+          "not_flag": "gegruesst"
+        }
+      ],
+      "again": {
+        "any": "Du sitzt wieder in der Bibliothek. Das Buch hat auf dich gewartet und liegt schon offen.\n\n„Beim zweiten Mal erzähle ich anders“, steht da.",
+        "7": "Du sitzt wieder in der Bibliothek. An deinen Fingern glänzt noch etwas Gold vom letzten Mal.\n\n„Das hast du gut gemacht“, steht da."
+      },
+      "choices": [
+        {
+          "text": "Weiterlesen",
+          "to": "2"
+        },
+        {
+          "text": "Lieber die Notizen am Rand ansehen",
+          "to": "3"
+        },
+        {
+          "text": "Das Buch zuklappen",
+          "phantom": true,
+          "phantom_text": "Es lässt sich nicht zuklappen."
+        }
+      ]
+    },
+    "2": {
+      "title": "Zeilen, die wackeln",
+      "illustration": "open_book",
+      "text": "Je länger du liest, desto unruhiger werden die Buchstaben. Oben auf der linken Seite siehst du, wie viel Ruhe du noch hast.\n\nIst sie fast aufgebraucht, liest du Dinge, die andere nicht lesen.",
+      "effects": {
+        "sanity": -1
+      },
+      "mad_text": "Die Buchstaben krabbeln wie Ameisen über das Papier. Diese Seite sieht nur, wer kaum noch Ruhe hat.\n\nSie findet dich nett.",
+      "choices": [
+        {
+          "text": "Tief durchatmen und umblättern",
+          "to": "4",
+          "mad_text": "Umblättern, bevor es dich umblättert"
+        },
+        {
+          "text": "Noch genauer hinsehen",
+          "to": "2"
+        }
+      ]
+    },
+    "3": {
+      "title": "Die Kritzelei",
+      "illustration": "diary",
+      "text": "Am Rand hat jemand geschrieben. Du nimmst deinen Bleistift und grüßt zurück. Das Buch merkt sich so etwas.\n\nSpäter wirst du sehen, wofür das gut war.",
+      "effects": {
+        "sanity": 1,
+        "set_flags": [
+          "gegruesst"
+        ]
+      },
+      "notes": [
+        {
+          "text": "Oh, eine Antwort!",
+          "item": "Bleistift"
+        }
+      ],
+      "choices": [
+        {
+          "text": "Weiterlesen",
+          "to": "2"
+        },
+        {
+          "text": "Den Bleistift als Lesezeichen im Buch lassen",
+          "to": "4",
+          "effects": {
+            "remove_items": [
+              "Bleistift"
+            ],
+            "set_flags": [
+              "lesezeichen"
+            ]
+          }
+        }
+      ]
+    },
+    "4": {
+      "title": "Vier Türen aus Papier",
+      "illustration": "workshop",
+      "text": "Auf dieser Seite sind Türen gezeichnet. Welche davon aufgehen, hängt davon ab, was du bisher getan hast.\n\nManche siehst du vielleicht gar nicht.",
+      "choices": [
+        {
+          "text": "Durch die Tür für Freunde gehen",
+          "to": "5",
+          "requires": {
+            "flag": "gegruesst"
+          }
+        },
+        {
+          "text": "Durch die Tür für ruhige Leser gehen",
+          "to": "5",
+          "requires": {
+            "sanity_min": 3
+          }
+        },
+        {
+          "text": "Durch die Tür kriechen, die nur Unruhige sehen",
+          "to": "6",
+          "requires": {
+            "sanity_max": 2
+          }
+        },
+        {
+          "text": "An der Tür für Fremde klopfen",
+          "to": "8",
+          "requires": {
+            "not_flag": "gegruesst"
+          }
+        },
+        {
+          "text": "Einen neuen Bleistift suchen",
+          "to": "3",
+          "requires": {
+            "not_item": "Bleistift"
+          },
+          "effects": {
+            "add_items": [
+              "Bleistift"
+            ]
+          }
+        },
+        {
+          "text": "Zurückblättern",
+          "to": "1"
+        }
+      ]
+    },
+    "5": {
+      "title": "Die letzte Zeile",
+      "illustration": "blank_page",
+      "text": "Hier ist die Seite leer. Nur eine Zeile fehlt noch, und das Buch wartet auf dich.\n\nWas möchtest du?",
+      "notes": [
+        {
+          "text": "Dein Stift steckt noch!",
+          "flag": "lesezeichen"
+        }
+      ],
+      "choices": [
+        {
+          "text": "Mit dem Bleistift „Danke“ hineinschreiben",
+          "to": "7",
+          "requires": {
+            "item": "Bleistift"
+          }
+        },
+        {
+          "text": "Leise aufstehen",
+          "to": "8"
+        }
+      ]
+    },
+    "6": {
+      "title": "Zwischen den Zeilen",
+      "illustration": "face_cover",
+      "text": "Du bist so tief ins Buch gerutscht, dass du nun selbst darin stehst, gleich hinter dem Komma.\n\nEs ist gemütlich hier. Irgendwann schlägt dich bestimmt jemand auf.",
+      "ending": "madness",
+      "ending_label": "Ende – Hinter dem Komma"
+    },
+    "7": {
+      "title": "Danke",
+      "illustration": "victory",
+      "text": "Die Zeile leuchtet auf. „Gern geschehen“, schreibt das Buch darunter, und eine Ecke seines Einbands wird zu Gold.\n\nLies es ruhig noch einmal. Es wird sich an dich erinnern.",
+      "ending": "victory",
+      "ending_label": "Ende – Ein neuer Freund",
+      "aftermath": "gold"
+    },
+    "8": {
+      "title": "Zugeklappt",
+      "illustration": "path",
+      "text": "Du gehst hinaus an die frische Luft. Hinter dir raschelt es noch einmal, ganz leise.\n\nFast wie ein Kichern.",
+      "ending": "neutral"
+    }
+  }
+}

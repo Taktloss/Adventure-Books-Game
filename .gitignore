@@ -1,0 +1,12 @@
+# Godot baut diesen Ordner beim ersten Öffnen selbst neu
+.godot/
+/export/
+/build/
+
+# Spielstände und Arbeitsdateien
+saves/
+__pycache__/
+*.pyc
+*.tmp
+*.bak*
+/comics/

@@ -1,0 +1,1038 @@
+{
+  "id": "das_leere_buch",
+  "title": "Das leere Buch",
+  "subtitle": "Ein Abenteuer in 32 Seiten",
+  "cover_color": "#7d7466",
+  "emblem": "blank",
+  "sealed": false,
+  "order": 6,
+  "note_color": "#4a4844",
+  "start": "1",
+  "death_page": "32",
+  "hero": {
+    "name": "Gast",
+    "hp": 10,
+    "attributes": {
+      "mut": 2,
+      "wissen": 2,
+      "geduld": 2
+    },
+    "items": [
+      "Drachenschuppe",
+      "Eiserner Türklopfer",
+      "Tasse mit blauem Stern",
+      "Nasser Brief",
+      "Messingschlüssel"
+    ]
+  },
+  "pages": {
+    "1": {
+      "title": "Die erste Seite",
+      "illustration": "blank_page",
+      "sound": "kamin",
+      "text": "Die erste Seite ist leer. Du legst die Hand darauf, wie man an einer Kanne prüft, ob noch Tee darin ist. Da steht links auf einmal Schrift, und sie ist längst trocken: „Die erste Seite ist leer. Du legst die Hand darauf.“\n\nDu liest weiter, und während du liest, kommt der Rest dazu. Ein Tisch. Ein Feuer. Der Geruch von Zwiebeln und nassem Holz. Es ist die Taverne, in der du sitzt. In deinen Taschen klimpert, was du aus fünf Büchern mitgebracht hast.\n\nDann klopft es. Drei Schläge, eine Pause, drei Schläge. Es kommt nicht aus dem Buch. Es kommt von der Tür.",
+      "again": {
+        "any": "Die erste Seite ist leer, aber sie war es nicht immer. In der Ecke ist ein Fingerabdruck, und als du die Hand auflegst, passt er. Links steht wieder Schrift: „Die erste Seite ist leer. Du legst trotzdem die Hand darauf.“\n\nDu liest, und alles kommt zurück. Der Tisch, das Feuer, der Geruch von Zwiebeln und nassem Holz. Auch deine Taschen sind so voll wie beim ersten Mal. Das Haus hat dir alles wiedergegeben. Es möchte wohl, dass du es anders ausgibst.\n\nDann klopft es. Drei Schläge, eine Pause, drei Schläge. Es kommt nicht aus dem Buch. Es kommt von der Tür.",
+        "27": "Die erste Seite ist leer. Dabei steht auf dem Deckel jetzt ein Name, und irgendwo zwischen den Blättern riecht es nach Tee. Du legst die Hand darauf. „Noch einmal?“, steht da. „Bei guten Geschichten fragt man das.“\n\nDu liest, und alles kommt zurück. Der Tisch, das Feuer, der Geruch von Zwiebeln und nassem Holz. In deinen Taschen klimpert, was du aus fünf Büchern mitgebracht hast. Du weißt jetzt, wohin es gehört.\n\nDann klopft es. Drei Schläge, eine Pause, drei Schläge. Es kommt nicht aus dem Buch. Es kommt von der Tür.",
+        "32": "Die erste Seite ist leer. Als du die Hand darauflegst, tun dir die Finger weh, wie nach einem langen Weg im Schnee. Links steht auf einmal Schrift: „Die erste Seite ist leer. Diesmal liest du langsamer.“\n\nDu liest, und Wort für Wort wird es wärmer. Ein Tisch. Ein Feuer. Der Geruch von Zwiebeln und nassem Holz. Es ist die Taverne, in der du sitzt. In deinen Taschen klimpert, was du aus fünf Büchern mitgebracht hast.\n\nDann klopft es. Drei Schläge, eine Pause, drei Schläge. Es kommt nicht aus dem Buch. Es kommt von der Tür."
+      },
+      "shifts": [
+        {
+          "from": "Es kommt von der Tür.",
+          "to": "Es klopft schon lange."
+        }
+      ],
+      "notes": [
+        {
+          "text": "Da bist du ja."
+        },
+        {
+          "text": "Klopf, klopf. Noch einmal.",
+          "again": true
+        }
+      ],
+      "choices": [
+        {
+          "text": "Zur Tür gehen und aufmachen",
+          "to": "3"
+        },
+        {
+          "text": "Erst die fünf anderen Bücher ansehen",
+          "to": "2"
+        },
+        {
+          "text": "Es war nur der Wind.",
+          "phantom": true,
+          "phantom_text": "Der Wind macht keine Pause."
+        }
+      ]
+    },
+    "2": {
+      "title": "Fünf ohne Namen",
+      "illustration": "tavern",
+      "sound": "kamin",
+      "text": "Du kennst jedes der fünf Bücher bis zur letzten Seite. Trotzdem fällt dir erst jetzt etwas auf. Auf keinem Deckel steht, wer es geschrieben hat.\n\nDu blätterst noch einmal ans Ende. Hinter der letzten Seite steckt ein Rest Papier im Falz, kaum breiter als ein Daumennagel. Jemand hat dort etwas herausgeschnitten, in jedem Buch an derselben Stelle. Du hältst die fünf Reste nebeneinander, und sie passen. Es war ein einziges Blatt, in fünf Streifen geteilt, für jedes Buch einer.\n\nAuf den Tischen stehen saubere Krüge. Das Feuer brennt, als hätte eben jemand nachgelegt. Nur ist außer dir niemand da. Unter der Küchentür liegt ein Streifen Licht.",
+      "shifts": [
+        {
+          "from": "Auf keinem Deckel steht, wer es geschrieben hat.",
+          "to": "Auf keinem Deckel steht, für wen es geschrieben ist."
+        }
+      ],
+      "notes": [
+        {
+          "text": "Ich such sie auch. A."
+        }
+      ],
+      "effects": {
+        "attributes": {
+          "wissen": 1
+        }
+      },
+      "choices": [
+        {
+          "text": "In die Küche gehen",
+          "to": "4"
+        },
+        {
+          "text": "Zur Tür gehen, an der es geklopft hat",
+          "to": "3"
+        }
+      ]
+    },
+    "3": {
+      "title": "Vier Löcher",
+      "illustration": "door_knocker",
+      "sound": "wind",
+      "text": "Zu diesem Kapitel gehört ein Bild: ein Mensch im Umhang vor genau dieser Tür, die Hand am Klopfer. Du machst auf. Es steht niemand da.\n\nEs ist überhaupt nichts da. Kein Weg, kein Himmel, nur Weiß, und es ist so kalt, dass dir die Zähne wehtun. Erst hältst du es für Schnee. Dann begreifst du, dass hier bloß noch nie jemand etwas hingeschrieben hat.\n\nDu siehst dir die Tür von außen an. Den Klopfer aus dem Bild gibt es nicht. Da sind nur vier kleine Löcher im Holz. Auf der Schwelle aber beginnt eine Spur von Stiefeln, und sie führt fort.",
+      "notes": [
+        {
+          "text": "Mir macht sie nicht auf."
+        }
+      ],
+      "effects": {
+        "hp": -1
+      },
+      "choices": [
+        {
+          "text": "Der Spur folgen",
+          "to": "5"
+        },
+        {
+          "text": "Die Tür schließen und in der Küche nach jemandem suchen",
+          "to": "4"
+        }
+      ]
+    },
+    "4": {
+      "title": "Das Kind in der Küche",
+      "illustration": "girl",
+      "sound": "kamin",
+      "text": "Am Herd sitzt ein Mädchen und wartet, die Hände im Schoß. Dir ist, als hättest du es schon in mehr als einem Buch gesehen. „Kann sein“, sagt es. „Thea hat für Kinder nur ein Gesicht. Ihr eigenes.“\n\nThea ist die Wirtin. Sie hat die fünf Bücher geschrieben und auf den Tisch gelegt. „Nicht für dich“, sagt das Mädchen freundlich. „Für jemanden, der nicht gekommen ist. Du hast dich nur hingesetzt.“\n\nIm sechsten bringt sie keinen Satz zustande, und wo keiner steht, wird das Haus weiß. „Eine einzige Seite hat sie geschafft, und die hat sie zerschnitten. Hol die Streifen. Und verschenk nichts aus deinen Taschen. Das gehört alles hierher.“",
+      "shifts": [
+        {
+          "from": "„Nicht für dich“, sagt das Mädchen freundlich.",
+          "to": "„Noch nicht für dich“, sagt das Mädchen freundlich."
+        }
+      ],
+      "notes": [
+        {
+          "text": "Verschenk diesmal nichts!",
+          "again": true
+        }
+      ],
+      "choices": [
+        {
+          "text": "Das erste Buch hinter der letzten Seite aufschlagen",
+          "to": "5"
+        },
+        {
+          "text": "Das zweite Buch hinter der letzten Seite aufschlagen",
+          "to": "7"
+        },
+        {
+          "text": "Fragen, wer nicht gekommen ist",
+          "phantom": true,
+          "phantom_text": "„Das steht auf der Seite“, sagt es."
+        }
+      ]
+    },
+    "5": {
+      "title": "Hinter der letzten Seite",
+      "illustration": "crossroads",
+      "sound": "nacht",
+      "text": "Das ist die Weggabelung vor Grauenfels, aber gerade liest sie niemand. Der Nebel steht. Ein Heulen ist auf halber Höhe hängen geblieben. Über der Ruine siehst du einen Schatten mit Flügeln, und ob er kommt oder geht, lässt sich nicht sagen.\n\nDer Wegweiser hat einen Arm mehr, als du in Erinnerung hast. Es steht nichts darauf, und er zeigt auf dich.\n\nDarunter liegt ein Fangeisen im Gras, die Zähne weit offen, und genau dazwischen steckt ein Streifen Papier. In deiner Tasche wird die Drachenschuppe warm. Sie ist hart, flach und ungefähr so breit wie das Eisen.",
+      "notes": [
+        {
+          "text": "Nicht hetzen. Bin auch mal."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Den Streifen ganz langsam herausziehen",
+          "check": {
+            "attribute": "geduld",
+            "dc": 11,
+            "success": "6",
+            "failure": "9"
+          }
+        },
+        {
+          "text": "Die Drachenschuppe zwischen die Zähne klemmen",
+          "to": "6",
+          "requires": {
+            "item": "Drachenschuppe"
+          },
+          "effects": {
+            "remove_items": [
+              "Drachenschuppe"
+            ]
+          }
+        },
+        {
+          "text": "Den Streifen liegen lassen und ins zweite Buch gehen",
+          "to": "7"
+        }
+      ]
+    },
+    "6": {
+      "title": "Der erste Streifen",
+      "illustration": "path",
+      "sound": "wind",
+      "text": "Das Eisen schnappt zu, einen Augenblick zu spät. Du zählst deine Finger und dann die Wörter auf dem Streifen. Es sind fünf: „Heute Nacht hat es geklopft.“ Mehr steht nicht da.\n\nAuf der Rückseite hat jemand mit Bleistift etwas dazugekritzelt, eckig und schief: „Links war ich. Rechts war ich. Hier ist ihre Tür nicht. A.“ Du kennst diese Schrift. Sie stand am Rand der Bücher, neben Sätzen, bei denen du froh warst, nicht allein zu sein.\n\nDer Wegweiser hat wieder so viele Arme, wie er haben soll. Hinter der Burg, wo das Buch aufhört, fängt schon das nächste an.",
+      "shifts": [
+        {
+          "from": "Hier ist ihre Tür nicht. A.“",
+          "to": "Hier ist sie auch nicht. A.“"
+        }
+      ],
+      "effects": {
+        "set_flags": [
+          "streifen_1"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Ins zweite Buch gehen, nach Hallgrund",
+          "to": "7"
+        },
+        {
+          "text": "Gleich zum dritten Buch vorblättern",
+          "to": "10"
+        }
+      ]
+    },
+    "7": {
+      "title": "Feierabend in Hallgrund",
+      "illustration": "village",
+      "sound": "dorf",
+      "text": "Das zweite Buch ist zu, und in Hallgrund ist Feierabend. Der Markt liegt leer im Mondlicht. Aus den Schornsteinen steigt Rauch, und hinter den Läden lacht jemand. So klingt es also, wenn keiner liest.\n\nAn jeder Haustür siehst du vier kleine Löcher, wo einmal ein Klopfer war. Hinter einer raschelt Papier. „Aufgemacht wird nur, wenn es klopft“, sagt eine alte Frau durch das Holz. „Aber anständig. Eisen auf Eisen.“\n\nDer Türklopfer zieht an deiner Tasche, schwer wie ein schlechtes Gewissen. Vier Schrauben, vier Löcher. Er würde hier passen. Allerdings hast du heute noch andere Türen vor dir.",
+      "notes": [
+        {
+          "text": "Behalt ihn. Bitte. A."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Den Türklopfer anschrauben und ihn ihr dalassen",
+          "to": "8",
+          "requires": {
+            "item": "Eiserner Türklopfer"
+          },
+          "effects": {
+            "remove_items": [
+              "Eiserner Türklopfer"
+            ]
+          }
+        },
+        {
+          "text": "Mit der bloßen Faust klopfen, bis sie aufmacht",
+          "check": {
+            "attribute": "geduld",
+            "dc": 12,
+            "success": "8",
+            "failure": "9"
+          }
+        },
+        {
+          "text": "Laut rufen, dass du alles gelesen hast",
+          "check": {
+            "attribute": "mut",
+            "dc": 12,
+            "success": "8",
+            "failure": "9"
+          }
+        }
+      ]
+    },
+    "8": {
+      "title": "Bequem stehen",
+      "illustration": "queue_of_dead",
+      "sound": "gruft",
+      "text": "Hinter der Tür liegt keine Stube, sondern der lange Gang unter dem Berg. Darin stehen die Toten von Hallgrund, einer hinter dem anderen. Weil gerade niemand liest, stehen sie bequem. Einer reibt sich den Nacken. Zwei reden über das Wetter von vor hundert Jahren.\n\n„Ach, du bist das“, sagt die alte Frau und reicht etwas nach vorn. Von Hand zu Hand wandert ein Streifen Papier die Reihe entlang, bis er bei dir ankommt. „Dreimal, eine Pause, dreimal.“\n\n„In jedem ihrer Bücher wartet einer darauf, dass man ihn hört“, sagt sie. „Und du hast fünf gelesen und dich nie gefragt, wer.“ Es klingt nicht böse. Sie hat viel Zeit gehabt, darauf zu kommen.",
+      "effects": {
+        "set_flags": [
+          "streifen_2"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Weiter ins dritte Buch, zur Werkstatt mit den Karten",
+          "to": "10"
+        },
+        {
+          "text": "Weiter ins vierte Buch, zum Bus im Nebel",
+          "to": "12"
+        }
+      ]
+    },
+    "9": {
+      "title": "Die Zeile verloren",
+      "illustration": "blank_page",
+      "sound": "still",
+      "text": "Du hast die Zeile verloren. Erst fehlt nur ein Wort. Dann fehlt der Boden, auf dem es stand. Ringsum wird alles heller, bis nur noch Weiß da ist und deine Hand, die nach etwas greift.\n\nEs ist kälter, als Papier sein dürfte. Deine Fingerspitzen werden taub. Also tust du, was man in so einem Fall tut. Du fährst mit dem Finger zurück, bis du etwas findest, das du kennst, und hältst dich daran fest.\n\nDen Streifen hat das Weiß behalten. Unter deiner Hand treten Buchstaben hervor. Es sind zwei Anfänge, und du kennst sie beide.",
+      "notes": [
+        {
+          "text": "Langsam. Ich bin hier. A."
+        }
+      ],
+      "effects": {
+        "hp": -2
+      },
+      "choices": [
+        {
+          "text": "„Jeden Morgen stellst du zwei Tassen auf den Tisch …“",
+          "to": "10"
+        },
+        {
+          "text": "„Der Bus hält nur, weil du darum bittest …“",
+          "to": "12"
+        }
+      ]
+    },
+    "10": {
+      "title": "Eine Tasse zu wenig",
+      "illustration": "one_cup",
+      "sound": "kamin",
+      "text": "In der Werkstatt steht eine Tasse auf dem Tisch, neben einer Karte, an der niemand zeichnet. Die Tür ist offen, und auf der Schwelle sitzt der struppige Hund und sieht hinaus. Ihm hat keiner gesagt, dass das Buch zu ist.\n\nAls Untersetzer dient ein Streifen Papier, beschrieben, mit einem braunen Ring darauf. Du streckst die Hand aus. Der Hund knurrt, ohne den Kopf zu drehen. Er ist sehr höflich dabei.\n\nDann sieht er doch her, auf deine Tasche, in der die Tasse mit dem blauen Stern steckt. Er sieht auf den leeren Platz am Tisch und wieder auf deine Tasche. Er kann warten. Darin ist er besser als irgendwer sonst in diesen Büchern.",
+      "notes": [
+        {
+          "text": "Mich mag er auch. A."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Die Tasse mit dem Stern dazustellen",
+          "to": "11",
+          "requires": {
+            "item": "Tasse mit blauem Stern"
+          },
+          "effects": {
+            "remove_items": [
+              "Tasse mit blauem Stern"
+            ]
+          }
+        },
+        {
+          "text": "Dich auf den Boden setzen und auch warten",
+          "check": {
+            "attribute": "geduld",
+            "dc": 11,
+            "success": "11",
+            "failure": "16"
+          }
+        },
+        {
+          "text": "Den Streifen mit einem Ruck wegziehen",
+          "check": {
+            "attribute": "mut",
+            "dc": 13,
+            "success": "11",
+            "failure": "16"
+          }
+        }
+      ]
+    },
+    "11": {
+      "title": "Über die Heide",
+      "illustration": "star_tower",
+      "sound": "sterne",
+      "text": "Der Hund hat beschlossen, dass du in Ordnung bist. Er läuft mit dir auf die Heide hinaus, bis der Turm vor euch steht, und dort hältst du den Streifen ins Sternenlicht. „So klopft nur Arne.“\n\nArne. A. Du sagst den Namen laut, um zu hören, ob er zu der Bleistiftschrift passt. Der Hund wedelt.\n\nDa siehst du die Fußspuren im Gras. Es sind alte und frische, und alle stammen von demselben Paar Stiefel. Sie führen zum Turm, einmal um ihn herum und wieder fort. Hier läuft einer seit sehr langer Zeit von Buch zu Buch und probiert die Türen.",
+      "shifts": [
+        {
+          "from": "Der Hund wedelt.",
+          "to": "Der Hund kennt ihn."
+        }
+      ],
+      "effects": {
+        "set_flags": [
+          "streifen_3"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Ins vierte Buch gehen, zum Bus im Nebel",
+          "to": "12"
+        },
+        {
+          "text": "Den Spuren bis ins fünfte Buch folgen",
+          "to": "14"
+        }
+      ]
+    },
+    "12": {
+      "title": "Haltestelle",
+      "illustration": "bus",
+      "sound": "meer",
+      "text": "Der Bus steht mit laufendem Motor an der Landstraße. Davor wartet ein Mann mit Hut und Koffern und steigt nicht ein. „Nicht meiner“, sagt er, ohne sich umzudrehen. Er sagt es wie jemand, der es oft sagt, und geht die Straße hinunter.\n\n„Tangmoor hat heute geschlossen“, erklärt der Fahrer. „Fahrschein?“ Hinter seiner Sonnenblende klemmt ein Streifen Papier, und du kennst die Schrift.\n\nIn deiner Tasche tropft der nasse Brief vor sich hin. Lesen kann man ihn nicht mehr. Aber es fällt dir jetzt erst auf, wie dick er ist. Da klebt noch ein zweites Blatt.",
+      "shifts": [
+        {
+          "from": "„Nicht meiner“, sagt er, ohne sich umzudrehen.",
+          "to": "„Nicht ihre Tür“, sagt er, ohne sich umzudrehen."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Den nassen Brief als Fahrschein hergeben",
+          "to": "13",
+          "requires": {
+            "item": "Nasser Brief"
+          },
+          "effects": {
+            "remove_items": [
+              "Nasser Brief"
+            ]
+          }
+        },
+        {
+          "text": "„Einmal dorthin, wo Sie nie halten“, sagen",
+          "check": {
+            "attribute": "wissen",
+            "dc": 12,
+            "success": "13",
+            "failure": "16"
+          }
+        },
+        {
+          "text": "Ihm den Streifen vor der Nase wegschnappen",
+          "check": {
+            "attribute": "mut",
+            "dc": 13,
+            "success": "13",
+            "failure": "16"
+          }
+        }
+      ]
+    },
+    "13": {
+      "title": "Endstation",
+      "illustration": "harbor",
+      "sound": "meer",
+      "text": "Der Fahrer lacht einmal, kurz, wie ein Motor, der nicht anspringt. Er bringt dich bis zum Hafen hinunter und gibt dir beim Aussteigen den Streifen. „Fährt seit Jahren mit“, sagt er. „Hat nie bezahlt.“\n\n„Ich war wach“, steht darauf. Es sind nur drei Wörter. Die Feder hat das Papier dabei fast durchgedrückt.\n\nZwischen den umgedrehten Booten knüpft ein alter Mann an seinem Netz. „Das ist der schwerste“, sagt er mit einem Blick auf deine Hand. „Den wollte sie bei uns versenken. Ich habe ihr gleich gesagt: Kind, hier kommt alles wieder hoch.“",
+      "effects": {
+        "set_flags": [
+          "streifen_4"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Ins fünfte Buch gehen, durch den Schnee",
+          "to": "14"
+        },
+        {
+          "text": "Dem Mann mit den Koffern nachgehen",
+          "to": "17"
+        }
+      ]
+    },
+    "14": {
+      "title": "Wer eintritt, schweige",
+      "illustration": "monastery",
+      "sound": "gesang",
+      "text": "Vor Hohenstill liegt Schnee, auch wenn keiner liest. Über dem Tor hängt die Tafel, die du kennst, und davor steht der Abt, als hättet ihr eine Verabredung.\n\nEr hebt seine Schiefertafel. „Der Schlüssel gehört mir“, steht darauf. Er wischt sie ab und schreibt noch einmal: „Oder wir schweigen darum. Wer zuerst etwas sagt, hat verloren.“ Unter seinem Arm klemmt ein Streifen Papier.\n\nDer Messingschlüssel liegt kalt in deiner Hand. Du hast ihn aus diesem Buch, das stimmt. Aber in den Griff ist ein kleiner Bierkrug geprägt, und das ist ein seltsames Wappen für ein Kloster.",
+      "notes": [
+        {
+          "text": "Er blinzelt links zuerst."
+        }
+      ],
+      "effects": {
+        "set_flags": [
+          "hohenstill"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Ihm den Messingschlüssel geben",
+          "to": "15",
+          "requires": {
+            "item": "Messingschlüssel"
+          },
+          "effects": {
+            "remove_items": [
+              "Messingschlüssel"
+            ]
+          }
+        },
+        {
+          "text": "Mit ihm um die Wette schweigen",
+          "check": {
+            "attribute": "geduld",
+            "dc": 12,
+            "success": "15",
+            "failure": "16"
+          }
+        },
+        {
+          "text": "Stumm auf den Krug im Griff zeigen",
+          "check": {
+            "attribute": "wissen",
+            "dc": 13,
+            "success": "15",
+            "failure": "16"
+          },
+          "requires": {
+            "item": "Messingschlüssel"
+          }
+        }
+      ]
+    },
+    "15": {
+      "title": "Der letzte Streifen",
+      "illustration": "library",
+      "sound": "still",
+      "text": "Der Abt verneigt sich knapp und führt dich in die Bibliothek. Auf dem Pult liegt ein Buch aufgeschlagen. Er legt den Streifen hinein wie ein Lesezeichen und lässt dich allein.\n\n„Ich habe das Licht ausgemacht.“\n\nDu liest es zweimal. Dann siehst du es vor dir, ohne dass es irgendwo stünde: eine Tür, durch deren Ritze Licht fällt, und auf der anderen Seite einen, der davorsteht und klopft. Und dann fällt kein Licht mehr durch die Ritze. Hinten im Saal steht eine kleine Pforte offen. Es riecht dort nach Schnee und nach Holzfeuer.",
+      "shifts": [
+        {
+          "from": "Du liest es zweimal.",
+          "to": "Er hat es gesehen."
+        }
+      ],
+      "effects": {
+        "set_flags": [
+          "streifen_5"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Durch die Pforte gehen, dem Feuer nach",
+          "to": "17"
+        },
+        {
+          "text": "Noch eine Weile in der Stille sitzen bleiben",
+          "to": "17",
+          "effects": {
+            "attributes": {
+              "geduld": 1
+            }
+          }
+        }
+      ]
+    },
+    "16": {
+      "title": "Fundsachen",
+      "illustration": "cloakroom",
+      "sound": "still",
+      "text": "Mitten im Satz tritt dein Fuß ins Leere. Du fällst durch das Weiß, und weich landet man dort nicht. Als du wieder Luft bekommst, hängen über dir Mäntel, sehr viele, und keiner passt zum anderen.\n\n„Zwischen den Büchern fällt allerhand herunter“, sagt jemand, der eben einen davon ausbürstet. „Mäntel. Schirme. Nebenfiguren. Hängt alles bei mir.“ Er hilft dir auf und bürstet dich gleich mit ab. Den Streifen hast du nicht mehr.\n\n„Vorhin war schon einer da“, sagt er. „Der kommt jedes Jahr und fragt, ob bei mir eine Tür abgegeben wurde.“ Er zeigt auf den Ausgang. „Draußen macht er dann immer Feuer.“",
+      "effects": {
+        "hp": -2
+      },
+      "choices": [
+        {
+          "text": "Hinausgehen und nach dem Feuer suchen",
+          "to": "17"
+        },
+        {
+          "text": "Den Seitengang ins fünfte Buch nehmen",
+          "to": "14",
+          "requires": {
+            "not_flag": "hohenstill"
+          }
+        }
+      ]
+    },
+    "17": {
+      "title": "Einer am Feuer",
+      "illustration": "mountain_pass",
+      "sound": "nacht",
+      "text": "Wo die Bücher aufhören, liegt eine Höhle, und darin brennt ein Feuer. Der Mann daneben rückt zur Seite, ehe du fragst. „Arne“, sagt er. „Und du liest also immer bis zum Schluss. Ich habe dir an den Rand geschrieben.“ Er überlegt. „Das Freundliche war von mir.“\n\nDann erzählt er. Von seiner Schwester Thea, von einem dummen Streit und von der Schneenacht, in der er doch bei ihr geklopft hat, dreimal, Pause, dreimal, wie früher als Kind. Sie hat nicht aufgemacht. „Seitdem gehe ich durch ihre Bücher. Überall Türen. Ihre ist nie dabei.“\n\nEr legt Holz nach. „Weißt du vielleicht“, fragt er, viel zu beiläufig, „ob sie geschlafen hat?“",
+      "again": {
+        "any": "Wo die Bücher aufhören, liegt eine Höhle, und darin brennt ein Feuer. Der Mann daneben hat dir schon Platz gemacht. „Arne“, sagt er. „Aber das weißt du ja. Setz dich. Ich habe dir wieder an den Rand geschrieben.“\n\nEr erzählt es noch einmal, und du lässt ihn. Von seiner Schwester Thea, von einem dummen Streit und von der Schneenacht, in der er doch bei ihr geklopft hat, dreimal, Pause, dreimal, wie früher als Kind. Sie hat nicht aufgemacht. „Seitdem gehe ich durch ihre Bücher. Überall Türen. Ihre ist nie dabei.“\n\nEr legt Holz nach. „Beim letzten Mal habe ich dich etwas gefragt“, sagt er. „Ich frage es noch einmal. Hat sie geschlafen?“"
+      },
+      "choices": [
+        {
+          "text": "„Sie war wach.“",
+          "to": "18",
+          "requires": {
+            "flag": "streifen_4"
+          }
+        },
+        {
+          "text": "„Sie hat das Licht ausgemacht.“",
+          "to": "18",
+          "requires": {
+            "flag": "streifen_5"
+          }
+        },
+        {
+          "text": "„Ich weiß es nicht. Komm mit und frag sie.“",
+          "to": "18"
+        },
+        {
+          "text": "„Ja. Sie hat fest geschlafen.“",
+          "to": "19"
+        }
+      ]
+    },
+    "18": {
+      "title": "Und dann?",
+      "illustration": "bedroom",
+      "sound": "kamin",
+      "text": "„Ich stand ja davor“, sagt Arne. „Unter der Tür war Licht. Ich habe geklopft, und da ging es aus. Ich wollte nur wissen, was du sagst.“\n\nEr erzählt von der Kammer, in der sie als Kinder geschlafen haben. Thea lag im Bett und erfand Geschichten. Er zeichnete sie und hängte sie an die Wand, hundertmal denselben Turm. Wenn sie aufhörte, klopfte er ans Holz. Das hieß: Und dann?\n\n„Ich habe ihr einen Brief unter der Tür durchgeschoben und bin am nächsten Abend wieder hin. Da war der Klopfer ab. Das ist auch eine Antwort, dachte ich.“ Er steht auf. „Ich komme mit. Aber sie muss aufmachen, nicht du. Und ohne Klopfer klopfe ich nicht mehr.“",
+      "choices": [
+        {
+          "text": "Mit Arne in das Weiß hinausgehen",
+          "to": "20"
+        },
+        {
+          "text": "Ihn erst zu Ende erzählen lassen, bis die Glut kalt ist",
+          "to": "20",
+          "effects": {
+            "hp": -1,
+            "attributes": {
+              "geduld": 1
+            }
+          }
+        },
+        {
+          "text": "Ihm versprechen, dass alles gut wird",
+          "phantom": true,
+          "phantom_text": "„Das kannst nicht du schreiben“, sagt Arne."
+        }
+      ]
+    },
+    "19": {
+      "title": "Nett von dir",
+      "illustration": "mountain_pass",
+      "sound": "nacht",
+      "text": "Arne nickt lange. Er nimmt einen Zweig, bricht ihn in zwei gleiche Stücke und legt beide ins Feuer.\n\n„Nett von dir“, sagt er. „So habe ich es mir auch erzählt, jahrelang. Es ist eine gute Geschichte. Keiner ist schuld, und alle haben es warm.“\n\nHinter ihm führt die Höhle weiter, fort von den Büchern. Weit hinten ist es hell. Er sieht hin und dann wieder zu dir. „Wenn du dabei bleibst, dann glaube ich es dir“, sagt er. „Ich bin müde genug dafür.“ Das Feuer knackt. Er wartet sehr höflich.",
+      "shifts": [
+        {
+          "from": "Es ist eine gute Geschichte.",
+          "to": "Es ist nur eine Geschichte."
+        }
+      ],
+      "choices": [
+        {
+          "text": "„Sie hat geschlafen“, sagst du noch einmal.",
+          "to": "30"
+        },
+        {
+          "text": "„Nein. Es stimmt nicht. Komm mit.“",
+          "to": "18"
+        }
+      ]
+    },
+    "20": {
+      "title": "Was noch nicht dasteht",
+      "illustration": "snow",
+      "sound": "wind",
+      "text": "Das letzte Gemäuer bleibt hinter euch zurück wie die letzte Zeile eines Kapitels. Dann kommt nur noch Weiß. Der Wind wirft es euch entgegen, und wo es die Haut trifft, vergisst sie, dass sie einmal warm war.\n\n„Hier müsste das Haus stehen!“, ruft Arne. „Sie hat es bloß nie aufgeschrieben!“ Er geht genau in deinen Fußstapfen, und nach einer Weile verstehst du, warum. Es gibt nur dort Boden, wo du hinsiehst.\n\nDu musst den Weg lesen, ehe er dasteht, ein Wort nach dem anderen. Wer dabei eines überspringt, tritt ins Leere.",
+      "notes": [
+        {
+          "text": "Die Schuppe will nach Hause.",
+          "item": "Drachenschuppe"
+        }
+      ],
+      "choices": [
+        {
+          "text": "Der Drachenschuppe folgen, die in deiner Tasche zieht",
+          "to": "22",
+          "requires": {
+            "item": "Drachenschuppe"
+          },
+          "effects": {
+            "remove_items": [
+              "Drachenschuppe"
+            ],
+            "set_flags": [
+              "dach"
+            ]
+          }
+        },
+        {
+          "text": "Wort für Wort gehen und keines überspringen",
+          "check": {
+            "attribute": "geduld",
+            "dc": 12,
+            "success": "22",
+            "failure": "21"
+          }
+        },
+        {
+          "text": "Laut erzählen, wie das Haus aussieht",
+          "check": {
+            "attribute": "wissen",
+            "dc": 12,
+            "success": "22",
+            "failure": "21"
+          }
+        }
+      ]
+    },
+    "21": {
+      "title": "Zu schnell gelesen",
+      "illustration": "wolf",
+      "sound": "wind",
+      "text": "Du hast ein Wort übersprungen. Bis zur Brust sinkst du ein. Deine Hände siehst du noch. Deine Füße stehen irgendwo weiter unten, in einem Satz, den es nicht gibt.\n\nDa treibt ein Stück aus dem ersten Buch vorbei, ein Felsen, ein paar Tannen, ein Mond. Obenauf steht der graue Wolf und heult zu Ende, was er vor langer Zeit angefangen hat. „Dorthin!“, ruft Arne. Er klingt sehr weit weg.\n\nEs wäre leicht, einfach stehen zu bleiben. Das Weiß ist gar nicht mehr kalt. Du weißt aus mindestens zwei Büchern, dass das kein gutes Zeichen ist.",
+      "shifts": [
+        {
+          "from": "Das Weiß ist gar nicht mehr kalt.",
+          "to": "Das Weiß ist beinahe gemütlich."
+        }
+      ],
+      "notes": [
+        {
+          "text": "Nicht hinsetzen!! A."
+        }
+      ],
+      "effects": {
+        "hp": -3
+      },
+      "choices": [
+        {
+          "text": "Auf das Heulen zukriechen",
+          "check": {
+            "attribute": "mut",
+            "dc": 11,
+            "success": "22",
+            "failure": "32"
+          }
+        },
+        {
+          "text": "Nach Arne rufen und dich herausziehen lassen",
+          "to": "22",
+          "effects": {
+            "hp": -3
+          }
+        },
+        {
+          "text": "Nur einen Augenblick ausruhen",
+          "to": "32"
+        }
+      ]
+    },
+    "22": {
+      "title": "Von außen",
+      "illustration": "door_knocker",
+      "sound": "wind",
+      "text": "Dann steht sie da. Erst sind es nur Bretter, dann kommt die Mauer dazu, dann eine Laterne. Die Tür ist bloß angelehnt, und im Spalt siehst du das Feuer der Taverne.\n\nArne bleibt davor stehen und fährt mit dem Daumen über die vier Löcher. „So habe ich mir das vorgestellt“, sagt er und zeigt auf das Bild zu diesem Kapitel. „Mit Klopfer.“ Er steckt die Hände in die Taschen. „Geh vor. Wenn du mich hereinholst, bin ich nur einer, den du hereingeholt hast.“\n\nOben im Haus kratzt eine Feder über Papier, hält inne und streicht etwas durch.",
+      "notes": [
+        {
+          "text": "Er passt. Natürlich passt er.",
+          "item": "Eiserner Türklopfer"
+        },
+        {
+          "text": "Schiefer! Vom Dach. Danke.",
+          "flag": "dach"
+        }
+      ],
+      "choices": [
+        {
+          "text": "Den Türklopfer in die vier Löcher schrauben",
+          "to": "23",
+          "requires": {
+            "item": "Eiserner Türklopfer"
+          },
+          "effects": {
+            "remove_items": [
+              "Eiserner Türklopfer"
+            ],
+            "set_flags": [
+              "klopfer"
+            ]
+          }
+        },
+        {
+          "text": "Arne draußen lassen und zu Thea hinaufgehen",
+          "to": "23"
+        },
+        {
+          "text": "Ihn am Ärmel nehmen und einfach mit hineinziehen",
+          "to": "29"
+        }
+      ]
+    },
+    "23": {
+      "title": "Licht unter der Tür",
+      "illustration": "tower_stairs",
+      "sound": "still",
+      "text": "Das Treppenhaus ist höher als das Dach. Auf einem Tisch liegen Schreibfedern, alle stumpf. Durch eine Luke im Boden sieht man hinab in den Keller, und dort unten ist es schon weiß.\n\nDu steigst, bis du vor einer Tür stehst. Unter ihr liegt ein Streifen Licht. Du hebst die Hand, um zu klopfen, und im selben Augenblick geht es aus.\n\n„Wir haben geschlossen“, sagt eine Frau hinter der Tür. „Schon lange.“ Sie sagt es so dicht am Holz, dass sie wohl genau davor steht. Das Schloss ist aus Messing. Ein kleiner Bierkrug ist hineingeprägt.",
+      "notes": [
+        {
+          "text": "Das macht sie immer. A."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Mit dem Messingschlüssel aufschließen",
+          "to": "24",
+          "requires": {
+            "item": "Messingschlüssel"
+          },
+          "effects": {
+            "remove_items": [
+              "Messingschlüssel"
+            ]
+          }
+        },
+        {
+          "text": "Dich hinsetzen und ihr durch die Tür aus ihren Büchern erzählen",
+          "check": {
+            "attribute": "geduld",
+            "dc": 12,
+            "success": "24",
+            "failure": "23"
+          },
+          "effects": {
+            "hp": -1
+          }
+        },
+        {
+          "text": "Die Tür mit der Schulter aufdrücken",
+          "check": {
+            "attribute": "mut",
+            "dc": 12,
+            "success": "24",
+            "failure": "23"
+          },
+          "effects": {
+            "hp": -2
+          }
+        }
+      ]
+    },
+    "24": {
+      "title": "Thea",
+      "illustration": "scribe_queue",
+      "sound": "kamin",
+      "text": "Eine Kerze brennt wieder. Zwischen Stapeln von Papier sitzt eine Frau und schreibt, auf dem Kopf eine Krone aus Pappe, wie Kinder sie ausschneiden. Sie hat sie wohl vergessen. In der Tür dahinter warten alle, die sie je erfunden hat.\n\n„Alle fünf?“, fragt sie. „Dann weißt du, dass ich mich nie für ein Ende entscheiden konnte. Ich weiß ja nicht, wie es ausgegangen ist.“ Sie spricht nicht von den Büchern.\n\nVor ihr liegt das sechste. Sie hält dir die Feder hin. „Schreib du. Schreib, dass ich aufgemacht habe. Bei dir klingt es vielleicht wahr.“",
+      "shifts": [
+        {
+          "from": "Sie spricht nicht von den Büchern.",
+          "to": "Sie spricht von einer Schneenacht."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Ihr den letzten Streifen hinlegen",
+          "to": "25",
+          "requires": {
+            "flag": "streifen_5"
+          }
+        },
+        {
+          "text": "Ihr den nassen Brief hinlegen",
+          "to": "25",
+          "requires": {
+            "item": "Nasser Brief"
+          }
+        },
+        {
+          "text": "Die Feder nicht nehmen und warten",
+          "check": {
+            "attribute": "geduld",
+            "dc": 13,
+            "success": "25",
+            "failure": "28"
+          }
+        },
+        {
+          "text": "Die Feder nehmen und es so schreiben",
+          "to": "28"
+        },
+        {
+          "text": "Das leere Buch ins Feuer werfen",
+          "to": "31"
+        }
+      ]
+    },
+    "25": {
+      "title": "Die Seite",
+      "illustration": "diary",
+      "sound": "still",
+      "text": "Thea sieht lange auf das Papier. Dann nimmt sie Leim und klebt ein, was von der Seite noch da ist. Was fehlt, schreibt sie dazu. Sie hat es all die Jahre auswendig gewusst.\n\n„Heute Nacht hat es geklopft. Dreimal, eine Pause, dreimal. So klopft nur Arne. Ich war wach. Ich habe das Licht ausgemacht.“\n\n„Er sollte noch einmal klopfen“, sagt sie. „Nur ein einziges Mal, damit ich nachgeben kann. Dann war es still. Am Morgen konnte ich nichts mehr ansehen, was von ihm war. Ich habe es in den Büchern versteckt, in jedem ein Stück.“",
+      "shifts": [
+        {
+          "from": "„Er sollte noch einmal klopfen“, sagt sie.",
+          "to": "„Ich hätte aufstehen sollen“, sagt sie."
+        }
+      ],
+      "choices": [
+        {
+          "text": "„Dann lass ihn noch einmal klopfen.“",
+          "to": "26",
+          "requires": {
+            "flag": "klopfer"
+          }
+        },
+        {
+          "text": "Erst mit ihr das zweite Blatt des Briefs lesen",
+          "to": "26",
+          "requires": {
+            "item": "Nasser Brief",
+            "flag": "klopfer"
+          },
+          "effects": {
+            "remove_items": [
+              "Nasser Brief"
+            ],
+            "set_flags": [
+              "brief"
+            ],
+            "attributes": {
+              "geduld": 3
+            }
+          }
+        },
+        {
+          "text": "Sie bitten, auch ohne Klopfen aufzumachen",
+          "check": {
+            "attribute": "mut",
+            "dc": 15,
+            "success": "27",
+            "failure": "29"
+          },
+          "requires": {
+            "not_flag": "klopfer"
+          }
+        },
+        {
+          "text": "Selbst hinuntergehen und Arne hereinholen",
+          "to": "29"
+        }
+      ]
+    },
+    "26": {
+      "title": "Drei Schläge",
+      "illustration": "tavern",
+      "sound": "kamin",
+      "text": "Es klopft. Drei Schläge, eine Pause, drei Schläge, Eisen auf Eisen, dass in der Stube die Krüge zittern. Thea ist die Treppe hinuntergelaufen und auf der letzten Stufe stehen geblieben. Vor ihr liegen das Feuer, der lange Tisch, die Tür.\n\nSie hat die Kerze in der Hand. Du siehst, wie sie Luft holt, um sie auszublasen.\n\n„Und wenn er böse ist?“, flüstert sie. Dann, noch leiser: „Und wenn nicht?“ Das Zweite scheint schlimmer zu sein. Draußen steht einer im Schnee und zählt. Noch einmal kommt er nicht wieder.",
+      "notes": [
+        {
+          "text": "„Ich klopfe morgen wieder. A.“",
+          "flag": "brief"
+        }
+      ],
+      "choices": [
+        {
+          "text": "Ihr die Tasse mit dem blauen Stern in die Hand geben",
+          "to": "27",
+          "requires": {
+            "item": "Tasse mit blauem Stern"
+          },
+          "effects": {
+            "remove_items": [
+              "Tasse mit blauem Stern"
+            ],
+            "set_flags": [
+              "tasse"
+            ]
+          }
+        },
+        {
+          "text": "Nichts sagen. Neben ihr stehen bleiben.",
+          "check": {
+            "attribute": "geduld",
+            "dc": 13,
+            "success": "27",
+            "failure": "29"
+          }
+        },
+        {
+          "text": "Selbst zur Tür laufen und aufmachen",
+          "to": "29"
+        },
+        {
+          "text": "Schnell umblättern",
+          "phantom": true,
+          "phantom_text": "Diesmal nicht."
+        }
+      ]
+    },
+    "27": {
+      "title": "Eine Zeile frei",
+      "illustration": "two_cups",
+      "sound": "kamin",
+      "text": "Thea macht auf. „Ich war wach“, sagt sie, bevor sie der Mut verlässt. „Ich weiß“, sagt Arne. „Du hast eine Krone auf.“ „Und du hast einen Bart.“ Da müssen sie beide lachen. Es ist noch nicht alles gut. Aber es zieht nicht mehr.\n\nJetzt sitzt er am Tisch vor zwei Tassen, und zu seinen Füßen schläft ein Hund aus einem ganz anderen Buch. Draußen fällt gewöhnlicher Schnee auf einen Weg, der irgendwohin führt.\n\nThea schreibt es auf, die halbe Nacht, und setzt ihren Namen auf den Deckel. Unter den letzten Satz passt noch eine Zeile. Die lässt sie frei und schiebt dir das Buch hin. Arne klopft auf den Tisch, dreimal, Pause, dreimal. „Und dann?“, fragt er. Er fragt dich.",
+      "notes": [
+        {
+          "text": "Meine Tasse! Danke. A.",
+          "flag": "tasse"
+        },
+        {
+          "text": "Schön, dass du wieder da bist.",
+          "again": true
+        }
+      ],
+      "ending": "victory",
+      "ending_label": "Ende – Eine Zeile frei"
+    },
+    "28": {
+      "title": "Schönschrift",
+      "illustration": "starlit_ink",
+      "sound": "nacht",
+      "text": "Du nimmst die Feder und schreibst: Sie stand auf und öffnete ihm. Es klingt gut. Es klingt so gut, dass Thea weint, und da geht unten schon die Tür. Arne kommt herein, jung und vergnügt, mit Schnee auf den Schultern, der nicht schmilzt.\n\nEr ist sehr nett. Er sagt immer das Richtige. Nach einer Woche merkst du, dass er nichts sagt, was du nicht vorher aufgeschrieben hast. Sobald du die Feder weglegst, sitzt er am Tisch und blinzelt nicht.\n\nAlso schreibst du, Abend für Abend, und dein Tee wird kalt. Thea ist glücklich. Nur manchmal klopft es draußen, dreimal, Pause, dreimal. Dann bittet sie dich um einen Satz über den Wind.",
+      "shifts": [
+        {
+          "from": "Thea ist glücklich.",
+          "to": "Thea sieht nie zur Tür."
+        }
+      ],
+      "ending": "neutral",
+      "ending_label": "Ende – Schönschrift"
+    },
+    "29": {
+      "title": "Unter einem Dach",
+      "illustration": "inn",
+      "sound": "taverne",
+      "text": "Arne ist im Warmen. Das ist mehr als vorher. Aber aufgemacht hast du, und das wissen alle drei. Er sitzt vorn an einem der Tische. Thea steht hinter dem Tresen. Dazwischen liegt sehr viel Fußboden.\n\nDas Haus wird nicht mehr weiß, und es kommen sogar wieder Gäste. Sie merken nichts, höchstens, dass der Mann dort vorn jedes Glas sofort bezahlt. „Stimmt so“, sagt er. „Danke“, sagt sie. Längere Gespräche gibt es nicht.\n\nAuf dem Tisch am Feuer liegen jetzt sechs Bücher. Im letzten fehlt ein einziger Satz. Abends sehen dich beide an, als hättest du ihn versehentlich eingesteckt.",
+      "shifts": [
+        {
+          "from": "Dazwischen liegt sehr viel Fußboden.",
+          "to": "Dazwischen liegt eine Schneenacht."
+        }
+      ],
+      "ending": "neutral",
+      "ending_label": "Ende – Unter einem Dach"
+    },
+    "30": {
+      "title": "Eine gute Geschichte",
+      "illustration": "cave",
+      "sound": "hoehle",
+      "text": "„Dann ist es ja gut“, sagt Arne. Er nimmt seinen Stock und geht tiefer in die Höhle hinein, dem Licht nach, fort von allen Türen. Er geht aufrechter als vorhin. Du hast ihm etwas geschenkt.\n\nEinmal bleibt er noch stehen. „Komisch“, ruft er, ohne sich umzudrehen. „Ich hätte schwören können, dass Licht unter der Tür war. Und dass es ausging, als ich geklopft habe.“ Er wartet, ob du etwas sagst. Dann ist er fort.\n\nAm Morgen liegen fünf Bücher auf dem Tisch der Taverne. Das sechste hat niemand geschrieben. Aber wer spätabends die Treppe hinaufsteigt, sieht oben unter einer Tür noch Licht. Wenn man näher kommt, geht es aus.",
+      "ending": "neutral",
+      "ending_label": "Ende – Eine gute Geschichte"
+    },
+    "31": {
+      "title": "Asche",
+      "illustration": "fire",
+      "sound": "kamin",
+      "text": "Für ein Buch, in dem nichts steht, brennt es lange. Der Einband wirft Falten, und die Falten sehen aus wie ein Gesicht, das etwas rufen will. Vielleicht war es nur ein Wort. Vielleicht war es ein Name.\n\nDanach wird nichts mehr weiß. Das Haus bleibt stehen, so wie es ist, mit fünf Büchern und einem guten Feuer. Thea spült die Krüge und sieht zum ersten Mal ausgeschlafen aus. „Es ist besser so“, sagt sie. Wo die Haustür war, ist jetzt Mauer. Dich lässt sie durch das Küchenfenster hinaus.\n\nDu kommst trotzdem wieder, der Bücher wegen. An stillen Abenden klopft es noch, dreimal, Pause, dreimal. Es kommt jetzt aus dem Kamin.",
+      "ending": "neutral",
+      "ending_label": "Ende – Asche",
+      "aftermath": "scorched"
+    },
+    "32": {
+      "title": "Im Weiß",
+      "illustration": "snow",
+      "sound": "still",
+      "text": "Es wird nicht dunkel. Es wird weiß, von den Rändern her, und so still wie in einem Zimmer, in dem gleich jemand etwas sagen will. Das Letzte, was du siehst, ist deine eigene Spur. Sie kommt von einem Haus auf dem Hügel, führt bis zu dir und keinen Schritt weiter.\n\nSo sieht ein Satz aus, den niemand zu Ende geschrieben hat.\n\nDoch Bücher sind geduldig, und leere sind es ganz besonders. Irgendwann legt wieder jemand die Hand auf die erste Seite, um zu sehen, ob sie noch warm ist. Dann klopft es. Vielleicht machst du beim nächsten Mal schneller auf.",
+      "notes": [
+        {
+          "text": "Ich geh dich suchen. A."
+        }
+      ],
+      "ending": "death",
+      "ending_label": "Ende – Im Weiß"
+    }
+  }
+}

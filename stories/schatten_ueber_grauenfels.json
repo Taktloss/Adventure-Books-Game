@@ -1,0 +1,722 @@
+{
+  "id": "schatten_ueber_grauenfels",
+  "title": "Schatten über Grauenfels",
+  "subtitle": "Ein Abenteuer in 25 Seiten",
+  "cover_color": "#5a1a1a",
+  "emblem": "dragon",
+  "sealed": false,
+  "order": 1,
+  "start": "1",
+  "death_page": "25",
+  "hero": {
+    "name": "Wanderer",
+    "hp": 12,
+    "attributes": {
+      "staerke": 2,
+      "geschick": 2,
+      "verstand": 2
+    },
+    "items": [
+      "Kurzschwert",
+      "Brot"
+    ]
+  },
+  "pages": {
+    "1": {
+      "title": "Die Weggabelung",
+      "sound": "nacht",
+      "illustration": "crossroads",
+      "text": "Der Regen hat endlich aufgehört. Drei Tage bist du gewandert, einen Brief in der Tasche, dessen Tinte längst verlaufen ist. Nur ein Satz ist noch zu lesen: „Kommt nach Grauenfels, ehe der Schatten erwacht.“\n\nVor dir teilt sich der Weg an einem schiefen Wegweiser. Links verliert sich eine schmale Spur im Wald. Zwischen den Stämmen hängt Nebel, und irgendwo darin heult ein Tier, lang und klagend.\n\nRechts windet sich ein alter Pfad den Hang hinab. In der Ferne siehst du Lichter, vielleicht ein Dorf. Über allem, schwarz vor dem Abendhimmel, ragt die Ruine von Grauenfels auf. Von hier unten wirkt sie beinahe unversehrt.",
+      "choices": [
+        {
+          "text": "Links in den Wald gehen",
+          "to": "2"
+        },
+        {
+          "text": "Rechts dem Pfad folgen",
+          "to": "3"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Ich ging rechts. Geh du links!"
+        },
+        {
+          "text": "Das ist MEINE Schrift!",
+          "again": true
+        }
+      ],
+      "shifts": [
+        {
+          "from": "„Kommt nach Grauenfels, ehe der Schatten erwacht.“",
+          "to": "„Komm nach Grauenfels. Ich warte auf dich.“"
+        }
+      ],
+      "again": {
+        "any": "Der Regen hat endlich aufgehört. Drei Tage bist du gewandert, einen Brief in der Tasche, dessen Tinte längst verlaufen ist. Nur ein Satz ist noch zu lesen: „Kommt nach Grauenfels, ehe der Schatten erwacht.“\n\nVor dir teilt sich der Weg an einem schiefen Wegweiser. Jemand hat ihn seit deinem letzten Besuch gerade rücken wollen. Links verliert sich eine schmale Spur im Wald. Zwischen den Stämmen hängt Nebel, und irgendwo darin heult ein Tier, lang und klagend.\n\nRechts windet sich ein alter Pfad den Hang hinab. In der Ferne siehst du Lichter, vielleicht ein Dorf. Über allem, schwarz vor dem Abendhimmel, ragt die Ruine von Grauenfels auf. Von hier unten wirkt sie beinahe unversehrt.",
+        "23": "Der Regen hat endlich aufgehört. Drei Tage bist du gewandert, einen Brief in der Tasche, an dem eine silberne Schuppe klebt. Nur ein Satz ist noch zu lesen: „Kommt nach Grauenfels, ehe der Schatten erwacht.“\n\nVor dir teilt sich der Weg an einem schiefen Wegweiser. Links verliert sich eine schmale Spur im Wald. Zwischen den Stämmen hängt Nebel, und irgendwo darin heult ein Tier, lang und klagend.\n\nRechts windet sich ein alter Pfad den Hang hinab. In der Ferne siehst du Lichter, vielleicht ein Dorf. Über allem, schwarz vor dem Abendhimmel, ragt die Ruine von Grauenfels auf. Du warst dir sicher, er sei frei. Von hier unten wirkt sie beinahe unversehrt.",
+        "24": "Der Regen hat endlich aufgehört. Drei Tage bist du gewandert, mit Handschuhen trotz der milden Luft, einen Brief in der Tasche, dessen Tinte längst verlaufen ist. Nur ein Satz ist noch zu lesen: „Kommt nach Grauenfels, ehe der Schatten erwacht.“\n\nVor dir teilt sich der Weg an einem schiefen Wegweiser. Links verliert sich eine schmale Spur im Wald. Zwischen den Stämmen hängt Nebel, und irgendwo darin heult ein Tier, lang und klagend.\n\nRechts windet sich ein alter Pfad den Hang hinab. In der Ferne siehst du Lichter, vielleicht ein Dorf. Diesmal willst du nachsehen. Über allem, schwarz vor dem Abendhimmel, ragt die Ruine von Grauenfels auf. Von hier unten wirkt sie beinahe unversehrt.",
+        "25": "Du schlägst die Augen auf. Der Regen hat endlich aufgehört, und du lebst. Drei Tage bist du gewandert, einen Brief in der Tasche, dessen Tinte längst verlaufen ist. Nur ein Satz ist noch zu lesen: „Kommt nach Grauenfels, ehe der Schatten erwacht.“\n\nVor dir teilt sich der Weg an einem schiefen Wegweiser. Links verliert sich eine schmale Spur im Wald. Zwischen den Stämmen hängt Nebel, und irgendwo darin heult ein Tier, lang und klagend.\n\nRechts windet sich ein alter Pfad den Hang hinab. In der Ferne siehst du Lichter, vielleicht ein Dorf. Über allem, schwarz vor dem Abendhimmel, ragt die Ruine von Grauenfels auf. Von hier unten wirkt sie beinahe unversehrt."
+      }
+    },
+    "2": {
+      "title": "Im Nebelwald",
+      "sound": "wald",
+      "illustration": "forest",
+      "text": "Nach wenigen Schritten verschluckt der Wald das letzte Tageslicht. Moos dämpft deine Tritte, und Wasser tropft von den Zweigen. Du hast das Gefühl, dass die Bäume näher rücken, sobald du nicht hinsiehst.\n\nDa ist es wieder, das Heulen. Diesmal ist es ganz nah und endet in einem Winseln. Im Schlamm entdeckst du die Abdrücke großer Pfoten und daneben dunkle Tropfen.\n\nIn der anderen Richtung steigt eine dünne Rauchfahne zwischen den Kronen auf. Es riecht nach Kräutern und verbranntem Honig.",
+      "choices": [
+        {
+          "text": "Der Blutspur folgen",
+          "to": "4"
+        },
+        {
+          "text": "Auf den Rauch zugehen",
+          "to": "5"
+        }
+      ],
+      "shifts": [
+        {
+          "from": "dass die Bäume näher rücken, sobald du nicht hinsiehst.",
+          "to": "dass die Bäume näher rücken. Sie lesen mit."
+        }
+      ]
+    },
+    "3": {
+      "title": "Die alte Straße",
+      "sound": "nacht",
+      "illustration": "path",
+      "text": "Nach einer Weile wird der Pfad zur Straße. Ihre Pflastersteine sind von Gras überwuchert, doch man kommt gut voran. Unter einem zweiten Wegweiser, der zur Burg hinaufzeigt, steht ein verlassener Karren. Die Deichsel ist gebrochen, die Ladung verschwunden. Tiefe Furchen ziehen sich quer durch das Holz, als hätte etwas mit Krallen danach gegriffen.\n\nHinter der nächsten Biegung liegt das Dorf Unterfels. Die Läden sind geschlossen, aber durch die Ritzen fällt warmes Licht.\n\nDie Straße selbst führt am Dorf vorbei, geradewegs zur Schlucht und zu der Brücke, hinter der die Ruine wartet.",
+      "choices": [
+        {
+          "text": "Im Dorf einkehren",
+          "to": "6"
+        },
+        {
+          "text": "Ohne Halt zur Schlucht weitergehen",
+          "to": "7"
+        },
+        {
+          "text": "Umkehren und nach Hause gehen",
+          "phantom": true,
+          "phantom_text": "So fangen keine Geschichten an."
+        }
+      ]
+    },
+    "4": {
+      "title": "Der graue Wolf",
+      "sound": "nacht",
+      "illustration": "wolf",
+      "text": "Auf einem Felsen steht ein Wolf, so groß wie ein Kalb, und heult den Mond an. Erst aus der Nähe siehst du das Fangeisen an seinem Hinterlauf, halb im Gras verborgen. Als er dich bemerkt, legt er die Ohren an und zeigt die Zähne, doch in seinen gelben Augen steht mehr Schmerz als Zorn.\n\nDas Fangeisen ist alt und seine Feder verrostet. Mit ruhigen Händen ließe es sich öffnen. Du müsstest dafür aber sehr nah an die Zähne heran.\n\nDer Wolf knurrt leise. Er wartet darauf, was du tust.",
+      "choices": [
+        {
+          "text": "Das Fangeisen vorsichtig öffnen",
+          "check": {
+            "attribute": "geschick",
+            "dc": 11,
+            "success": "8",
+            "failure": "9"
+          }
+        },
+        {
+          "text": "Das Tier mit dem Schwert erlegen",
+          "check": {
+            "attribute": "staerke",
+            "dc": 12,
+            "success": "10",
+            "failure": "9"
+          }
+        },
+        {
+          "text": "Zurückweichen und dem Rauch folgen",
+          "to": "5"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Ruhige Hände. Er spürt Angst."
+        }
+      ],
+      "shifts": [
+        {
+          "from": "Der Wolf knurrt leise.",
+          "to": "Der Wolf winselt leise."
+        }
+      ],
+      "again": {
+        "any": "Auf einem Felsen steht ein Wolf, so groß wie ein Kalb, und heult den Mond an. Erst aus der Nähe siehst du das Fangeisen an seinem Hinterlauf, halb im Gras verborgen. Als er dich bemerkt, legt er die Ohren an und zeigt die Zähne, doch dann hält er inne, als käme ihm dein Geruch bekannt vor.\n\nDas Fangeisen ist alt und seine Feder verrostet. Mit ruhigen Händen ließe es sich öffnen. Du müsstest dafür aber sehr nah an die Zähne heran.\n\nDer Wolf knurrt leise. Er wartet darauf, was du tust."
+      }
+    },
+    "5": {
+      "title": "Die Hütte der Kräuterfrau",
+      "sound": "kamin",
+      "illustration": "witch",
+      "text": "Der Rauch kommt aus einer Hütte, die sich an eine uralte Eiche lehnt. Die Tür steht offen. Drinnen rührt eine alte Frau in einem Kessel, ohne aufzublicken.\n\n„Du willst also nach Grauenfels“, sagt sie. „Das wollten viele. Die meisten kamen mit leeren Händen und leerem Kopf.“ Sie lächelt und zeigt dabei drei Zähne. „Bring mir etwas Ehrliches zu essen. Oder beantworte meine Frage: Was wird größer, je mehr man davon wegnimmt?“\n\nIm Kessel blubbert es. Auf dem Regal hinter ihr schimmert etwas Silbernes.",
+      "choices": [
+        {
+          "text": "Ihr dein Brot anbieten",
+          "to": "11",
+          "requires": {
+            "item": "Brot"
+          },
+          "effects": {
+            "remove_items": [
+              "Brot"
+            ]
+          }
+        },
+        {
+          "text": "Das Rätsel lösen",
+          "check": {
+            "attribute": "verstand",
+            "dc": 11,
+            "success": "11",
+            "failure": "12"
+          }
+        },
+        {
+          "text": "Höflich ablehnen und zur Schlucht gehen",
+          "to": "7"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Ein L _ _ _ ?"
+        },
+        {
+          "text": "Hunger macht ehrlich.",
+          "item": "Brot"
+        }
+      ],
+      "again": {
+        "any": "Der Rauch kommt aus einer Hütte, die sich an eine uralte Eiche lehnt. Die Tür steht offen. Drinnen rührt eine alte Frau in einem Kessel, ohne aufzublicken.\n\n„Schon wieder du“, sagt sie. „Nach Grauenfels wollten viele. Die meisten kamen mit leeren Händen und leerem Kopf.“ Sie lächelt und zeigt dabei drei Zähne. „Bring mir etwas Ehrliches zu essen. Oder beantworte meine Frage: Was wird größer, je mehr man davon wegnimmt?“\n\nIm Kessel blubbert es. Auf dem Regal hinter ihr schimmert etwas Silbernes."
+      }
+    },
+    "6": {
+      "title": "Unterfels",
+      "sound": "dorf",
+      "illustration": "village",
+      "text": "Kein Hund bellt, als du durch die Gassen gehst. An jede Tür ist mit Kreide ein Auge gemalt. Ein Mädchen späht durch einen Fensterspalt und flüstert: „Nicht stehen bleiben. Er sieht, wer stehen bleibt.“ Dann schlägt der Laden zu.\n\nAm Marktplatz knarrt ein Schild im Wind: „Zum letzten Krug“. Es ist das einzige Haus, aus dem Stimmen dringen, und es riecht nach Zwiebelsuppe.\n\nHinter dem Platz beginnt der Weg zur Schlucht. Über den Dächern steht die Ruine, und für einen Augenblick glaubst du, dass sich dort oben etwas bewegt.",
+      "choices": [
+        {
+          "text": "Die Schenke betreten",
+          "to": "13"
+        },
+        {
+          "text": "Gleich zur Schlucht aufbrechen",
+          "to": "7"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Die Suppe ist hervorragend!"
+        }
+      ],
+      "shifts": [
+        {
+          "from": "Er sieht, wer stehen bleibt.",
+          "to": "Er sieht, wer hier liest."
+        }
+      ]
+    },
+    "7": {
+      "title": "Die Brücke über die Schlucht",
+      "sound": "fluss",
+      "illustration": "bridge",
+      "text": "Die Schlucht gähnt vor dir wie ein offenes Maul. Tief unten rauscht ein Fluss, den du nur hören kannst. Hinüber führt eine Hängebrücke, oder das, was von ihr übrig ist: zwei Taue und dazwischen ein paar morsche Bretter.\n\nDer Wind lässt das Ganze schwanken. Auf der anderen Seite erkennst du das zerbrochene Tor von Grauenfels.\n\nSeitlich führen in den Fels gehauene Stufen in die Tiefe. Sie sind nass und schmal, enden aber an einer dunklen Öffnung in der Felswand.",
+      "choices": [
+        {
+          "text": "Über die morschen Bretter balancieren",
+          "check": {
+            "attribute": "geschick",
+            "dc": 12,
+            "success": "14",
+            "failure": "15"
+          }
+        },
+        {
+          "text": "Dich mit dem Seil sichern",
+          "to": "14",
+          "requires": {
+            "item": "Seil"
+          }
+        },
+        {
+          "text": "Dem Wolf auf seinem Pfad folgen",
+          "to": "14",
+          "requires": {
+            "flag": "wolf_freund"
+          }
+        },
+        {
+          "text": "Die Stufen hinabsteigen",
+          "to": "16"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Viertes Brett!!"
+        },
+        {
+          "text": "Er kennt den Weg.",
+          "flag": "wolf_freund"
+        }
+      ]
+    },
+    "8": {
+      "title": "Ein Bund im Nebel",
+      "sound": "wald",
+      "illustration": "wolf",
+      "text": "Zoll für Zoll drückst du die Feder nieder. Der heiße Atem des Wolfs streift dein Gesicht. Dann springt das Eisen mit einem Knacken auf.\n\nDas Tier zieht den Lauf heraus und steht einen Herzschlag lang über dir. Es könnte dich zerreißen. Stattdessen stößt es dich mit der Schnauze an, fast behutsam, und hinkt ein paar Schritte voraus. Dort wartet es.\n\nDu hast einen Gefährten gefunden, jedenfalls bis zur Schlucht. Weiter wird er nicht gehen, das spürst du. Doch er kennt Pfade, die auf keiner Karte stehen.",
+      "choices": [
+        {
+          "text": "Gemeinsam dem Rauch nachgehen",
+          "to": "5"
+        },
+        {
+          "text": "Mit dem Wolf zur Schlucht ziehen",
+          "to": "7"
+        }
+      ],
+      "effects": {
+        "set_flags": [
+          "wolf_freund"
+        ]
+      },
+      "shifts": [
+        {
+          "from": "Du hast einen Gefährten gefunden, jedenfalls bis zur Schlucht.",
+          "to": "Ein Gefährte hat dich gefunden, jedenfalls bis zur Schlucht."
+        }
+      ]
+    },
+    "9": {
+      "title": "Zähne im Dunkeln",
+      "sound": "wald",
+      "illustration": "wolf",
+      "text": "Eine falsche Bewegung genügt. Der Wolf wirft sich herum, und seine Zähne schließen sich um deinen Arm. Du reißt dich los und stolperst rückwärts durch die Farne.\n\nHinter dir klirrt die Kette, dann bricht etwas. Als du dich umsiehst, ist der Felsen leer. Nur das verbogene Eisen liegt noch da.\n\nMit einem Streifen deines Hemdes verbindest du die Wunde. Sie brennt, aber du kannst die Finger noch bewegen. Der Wald ist jetzt vollkommen still.",
+      "choices": [
+        {
+          "text": "Beim Rauch Hilfe suchen",
+          "to": "5"
+        },
+        {
+          "text": "Die Zähne zusammenbeißen und zur Schlucht gehen",
+          "to": "7"
+        }
+      ],
+      "effects": {
+        "hp": -3
+      }
+    },
+    "10": {
+      "title": "Ein bitterer Sieg",
+      "sound": "wald",
+      "illustration": "forest",
+      "text": "Es ist schnell vorbei. Der Wolf sinkt ins Moos, und das Gelb seiner Augen erlischt. Du stehst schwer atmend da und wartest auf ein Gefühl von Triumph, das nicht kommt.\n\nAus den Tiefen des Waldes antworten andere Stimmen, eine nach der anderen. Es klingt nicht wie eine Drohung. Es klingt wie Trauer.\n\nDein Arm ist ruhiger geworden und dein Griff fester. Du nimmst einen Reißzahn an dich und gehst, ohne dich noch einmal umzusehen.",
+      "choices": [
+        {
+          "text": "Auf den Rauch zugehen",
+          "to": "5"
+        },
+        {
+          "text": "Den Wald verlassen und zur Schlucht gehen",
+          "to": "7"
+        }
+      ],
+      "effects": {
+        "attributes": {
+          "staerke": 1
+        },
+        "add_items": [
+          "Wolfszahn"
+        ]
+      }
+    },
+    "11": {
+      "title": "Das Geschenk",
+      "sound": "kamin",
+      "illustration": "witch",
+      "text": "„Na also“, brummt die Alte zufrieden. „Ein Loch wird größer, je mehr man wegnimmt. Und ein Herz wird größer, je mehr man gibt.“ Sie schöpft dir eine Schale aus dem Kessel. Die Suppe schmeckt nach Wald und Sommer, und Wärme steigt dir bis in die Fingerspitzen.\n\nDann nimmt sie eine kleine Silberglocke vom Regal. „Der Schatten von Grauenfels war einst ein Wächter. Diese Glocke rief ihn zur Ruhe, als er noch einen Namen hatte. Läute sie erst, wenn du ihm in die Augen siehst.“\n\nAls du dich an der Tür noch einmal umdrehst, ist der Kessel kalt und die Hütte leer.",
+      "choices": [
+        {
+          "text": "Mit der Glocke zur Schlucht aufbrechen",
+          "to": "7"
+        }
+      ],
+      "effects": {
+        "hp": 4,
+        "add_items": [
+          "Silberglocke"
+        ]
+      }
+    },
+    "12": {
+      "title": "Der Zorn der Alten",
+      "sound": "kamin",
+      "illustration": "witch",
+      "text": "„Falsch“, sagt sie leise, und das Feuer unter dem Kessel wird grün. Der Dampf kriecht dir in Mund und Nase. Du hustest, taumelst, und die Wände der Hütte drehen sich um dich.\n\nAls du wieder zu dir kommst, liegst du zwischen den Wurzeln der Eiche. Von der Hütte ist nichts zu sehen, nicht einmal ein Rest von Asche. Dein Kopf dröhnt.\n\nAus der Baumkrone hörst du ein Kichern. „Ein Loch wäre es gewesen. Merk es dir für das nächste Leben!“",
+      "choices": [
+        {
+          "text": "Dich aufrappeln und zur Schlucht gehen",
+          "to": "7"
+        }
+      ],
+      "effects": {
+        "hp": -2
+      },
+      "shifts": [
+        {
+          "from": "Merk es dir für das nächste Leben!",
+          "to": "Merk es dir für das nächste Lesen!"
+        }
+      ]
+    },
+    "13": {
+      "title": "Zum letzten Krug",
+      "sound": "taverne",
+      "illustration": "tavern",
+      "text": "Die Gespräche verstummen, als du eintrittst. Erst als du dich ans Feuer setzt, löst sich die Stille. Die Wirtin stellt dir eine Schüssel Suppe hin und will kein Geld dafür.\n\n„Wer da hinaufgeht, soll wenigstens satt sein“, sagt sie. Ein einarmiger Veteran rückt näher und schiebt dir ein aufgerolltes Seil zu. „Die Brücke ist tückisch. Und noch etwas: Im Hof liegt links die Schatzkammer. Nimm dort nur, was du brauchst. Meine Kameraden nahmen mehr.“\n\nEr sieht ins Feuer und spricht an diesem Abend kein Wort mehr.",
+      "choices": [
+        {
+          "text": "Mit dem Seil zur Schlucht aufbrechen",
+          "to": "7"
+        }
+      ],
+      "effects": {
+        "hp": 3,
+        "add_items": [
+          "Seil"
+        ]
+      },
+      "notes": [
+        {
+          "text": "Hör auf den Mann."
+        }
+      ],
+      "again": {
+        "any": "„Der Platz am Feuer ist noch frei“, sagt jemand, als du eintrittst. Erst als du dich ans Feuer setzt, löst sich die Stille. Die Wirtin stellt dir eine Schüssel Suppe hin und will kein Geld dafür.\n\n„Wer da hinaufgeht, soll wenigstens satt sein“, sagt sie. Ein einarmiger Veteran rückt näher und schiebt dir ein aufgerolltes Seil zu. „Die Brücke ist tückisch. Und noch etwas: Im Hof liegt links die Schatzkammer. Nimm dort nur, was du brauchst. Meine Kameraden nahmen mehr.“\n\nEr sieht ins Feuer und spricht an diesem Abend kein Wort mehr."
+      }
+    },
+    "14": {
+      "title": "Der Hof von Grauenfels",
+      "sound": "wind",
+      "illustration": "ruins",
+      "text": "Du hast es geschafft. Hinter dir liegt die Schlucht, vor dir der Burghof. Mondlicht fällt durch leere Fensterhöhlen, und der Boden ist mit schwarzen Schuppen übersät, jede so groß wie deine Hand.\n\nEine breite Treppe führt hinab in die Gruft der alten Herren von Grauenfels. Kalte Luft steigt daraus empor, und mit ihr ein gleichmäßiges Geräusch wie von Schritten in Rüstung.\n\nLinks steht eine eisenbeschlagene Tür einen Spalt offen. Dahinter glänzt es golden.",
+      "choices": [
+        {
+          "text": "Die Treppe zur Gruft hinabsteigen",
+          "to": "17"
+        },
+        {
+          "text": "Durch die eisenbeschlagene Tür treten",
+          "to": "18"
+        }
+      ],
+      "shifts": [
+        {
+          "from": "Dahinter glänzt es golden.",
+          "to": "Dahinter flüstert es golden."
+        }
+      ]
+    },
+    "15": {
+      "title": "Der Sturz",
+      "sound": "fluss",
+      "illustration": "bridge",
+      "text": "Die Brücke sieht fester aus, als sie ist. Das dritte Brett hält, das vierte nicht. Einen Augenblick lang hängst du an einem einzigen Tau, dann reißt auch das. Die Felswand rast an dir vorbei, und das Wasser trifft dich wie eine Mauer.\n\nDer Fluss wirft dich gegen Steine, zieht dich hinab und spuckt dich wieder aus. Mit letzter Kraft krallst du dich an einen Vorsprung und ziehst dich ans Ufer.\n\nJeder Atemzug schmerzt. Doch vor dir öffnet sich eine Höhle in der Felswand, und tief in ihr schimmert ein schwaches blaues Licht.",
+      "choices": [
+        {
+          "text": "In die Höhle kriechen",
+          "to": "16"
+        }
+      ],
+      "effects": {
+        "hp": -4
+      }
+    },
+    "16": {
+      "title": "Die leuchtende Höhle",
+      "sound": "hoehle",
+      "illustration": "cave",
+      "text": "Pilze bedecken die Wände und tauchen alles in blaues Licht. Zwischen ihnen haben Menschen vor langer Zeit Bilder in den Stein geritzt: einen Drachen, der über einer Burg wacht. Kinder, die ihm Blumen bringen. Dann Männer mit Speeren und einen Drachen, der schwarz geworden ist.\n\nDu begreifst, dass der Schatten nicht immer ein Feind war. Etwas daran schärft deinen Blick für das, was kommt.\n\nAm Ende der Höhle teilt sich der Gang. Eine Leiter führt nach oben an die Luft, eine niedrige Pforte in die Gruft.",
+      "choices": [
+        {
+          "text": "Die Leiter hinaufklettern",
+          "to": "14"
+        },
+        {
+          "text": "Durch die Pforte in die Gruft gehen",
+          "to": "17"
+        }
+      ],
+      "effects": {
+        "attributes": {
+          "verstand": 2
+        }
+      },
+      "notes": [
+        {
+          "text": "Er war einmal gut."
+        }
+      ],
+      "shifts": [
+        {
+          "from": "einen Drachen, der über einer Burg wacht.",
+          "to": "einen Drachen, der über euch wacht."
+        }
+      ]
+    },
+    "17": {
+      "title": "Die Gruft der Herren",
+      "sound": "gruft",
+      "illustration": "crypt",
+      "text": "Steinerne Särge reihen sich zu beiden Seiten. Die Schritte verstummen. Vor dir sitzt ein Ritter, dessen Rüstung leer ist bis auf ein bleiches Glimmen hinter dem Visier.\n\nEr erhebt sich und zieht ein Schwert, das trotz der Dunkelheit leuchtet, als läge die Morgensonne darauf. „Niemand geht zum Wächter“, hallt es aus dem Helm. „Niemand, der seiner nicht würdig ist.“\n\nHinter ihm siehst du das Tor zur großen Halle. Einen anderen Weg gibt es nicht.",
+      "choices": [
+        {
+          "text": "Den Ritter zum Zweikampf fordern",
+          "check": {
+            "attribute": "staerke",
+            "dc": 12,
+            "success": "19",
+            "failure": "20"
+          }
+        },
+        {
+          "text": "Ihn an seinen alten Eid erinnern",
+          "check": {
+            "attribute": "verstand",
+            "dc": 12,
+            "success": "19",
+            "failure": "20"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "text": "Frag ihn nach seinem Eid."
+        }
+      ],
+      "again": {
+        "any": "Steinerne Särge reihen sich zu beiden Seiten. Die Schritte verstummen. Vor dir sitzt ein Ritter, dessen Rüstung leer ist bis auf ein bleiches Glimmen hinter dem Visier.\n\nEr erhebt sich und zieht ein Schwert, das trotz der Dunkelheit leuchtet, als läge die Morgensonne darauf. „Du?“, hallt es aus dem Helm. „Niemand geht zweimal zum Wächter. Niemand, der nichts gelernt hat.“\n\nHinter ihm siehst du das Tor zur großen Halle. Einen anderen Weg gibt es nicht."
+      }
+    },
+    "18": {
+      "title": "Die Schatzkammer",
+      "sound": "hoehle",
+      "illustration": "treasure",
+      "text": "Gold, wohin du blickst. Münzen häufen sich bis an die Decke, dazwischen Kelche, Kronen und Ketten. Es ist mehr, als ein Mensch in zehn Leben ausgeben könnte.\n\nAn der Rückwand lehnt ein schlichtes Schwert. Seine Klinge leuchtet matt, als läge die Morgensonne darauf. Darüber ist ein Satz in den Stein gemeißelt: „Nimm eines und geh in Frieden.“\n\nErst jetzt bemerkst du die Gestalten zwischen den Münzen. Sie sind aus Gold, und ihre Münder stehen offen.",
+      "choices": [
+        {
+          "text": "Nur das leuchtende Schwert nehmen",
+          "to": "22",
+          "effects": {
+            "add_items": [
+              "Sonnenklinge"
+            ]
+          }
+        },
+        {
+          "text": "Dir die Taschen mit Gold füllen",
+          "to": "21"
+        }
+      ],
+      "notes": [
+        {
+          "text": "NUR EINES."
+        }
+      ],
+      "shifts": [
+        {
+          "from": "und ihre Münder stehen offen.",
+          "to": "und einer hat eben geblinzelt."
+        }
+      ]
+    },
+    "19": {
+      "title": "Der Segen des Ritters",
+      "sound": "kamin",
+      "illustration": "knight",
+      "text": "Der Ritter hält inne. Er führt dich in eine Höhle neben der Gruft, in der noch Fackeln brennen, und lässt sich auf eine steinerne Bank sinken. Das Glimmen hinter seinem Visier wird warm wie Kerzenlicht.\n\n„Dreihundert Jahre habe ich auf jemanden wie dich gewartet“, sagt er. „Wir haben ihn verraten, unseren Wächter. Wir gaben ihm Speere für seine Treue. Beende sein Leid, so oder so.“\n\nEr legt dir die Sonnenklinge in die Hände. Dann fällt die Rüstung klirrend in sich zusammen, und das Tor zur großen Halle schwingt auf.",
+      "choices": [
+        {
+          "text": "Die große Halle betreten",
+          "to": "22"
+        }
+      ],
+      "effects": {
+        "add_items": [
+          "Sonnenklinge"
+        ]
+      }
+    },
+    "20": {
+      "title": "Kalter Stahl",
+      "sound": "gruft",
+      "illustration": "crypt",
+      "text": "Du siehst den Hieb kommen, aber nicht schnell genug. Die leuchtende Klinge streift deine Seite, und eine Kälte breitet sich darin aus, die schlimmer ist als der Schmerz. Du gehst zu Boden.\n\nDer Ritter steht über dir. Eine Ewigkeit lang geschieht nichts. Dann senkt er das Schwert. „Du bist nicht würdig“, sagt er. „Aber du bist auch nicht geflohen.“\n\nEr tritt zur Seite und löst sich auf wie Atem in der Winterluft, und mit ihm verschwindet die Klinge. Das Tor steht offen.",
+      "choices": [
+        {
+          "text": "Dich in die große Halle schleppen",
+          "to": "22"
+        }
+      ],
+      "effects": {
+        "hp": -4
+      }
+    },
+    "21": {
+      "title": "Der Fluch des Goldes",
+      "sound": "hoehle",
+      "illustration": "treasure",
+      "text": "Die Münzen sind schwer und angenehm kühl. Erst als du dich zum Gehen wendest, merkst du, dass deine Fingerspitzen glänzen. Sie sind hart geworden und golden, und die Verwandlung kriecht langsam deine Hand hinauf.\n\nDie Tür zum Hof steht noch offen. Wenn du rennst, erreichst du vielleicht die Schlucht, ehe der Fluch dein Herz erreicht. Reich wärst du dann, jedenfalls für den Rest deiner Tage.\n\nOder du wirfst alles fort und gehst mit leeren Taschen weiter, dorthin, wo hinter der Kammer etwas Großes atmet.",
+      "choices": [
+        {
+          "text": "Das Gold fortwerfen und weitergehen",
+          "to": "22"
+        },
+        {
+          "text": "Mit dem Gold davonlaufen",
+          "to": "24",
+          "effects": {
+            "add_items": [
+              "Verfluchtes Gold"
+            ]
+          }
+        }
+      ],
+      "effects": {
+        "hp": -2
+      },
+      "notes": [
+        {
+          "text": "Ich habe es dir doch gesagt."
+        }
+      ]
+    },
+    "22": {
+      "title": "Der Schatten erwacht",
+      "sound": "wind",
+      "illustration": "dragon",
+      "text": "Die große Halle hat kein Dach mehr. Gras wächst zwischen alten Grabsteinen, und in der Mitte liegt etwas, das du für einen Trümmerberg hältst, bis es den Kopf hebt. Schwarze Schwingen entfalten sich und löschen die Sterne aus.\n\n„Noch einer“, grollt der Drache. Rauch quillt zwischen seinen Zähnen hervor. „Kommst du mit einem Speer oder mit einer Lüge?“\n\nIn seiner Brust steckt der abgebrochene Schaft einer uralten Waffe. Die Wunde ringsum glüht. Du hast nur diesen einen Augenblick.",
+      "choices": [
+        {
+          "text": "Die Silberglocke läuten",
+          "to": "23",
+          "requires": {
+            "item": "Silberglocke"
+          }
+        },
+        {
+          "text": "Mit der Sonnenklinge angreifen",
+          "check": {
+            "attribute": "staerke",
+            "dc": 10,
+            "success": "23",
+            "failure": "25"
+          },
+          "requires": {
+            "item": "Sonnenklinge"
+          }
+        },
+        {
+          "text": "Mit dem Kurzschwert angreifen",
+          "check": {
+            "attribute": "staerke",
+            "dc": 16,
+            "success": "23",
+            "failure": "25"
+          }
+        },
+        {
+          "text": "Ihm anbieten, den Speer herauszuziehen",
+          "check": {
+            "attribute": "verstand",
+            "dc": 13,
+            "success": "23",
+            "failure": "25"
+          }
+        },
+        {
+          "text": "Das Buch schnell zuklappen",
+          "phantom": true,
+          "phantom_text": "„Ich sehe dich trotzdem.“",
+          "requires": {
+            "not_item": "Silberglocke"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "text": "Läute sie. Jetzt!",
+          "item": "Silberglocke"
+        },
+        {
+          "text": "Sieh auf die Wunde.",
+          "not_item": "Silberglocke"
+        }
+      ],
+      "shifts": [
+        {
+          "from": "„Kommst du mit einem Speer oder mit einer Lüge?“",
+          "to": "„Oder bist du endlich der, der mich befreit?“"
+        }
+      ],
+      "again": {
+        "any": "Die große Halle hat kein Dach mehr. Gras wächst zwischen alten Grabsteinen, und in der Mitte liegt etwas, das du für einen Trümmerberg hältst, bis es den Kopf hebt. Schwarze Schwingen entfalten sich und löschen die Sterne aus.\n\n„Du kommst mir bekannt vor“, grollt der Drache. Rauch quillt zwischen seinen Zähnen hervor. „Kommst du mit einem Speer oder mit einer Lüge?“\n\nIn seiner Brust steckt der abgebrochene Schaft einer uralten Waffe. Die Wunde ringsum glüht. Du hast nur diesen einen Augenblick."
+      }
+    },
+    "23": {
+      "title": "Morgen über Grauenfels",
+      "sound": "nacht",
+      "illustration": "victory",
+      "text": "Ein Ton liegt in der Luft, hell und lang, und du weißt nicht, ob er von dir kommt oder von den Steinen. Der uralte Speer löst sich aus der Brust des Drachen und zerfällt zu Rost.\n\nMit ihm fällt der Schatten ab. Schuppe um Schuppe wird das Schwarz zu Silber, bis die ganze Halle im ersten Morgenlicht funkelt. Der Wächter senkt den Kopf vor dir. „Ich erinnere mich“, sagt er. „Ich hatte einen Namen.“\n\nDann hebt er sich in den Himmel. Unten im Dorf öffnen sich die Läden, einer nach dem anderen. Noch lange wird man dort von dir erzählen.",
+      "choices": [],
+      "ending": "victory",
+      "notes": [
+        {
+          "text": "Danke, dass du es besser gemacht hast.",
+          "again": true
+        }
+      ],
+      "shifts": [
+        {
+          "from": "Noch lange wird man dort von dir erzählen.",
+          "to": "Dieses Buch wird von dir erzählen."
+        }
+      ],
+      "aftermath": "scale"
+    },
+    "24": {
+      "title": "Der goldene Flüchtling",
+      "sound": "wind",
+      "illustration": "treasure",
+      "text": "Du rennst, bis die Ruine nur noch ein Zahn am Horizont ist. Wie du über die Schlucht gekommen bist, weißt du später nicht mehr. Der Fluch macht an deinem Handgelenk halt, als hätte er genug.\n\nJahre später besitzt du ein großes Haus in einer fernen Stadt. Im Keller steht eine Truhe, die du nie öffnest. Du trägst stets Handschuhe. Die Leute halten das für vornehm.\n\nDoch in manchen Nächten, wenn der Wind von Norden kommt, hörst du ein Grollen. Dann denkst du an die Lichter im Tal unter der Burg und fragst dich, ob dort noch eines brennt. Du hast nie jemanden gefragt.",
+      "choices": [],
+      "ending": "neutral",
+      "shifts": [
+        {
+          "from": "Du trägst stets Handschuhe.",
+          "to": "Du trägst stets zwei Paar Handschuhe."
+        }
+      ],
+      "aftermath": "gold"
+    },
+    "25": {
+      "title": "Das letzte Kapitel",
+      "sound": "still",
+      "illustration": "death",
+      "text": "Die Dunkelheit kommt nicht plötzlich. Sie legt sich um dich wie eine Decke, beinahe freundlich. Das Letzte, was du spürst, ist kalter Stein unter deiner Hand.\n\nIrgendwo schreibt eine Feder einen Satz zu Ende und setzt einen Punkt. In Unterfels malt jemand ein neues Auge an eine Tür.\n\nDoch Bücher sind geduldig. Wer sie zuklappt, kann sie wieder aufschlagen, und am schiefen Wegweiser wartet noch immer eine Weggabelung auf dich.",
+      "choices": [],
+      "ending": "death",
+      "notes": [
+        {
+          "text": "Bis gleich."
+        }
+      ],
+      "again": {
+        "any": "Die Dunkelheit kommt nicht plötzlich. Ihr kennt euch ja schon. Sie legt sich um dich wie eine Decke, beinahe freundlich. Das Letzte, was du spürst, ist kalter Stein unter deiner Hand.\n\nIrgendwo schreibt eine Feder einen Satz zu Ende und setzt einen Punkt. In Unterfels malt jemand ein neues Auge an eine Tür.\n\nDoch Bücher sind geduldig. Wer sie zuklappt, kann sie wieder aufschlagen, und am schiefen Wegweiser wartet noch immer eine Weggabelung auf dich."
+      },
+      "aftermath": "scorched"
+    }
+  }
+}

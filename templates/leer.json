@@ -1,0 +1,54 @@
+{
+  "id": "leer",
+  "title": "Mein neues Buch",
+  "subtitle": "Eine eigene Geschichte",
+  "cover_color": "#2f4a36",
+  "emblem": "star",
+  "order": 100,
+  "start": "1",
+  "death_page": "3",
+  "hero": {
+    "name": "Held",
+    "hp": 10,
+    "attributes": {
+      "staerke": 1,
+      "geschick": 1,
+      "wissen": 1
+    },
+    "items": []
+  },
+  "pages": {
+    "1": {
+      "title": "Der Anfang",
+      "illustration": "path",
+      "text": "Hier beginnt deine Geschichte. Beschreibe, wo dein Held steht und was er sieht.",
+      "choices": [
+        {
+          "text": "Den sicheren Weg nehmen",
+          "to": "2"
+        },
+        {
+          "text": "Etwas wagen",
+          "check": {
+            "attribute": "geschick",
+            "dc": 10,
+            "success": "2",
+            "failure": "3"
+          }
+        }
+      ]
+    },
+    "2": {
+      "title": "Ein gutes Ende",
+      "illustration": "victory",
+      "text": "Erzähle, wie alles gut ausgeht.",
+      "ending": "victory"
+    },
+    "3": {
+      "title": "Ein trauriges Ende",
+      "illustration": "death",
+      "text": "Erzähle, was schiefgegangen ist. Auf diese Seite kommt auch, wer keine Lebenspunkte mehr hat.",
+      "ending": "death"
+    }
+  }
+}

@@ -1,0 +1,974 @@
+{
+  "id": "schreiendes_buch",
+  "title": "Das schreiende Buch",
+  "subtitle": "Ab 18 · Horror in 35 Seiten",
+  "cover_color": "#4a2418",
+  "emblem": "flesh",
+  "sealed": false,
+  "order": 5,
+  "mood": "flesh",
+  "aftermath": "flesh",
+  "note_color": "#5a1a12",
+  "start": "1",
+  "death_page": "30",
+  "madness_page": "31",
+  "mad_at": 3,
+  "madness_text": "Du kannst es nicht länger zurückhalten …",
+  "hero": {
+    "name": "Buchbinder",
+    "hp": 10,
+    "sanity": 6,
+    "sanity_name": "Stille",
+    "sanity_color": "#6a5a78",
+    "attributes": {
+      "geschick": 3,
+      "wissen": 2,
+      "mut": 1
+    },
+    "items": [
+      "Ahle",
+      "Garn"
+    ]
+  },
+  "pages": {
+    "1": {
+      "title": "Kloster Hohenstill",
+      "sound": "gesang",
+      "text": "Über dem Tor hängt eine Tafel: „Wer eintritt, schweige.“ Es schneit. Du hast deine Ahle dabei, dein Garn und dein Falzbein, denn man hat nach dem besten Buchbinder im Land geschickt.\n\nDer Abt begrüßt dich ohne ein Wort. Er schreibt auf eine Schiefertafel: „Eine Naht ist aufgegangen. Bis zum Morgen muss sie geschlossen sein.“ Darunter steht eine Summe, für die man ein Haus bekommt.\n\nIrgendwo unter deinen Füßen schreit jemand. Die Mönche tun, als hörten sie nichts.",
+      "choices": [
+        {
+          "text": "Dem Abt in die Werkstatt folgen",
+          "to": "2"
+        },
+        {
+          "text": "Laut fragen, wer da schreit",
+          "to": "3"
+        },
+        {
+          "text": "Dich erst im Kreuzgang umsehen",
+          "to": "4"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Kalte Hände."
+        },
+        {
+          "text": "Da bist du ja wieder.",
+          "again": true
+        }
+      ],
+      "shifts": [
+        {
+          "from": "Die Mönche tun, als hörten sie nichts.",
+          "to": "Die Mönche tun, als schriest nicht du."
+        }
+      ],
+      "again": {
+        "any": "Über dem Tor hängt eine Tafel: „Wer eintritt, schweige.“ Es schneit. Du hast deine Ahle dabei, dein Garn und dein Falzbein, denn man hat wieder nach dem besten Buchbinder im Land geschickt.\n\nDer Abt nickt, als wärt ihr verabredet. Er schreibt auf eine Schiefertafel: „Eine Naht ist aufgegangen. Bis zum Morgen muss sie geschlossen sein.“ Darunter steht eine Summe, für die man ein Haus bekommt.\n\nIrgendwo unter deinen Füßen schreit jemand. Die Mönche tun, als hörten sie nichts.",
+        "23": "Über dem Tor hängt eine Tafel: „Wer eintritt, schweige.“ Es schneit. Dein Rücken juckt. Du hast deine Ahle dabei, dein Garn und dein Falzbein, denn man hat nach dem besten Buchbinder im Land geschickt.\n\nDer Abt begrüßt dich ohne ein Wort. Er schreibt auf eine Schiefertafel: „Eine Naht ist aufgegangen. Bis zum Morgen muss sie geschlossen sein.“ Darunter steht eine Summe, für die man ein Haus bekommt.\n\nIrgendwo unter deinen Füßen schreit jemand. Die Mönche tun, als hörten sie nichts.",
+        "27": "Über dem Tor hängt eine Tafel: „Wer eintritt, schweige.“ Es schneit. Du hast deine Ahle dabei, dein Garn und dein Falzbein, und du weißt schon, welche Naht es ist.\n\nDer Abt sieht keinen Tag älter aus. Er schreibt auf eine Schiefertafel: „Eine Naht ist aufgegangen. Bis zum Morgen muss sie geschlossen sein.“ Darunter steht eine Summe, für die man ein Haus bekommt.\n\nIrgendwo unter deinen Füßen schreit jemand. Die Mönche tun, als hörten sie nichts.",
+        "30": "Über dem Tor hängt eine Tafel: „Fang noch einmal an.“ Es schneit. Du hast deine Ahle dabei, dein Garn und dein Falzbein, denn man hat nach dem besten Buchbinder im Land geschickt.\n\nDer Abt begrüßt dich ohne ein Wort. Er schreibt auf eine Schiefertafel: „Eine Naht ist aufgegangen. Bis zum Morgen muss sie geschlossen sein.“ Darunter steht eine Summe, für die man ein Haus bekommt.\n\nIrgendwo unter deinen Füßen schreit jemand. Die Mönche tun, als hörten sie nichts.",
+        "31": "Über dem Tor hängt eine Tafel: „Wer eintritt, schweige.“ Es schneit. Du hast deine Ahle dabei, dein Garn und dein Falzbein, denn man hat nach dem besten Buchbinder im Land geschickt.\n\nDer Abt begrüßt dich ohne ein Wort. Er schreibt auf eine Schiefertafel: „Eine Naht ist aufgegangen. Bis zum Morgen muss sie geschlossen sein.“ Darunter steht eine Summe, für die man ein Haus bekommt.\n\nIrgendwo unter deinen Füßen schreist du. Die Mönche tun, als hörten sie nichts.",
+        "32": "Über dem Tor hängt eine Tafel: „Wer eintritt, schweige.“ Es schneit. Du hast deine Ahle dabei, dein Garn und dein Falzbein, denn man hat nach dem besten Buchbinder im Land geschickt. Im Brief war eine Lücke, wo der Name stehen sollte.\n\nDer Abt begrüßt dich ohne ein Wort. Er schreibt auf eine Schiefertafel: „Eine Naht ist aufgegangen. Bis zum Morgen muss sie geschlossen sein.“ Darunter steht eine Summe, für die man ein Haus bekommt.\n\nIrgendwo unter deinen Füßen schreit jemand. Die Mönche tun, als hörten sie nichts.",
+        "33": "Über dem Tor hängt eine Tafel: „Wer eintritt, schweige.“ Es schneit. Du hast deine Ahle dabei, dein Garn und dein Falzbein, denn man hat nach dem besten Buchbinder im Land geschickt.\n\nDer Abt begrüßt dich ohne ein Wort. Er schreibt auf eine Schiefertafel: „Eine Naht ist aufgegangen. Bis zum Morgen muss sie geschlossen sein.“ Darunter steht eine Summe, für die man ein Haus bekommt.\n\nDu hast sie doch alle vorgelesen. Trotzdem schreit unter deinen Füßen jemand. Die Mönche tun, als hörten sie nichts.",
+        "34": "Über dem Tor hängt eine Tafel: „Wer eintritt, schweige.“ Es schneit. Du hast deine Ahle dabei, dein Garn und dein Falzbein, denn man hat nach dem besten Buchbinder im Land geschickt.\n\nDer Abt hat dein Gesicht, nur älter. Er schreibt auf eine Schiefertafel: „Eine Naht ist aufgegangen. Bis zum Morgen muss sie geschlossen sein.“ Darunter steht eine Summe, für die man ein Haus bekommt.\n\nIrgendwo unter deinen Füßen schreit jemand. Die Mönche tun, als hörten sie nichts.",
+        "35": "Über dem Tor hängt eine Tafel: „Wer eintritt, schweige.“ Es schneit Asche. Du hast deine Ahle dabei, dein Garn und dein Falzbein, denn man hat nach dem besten Buchbinder im Land geschickt.\n\nDer Abt begrüßt dich ohne ein Wort. Er schreibt auf eine Schiefertafel: „Eine Naht ist aufgegangen. Bis zum Morgen muss sie geschlossen sein.“ Darunter steht eine Summe, für die man ein Haus bekommt.\n\nIrgendwo unter deinen Füßen schreit jemand. Die Mönche tun, als hörten sie nichts."
+      },
+      "illustration": "monastery"
+    },
+    "2": {
+      "title": "Die Werkstatt",
+      "sound": "gruft",
+      "text": "Das Buch liegt auf einem steinernen Tisch, mit vier Ketten gefesselt. Der Tisch hat eine Rinne und einen Abfluss. In der Mitte des Einbands wölbt sich ein Gesicht. Jemand hat es im Ganzen abgezogen und über das Holz gespannt, und der Mund steht noch so offen wie im letzten Augenblick.\n\nDu legst die Hand darauf, aus Gewohnheit. Es ist warm. Bartstoppeln.\n\nAm Rücken klafft die Naht wie eine frische Wunde, drei Stiche weit, und sie nässt. Aus der Lücke kommt ein leises Wimmern.",
+      "mad_text": "Es hat auf dich gewartet. Es freut sich, dass du wieder da bist. Du warst doch schon einmal da?\n\nDu legst die Hand auf das Leder. Es ist warm, und unter der Oberfläche fühlst du Zeile um Zeile, wie Rippen. Du kannst sie mit den Fingern lesen. Da steht: Nicht so fest.\n\nAm Rücken klafft die Naht. Es ist keine Wunde. Es ist ein Mund, der noch üben muss.",
+      "choices": [
+        {
+          "text": "Die Naht genau untersuchen",
+          "check": {
+            "attribute": "geschick",
+            "dc": 11,
+            "success": "5",
+            "failure": "6"
+          }
+        },
+        {
+          "text": "Das Buch aufschlagen",
+          "to": "7"
+        },
+        {
+          "text": "Leise hinausgehen und mehr herausfinden",
+          "to": "4"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Nicht so grob blättern."
+        }
+      ],
+      "shifts": [
+        {
+          "from": "Aus der Lücke kommt ein leises Wimmern.",
+          "to": "Aus der Lücke kommt ein leises Kichern."
+        }
+      ],
+      "illustration": "workshop"
+    },
+    "3": {
+      "title": "Ein Wort zu viel",
+      "sound": "gesang",
+      "text": "„Wer schreit da?“, fragst du. Deine Stimme hallt durch den Gang. Die Mönche fahren zusammen, als hättest du sie geschlagen. Einer presst dir die Hand auf den Mund.\n\nFür drei Herzschläge ist es vollkommen still.\n\nDann antwortet es aus der Tiefe. „Wer schreit da?“, ruft es. Es ist deine Frage. Es ist auch deine Stimme.",
+      "effects": {
+        "sanity": -3
+      },
+      "choices": [
+        {
+          "text": "Dem Abt schnell in die Werkstatt folgen",
+          "to": "2"
+        },
+        {
+          "text": "Dich losreißen und in den Kreuzgang gehen",
+          "to": "4"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Psst."
+        }
+      ],
+      "illustration": "cloister"
+    },
+    "4": {
+      "title": "Der Kreuzgang",
+      "sound": "gesang",
+      "text": "Die Brüder gehen im Kreis, lautlos, auf Sohlen aus Filz. Sie haben Wachs in den Ohren. Keiner von ihnen ist jung, bis auf einen.\n\nEr heißt Tillo, so steht es auf seinem Kragen. Im Vorübergehen zupft er dich am Ärmel und deutet mit dem Kinn auf die Treppe zum Glockenturm. Die Glocke dort oben hat keinen Klöppel.\n\nAuf der anderen Seite steht die Tür zur Bibliothek offen.",
+      "choices": [
+        {
+          "text": "Tillo in den Glockenturm folgen",
+          "to": "8"
+        },
+        {
+          "text": "Die Bibliothek durchsuchen",
+          "to": "9"
+        },
+        {
+          "text": "An die Arbeit gehen",
+          "to": "2"
+        }
+      ],
+      "illustration": "cloister"
+    },
+    "5": {
+      "title": "Die Naht",
+      "sound": "gruft",
+      "text": "Du beugst dich mit der Lupe darüber. Der Faden ist kein Leinen. Es ist Haar und Sehne, zu dünnen Schnüren gedreht. An einem Ende hängt noch ein Fetzen Kopfhaut.\n\nDu hältst dich am Tisch fest, bis der Raum aufhört zu schwanken. Dann siehst du, was nur ein Binder sieht. Zwischen den Lagen klemmt ein Fingernagel, bis aufs Fleisch abgenutzt. Die Stiche sind nicht gerissen.\n\nJemand hat sie durchtrennt, sauber und geduldig, von innen.",
+      "effects": {
+        "set_flags": [
+          "naht_verstanden"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Das Buch aufschlagen",
+          "to": "7"
+        },
+        {
+          "text": "Die Naht sofort schließen",
+          "to": "10"
+        },
+        {
+          "text": "In der Bibliothek nach Antworten suchen",
+          "to": "9"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Das kitzelt."
+        }
+      ],
+      "shifts": [
+        {
+          "from": "Jemand hat sie durchtrennt, sauber und geduldig, von innen.",
+          "to": "Ich habe sie durchtrennt, sauber und geduldig, von innen."
+        }
+      ],
+      "illustration": "workshop"
+    },
+    "6": {
+      "title": "Ein Tropfen",
+      "sound": "gruft",
+      "text": "Die Ahle rutscht ab und fährt dir durch den Daumen, bis sie am Knochen knirscht. Dein Blut läuft über das Gesicht auf dem Einband und sammelt sich in seinem Mund.\n\nEs schluckt.\n\nDu siehst, wie sich unter dem Leder ein Kehlkopf bewegt, auf und ab. Eine rissige Zunge fährt über die Lippen und sucht nach dem Rest. Dann sagt eine Stimme, ganz nah und ganz sanft, wie du heißt.",
+      "effects": {
+        "hp": -2,
+        "sanity": -1,
+        "set_flags": [
+          "blut"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Das Buch aufschlagen",
+          "to": "7"
+        },
+        {
+          "text": "Rückwärts hinausgehen, in die Bibliothek",
+          "to": "9"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Mehr.",
+          "sanity_max": 3
+        }
+      ],
+      "illustration": "workshop"
+    },
+    "7": {
+      "title": "Aufgeschlagen",
+      "text": "Es sind Häute. Du hast es an den Fingerspitzen gewusst, bevor du es dir erlaubt hast. Auf einer Seite ist ein Nabel, auf einer anderen eine Tätowierung, ein Anker, von Schrift überwuchert.\n\n„Ich war Glasmacherin.“ – „Er fängt an den Fersen an.“ – „Man ist sehr lange wach.“ Die Zeilen sind nicht geschrieben. Sie sind in das Fleisch geschnitten worden und vernarbt, bevor man es abzog.\n\nDie letzte Seite ist leer. Sie ist wärmer als die anderen.",
+      "mad_text": "Jede Seite beginnt mit demselben Wort: „Du“.\n\n„Du hast schöne Haut.“ – „Du hast sie nie gebraucht.“ – „Es ist wie Ausziehen, nur gründlicher.“ Du streichst über einen Nabel, und er ist kitzlig.\n\nDie letzte Seite ist leer. Du hältst deinen Unterarm daneben. Der Farbton stimmt genau.",
+      "choices": [
+        {
+          "text": "Die erste Seite lesen, ganz langsam",
+          "check": {
+            "attribute": "wissen",
+            "dc": 11,
+            "success": "11",
+            "failure": "12"
+          }
+        },
+        {
+          "text": "Die letzte Seite betrachten",
+          "to": "13"
+        },
+        {
+          "text": "Das Buch schließen und zur Ahle greifen",
+          "to": "10"
+        },
+        {
+          "text": "Das Spiel beenden",
+          "phantom": true,
+          "phantom_text": "Das Buch entscheidet, wann Schluss ist.",
+          "requires": {
+            "sanity_max": 4
+          }
+        }
+      ],
+      "notes": [
+        {
+          "text": "Lies mich vor."
+        }
+      ],
+      "shifts": [
+        {
+          "from": "Die letzte Seite ist leer. Sie ist wärmer als die anderen.",
+          "to": "Die letzte Seite ist leer. Sie ist für dich."
+        }
+      ],
+      "illustration": "open_book"
+    },
+    "8": {
+      "title": "Tillos Geheimnis",
+      "sound": "wind",
+      "text": "Unter der stummen Glocke schreibt Tillo in den Staub: „Alle zehn Jahre geht die Naht auf. Alle zehn Jahre holt der Abt einen Binder.“\n\nEr wischt es fort. „Das Buch wird jedes Mal um eine Seite dicker. Wir halten sie fest. Ich musste die Füße halten.“\n\nDu fragst, warum er es dir nicht einfach sagt. Er öffnet den Mund und zeigt es dir. Da ist nur ein vernarbter Stumpf. In der Glocke über euch hängen an Schnüren vierzig getrocknete Zungen. Er drückt dir Bienenwachs in die Hand und weint.",
+      "effects": {
+        "add_items": [
+          "Bienenwachs"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Sofort fliehen, zum Tor",
+          "to": "14"
+        },
+        {
+          "text": "In der Bibliothek nach Beweisen suchen",
+          "to": "9"
+        },
+        {
+          "text": "Dir das Buch ansehen",
+          "to": "2"
+        }
+      ],
+      "illustration": "belltower"
+    },
+    "9": {
+      "title": "Das Verzeichnis",
+      "sound": "still",
+      "text": "In der Bibliothek stehen tausend Bücher, und alle sind stumm. Auf dem Pult liegt ein schmales Heft: „Verzeichnis der Buchbinder zu Hohenstill“. Neunzehn Namen, jeder zehn Jahre nach dem vorigen. Hinter jedem steht: „Naht geschlossen.“\n\nDer zwanzigste Name ist deiner. Die Tinte ist längst trocken. Auch hinter ihm steht: „Naht geschlossen.“\n\nGanz oben, vor dem ersten Namen, hat jemand eine Zeile so gründlich ausgekratzt, dass das Papier durchscheint.",
+      "effects": {
+        "sanity": -1,
+        "add_items": [
+          "Namensliste"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Den Abt zur Rede stellen",
+          "to": "15",
+          "requires": {
+            "not_flag": "abt_gesprochen"
+          }
+        },
+        {
+          "text": "Den Abt beim Namen rufen",
+          "to": "29",
+          "requires": {
+            "flag": "veit"
+          }
+        },
+        {
+          "text": "Mit dem Heft zum Buch gehen",
+          "to": "7"
+        },
+        {
+          "text": "Zum Tor laufen",
+          "to": "14"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Dein Name ist hübsch."
+        }
+      ],
+      "shifts": [
+        {
+          "from": "Neunzehn Namen, jeder zehn Jahre nach dem vorigen.",
+          "to": "Zwanzig Namen, jeder zehn Jahre nach dem vorigen."
+        }
+      ],
+      "again": {
+        "any": "In der Bibliothek stehen tausend Bücher, und alle sind stumm. Auf dem Pult liegt ein schmales Heft: „Verzeichnis der Buchbinder zu Hohenstill“. Neunzehn Namen, jeder zehn Jahre nach dem vorigen. Hinter jedem steht: „Naht geschlossen.“\n\nDer zwanzigste Name ist deiner. Der einundzwanzigste auch. Auch hinter ihm steht: „Naht geschlossen.“\n\nGanz oben, vor dem ersten Namen, hat jemand eine Zeile so gründlich ausgekratzt, dass das Papier durchscheint."
+      },
+      "illustration": "library"
+    },
+    "10": {
+      "title": "Der erste Stich",
+      "text": "Du fädelst das Garn ein. Der Einband zuckt, als die Nadel eindringt, und eine wässrige Perle Blut läuft am Faden entlang. Du stichst durch etwas, das sich anfühlt wie eine Lippe.\n\nBeim ersten Stich verstummt eine Stimme mitten im Wort. Beim zweiten verstummt eine andere, erstickt, als hielte ihr jemand den Mund zu. Dieser Jemand bist du.\n\nHinter dem dritten Stich ruft noch einer: „Bitte. Hör doch einmal zu.“",
+      "mad_text": "Du fädelst das Garn ein. Es ist sehr lang und hat genau deine Haarfarbe.\n\nDer erste Stich sitzt. Du spürst ihn im Nacken. Beim zweiten vergisst du das Gesicht deines Vaters. Es ist nicht schlimm. Du weißt ja, auf welcher Seite er steht.\n\n„Bitte“, ruft jemand. „Hör doch einmal zu.“ Du erkennst die Stimme. Es ist deine, nur älter.",
+      "choices": [
+        {
+          "text": "Weiternähen, bis es still ist",
+          "check": {
+            "attribute": "geschick",
+            "dc": 13,
+            "success": "16",
+            "failure": "17"
+          }
+        },
+        {
+          "text": "Wachs in die Ohren stopfen und weiternähen",
+          "to": "16",
+          "requires": {
+            "item": "Bienenwachs"
+          }
+        },
+        {
+          "text": "Die Nadel sinken lassen und zuhören",
+          "to": "18"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Aua."
+        }
+      ],
+      "illustration": "sewing"
+    },
+    "11": {
+      "title": "Anselm",
+      "text": "Du liest leise, Wort für Wort, und unter deinem Finger werden die Buchstaben ruhig. Das Schreien rückt fort, bis nur noch eine einzige Stimme übrig ist, heiser und höflich.\n\n„Danke“, sagt sie. „Ich bin Anselm. Ich habe hundertneunzig Jahre lang gerufen, und du bist der Erste, der bis zum Ende des Satzes liest.“\n\n„Er hat uns nicht getötet, weißt du. Er hat uns aufgeschrieben. Und wer uns bei unserem Namen nennt, der liest uns wieder heraus.“",
+      "effects": {
+        "sanity": 1,
+        "set_flags": [
+          "anselm"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Nach einer weiteren Stimme fragen",
+          "to": "19"
+        },
+        {
+          "text": "Das Ohr an den Einband legen",
+          "to": "18"
+        },
+        {
+          "text": "Es nicht glauben und die Naht schließen",
+          "to": "10"
+        }
+      ],
+      "again": {
+        "any": "Du liest leise, Wort für Wort, und unter deinem Finger werden die Buchstaben ruhig. Das Schreien rückt fort, bis nur noch eine einzige Stimme übrig ist, heiser und höflich.\n\n„Danke“, sagt sie. „Ich bin Anselm. Ich habe hundertneunzig Jahre lang gerufen, und du bist zurückgekommen.“\n\n„Er hat uns nicht getötet, weißt du. Er hat uns aufgeschrieben. Und wer uns bei unserem Namen nennt, der liest uns wieder heraus.“"
+      },
+      "illustration": "open_book"
+    },
+    "12": {
+      "title": "Alle zugleich",
+      "text": "Du liest zu schnell. Du überspringst ein Wort, und das nehmen sie dir übel. Neunzehn Stimmen brechen über dich herein, und jede zeigt dir ihre letzte Stunde.\n\nDu bist auf dem Tisch. Du riechst dich selbst. Du siehst, wie jemand etwas Langes, Nasses von dir hochhebt und prüfend gegen das Licht hält, und es hat deine Leberflecken. Einer zählt immerzu bis zehn, weil er glaubt, dass es dann vorbei ist.\n\nAls du zu dir kommst, hast du dir den Unterarm blutig gekratzt. In deinem Ohr ist etwas geplatzt. Deine Lippen zählen weiter.",
+      "effects": {
+        "hp": -1,
+        "sanity": -2
+      },
+      "choices": [
+        {
+          "text": "Die letzte Seite aufschlagen",
+          "to": "13"
+        },
+        {
+          "text": "Zur Nadel greifen, damit es aufhört",
+          "to": "10"
+        }
+      ],
+      "notes": [
+        {
+          "text": "8 … 9 … 10 … 1 … 2 …"
+        }
+      ],
+      "illustration": "open_book"
+    },
+    "13": {
+      "title": "Die letzte Seite",
+      "sound": "still",
+      "text": "Die Seite ist leer. Dann ist sie es nicht mehr. Braune Buchstaben treten aus dem Pergament wie Schweiß.\n\n„Du liest die letzte Seite“, steht da. „Du fragst dich, wer das geschrieben hat. Du siehst über deine Schulter.“\n\nDu siehst über deine Schulter. Da ist niemand. Als du dich wieder umdrehst, ist ein neuer Satz dazugekommen: „Siehst du?“",
+      "mad_text": "Die Seite ist voll. Es ist deine Handschrift. Du hast das alles schon geschrieben, du hast es nur noch nicht erlebt.\n\n„Du liest die letzte Seite“, steht da. „Du siehst nicht mehr über deine Schulter. Wozu auch? Da steht ja immer jemand.“\n\nAm unteren Rand ist noch Platz für genau einen Satz.",
+      "choices": [
+        {
+          "text": "Weiterlesen",
+          "to": "20"
+        },
+        {
+          "text": "Die Seite herausreißen",
+          "check": {
+            "attribute": "mut",
+            "dc": 12,
+            "success": "21",
+            "failure": "22"
+          }
+        },
+        {
+          "text": "Das Buch zuschlagen",
+          "to": "18"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Hinter dir.",
+          "sanity_max": 3
+        }
+      ],
+      "illustration": "blank_page"
+    },
+    "14": {
+      "title": "Das Tor",
+      "sound": "wind",
+      "text": "Der Schnee im Hof ist unberührt. Es sind auch keine Spuren da, die hereinführen, nicht einmal deine eigenen.\n\nVor dem Tor steht der Abt mit einer Laterne. Er wirkt nicht überrascht. Er hält dir die Schiefertafel entgegen, und die Schrift darauf ist sorgfältig, als hätte er sie schon vor langer Zeit vorbereitet: „Nach der Arbeit.“\n\nHinter ihm hängt der Torschlüssel an der Wand. Hinter dir treten die Brüder aus dem Kreuzgang, einer nach dem anderen.",
+      "choices": [
+        {
+          "text": "Den Abt umstoßen und den Schlüssel greifen",
+          "check": {
+            "attribute": "mut",
+            "dc": 13,
+            "success": "23",
+            "failure": "24"
+          }
+        },
+        {
+          "text": "Nicken und an die Arbeit gehen",
+          "to": "7"
+        },
+        {
+          "text": "Eine Antwort verlangen",
+          "to": "15",
+          "requires": {
+            "not_flag": "abt_gesprochen"
+          }
+        },
+        {
+          "text": "Aufwachen",
+          "phantom": true,
+          "phantom_text": "Du schläfst nicht."
+        }
+      ],
+      "notes": [
+        {
+          "text": "Geh nicht."
+        }
+      ],
+      "shifts": [
+        {
+          "from": "nicht einmal deine eigenen.",
+          "to": "deine führen im Kreis."
+        }
+      ],
+      "illustration": "gate"
+    },
+    "15": {
+      "title": "Der Abt spricht",
+      "sound": "gesang",
+      "text": "Er führt dich in seine Kammer und schließt die Tür. Dann spricht er, und jedes Wort hat eine andere Stimme. Eine Frau sagt „Ich“, ein junger Mann sagt „war“, ein Greis sagt „der Erste“. Bei jedem Wort beult sich sein Hals aus, als müsste es sich vordrängen.\n\nSeine Kutte klafft auf. Darunter ist keine Haut. Da ist nur rotes, glänzendes Fleisch, mit Wachs versiegelt, damit es nicht tropft. Seine eigene war die erste Seite.\n\n„Näh es zu“, sagen sie, „und geh reich nach Hause. Ein Buch braucht einen Einband. Es muss nicht deiner sein.“ An seinem Gürtel klirrt der Schlüssel zu den Ketten.",
+      "mad_text": "Er führt dich in seine Kammer, schließt die Tür und öffnet die Kutte, und was darunter ist, glänzt. Du denkst: wie ordentlich. Kein Schnitt zu viel.\n\n„Ich war der Erste“, sagen seine Stimmen. Eine davon ist deine. Du hast sie heute Morgen noch gehabt.\n\n„Näh es zu und geh nach Hause“, sagst du mit seinem Mund. An seinem Gürtel klirrt ein Schlüssel. Dir ist sehr warm in deiner Haut. Viel zu warm.",
+      "choices": [
+        {
+          "text": "Das Angebot annehmen",
+          "to": "10"
+        },
+        {
+          "text": "Ihm den Schlüssel vom Gürtel reißen",
+          "check": {
+            "attribute": "geschick",
+            "dc": 12,
+            "success": "25",
+            "failure": "24"
+          }
+        },
+        {
+          "text": "Ihn fragen, wie er selbst einmal hieß",
+          "check": {
+            "attribute": "wissen",
+            "dc": 12,
+            "success": "26",
+            "failure": "24"
+          }
+        }
+      ],
+      "effects": {
+        "set_flags": [
+          "abt_gesprochen"
+        ]
+      },
+      "illustration": "abbot"
+    },
+    "16": {
+      "title": "Zugenäht",
+      "sound": "gesang",
+      "text": "Der letzte Knoten sitzt. Es ist die beste Naht deines Lebens, und du wünschst dir, sie wäre es nicht.\n\nDie Stille ist so tief, dass du den Schnee fallen hörst. Der Abt legt dir einen Beutel Gold auf den Tisch und streicht über den Einband wie über den Kopf eines Kindes.\n\nUnter dem Leder bewegt sich etwas, ganz schwach. Es klopft nicht mehr. Es kratzt nur noch.",
+      "effects": {
+        "sanity": 1
+      },
+      "choices": [
+        {
+          "text": "Das Gold nehmen und gehen",
+          "to": "27"
+        },
+        {
+          "text": "Die Naht wieder aufschneiden",
+          "to": "18"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Ich bin noch da."
+        }
+      ],
+      "shifts": [
+        {
+          "from": "Es klopft nicht mehr. Es kratzt nur noch.",
+          "to": "Es kratzt nicht mehr. Es lernt nähen."
+        }
+      ],
+      "illustration": "sewing"
+    },
+    "17": {
+      "title": "Der Faden zieht",
+      "text": "Die Nadel bricht. Der Faden aber näht weiter. Er schlüpft unter deinen Daumennagel und hebt ihn ab wie einen Deckel. Er fährt durch den Handballen, zieht sich fest und beginnt, deinen kleinen Finger an den nächsten zu nähen. Seine Stiche sind schöner als deine.\n\nDu schreist nicht. Du beißt dir ein Stück aus der Lippe, aber du schreist nicht, denn du spürst, dass es genau darauf wartet.\n\nMit den Zähnen reißt du das Garn heraus, Stich für Stich. Es schmeckt nach dir.",
+      "effects": {
+        "hp": -3,
+        "sanity": -1
+      },
+      "choices": [
+        {
+          "text": "Aufhören. Zuhören, was es will",
+          "to": "18"
+        },
+        {
+          "text": "Es noch einmal versuchen",
+          "to": "10"
+        }
+      ],
+      "illustration": "sewing"
+    },
+    "18": {
+      "title": "Unter dem Schrei",
+      "text": "Du legst das Ohr an den Einband, dorthin, wo der Mund ist. Es braucht Mut. Der Schrei ist gewaltig, aber er hat einen Boden, wie ein See.\n\nDu lässt dich hinabsinken. Und dort unten ist es gar kein Schrei. Es sind neunzehn Menschen, die alle dasselbe sagen, jeder ein wenig zu spät, sodass man sie nicht versteht.\n\n„Sag meinen Namen“, sagen sie. „Bitte sag meinen Namen.“",
+      "mad_text": "Du legst das Ohr an den Mund. Er legt sein Ohr an deinen.\n\nDu sinkst durch den Schrei wie durch einen See. Am Grund stehen neunzehn Menschen im Kreis, und zwischen zweien ist eine Lücke. Sie halten sich schon an den Händen, nur dort noch nicht.\n\n„Sag meinen Namen“, bitten sie. Du öffnest den Mund und merkst, dass du nur einen einzigen weißt, und der wird gerade leiser.",
+      "choices": [
+        {
+          "text": "Das Verzeichnis aufschlagen und vorlesen",
+          "to": "28",
+          "requires": {
+            "item": "Namensliste"
+          }
+        },
+        {
+          "text": "Eine einzelne Stimme bitten zu sprechen",
+          "to": "19"
+        },
+        {
+          "text": "In der Bibliothek nach den Namen suchen",
+          "to": "9",
+          "requires": {
+            "not_item": "Namensliste"
+          }
+        },
+        {
+          "text": "Den Kopf schütteln und zur Nadel greifen",
+          "to": "10"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Endlich."
+        }
+      ],
+      "shifts": [
+        {
+          "from": "Bitte sag meinen Namen.“",
+          "to": "Bitte lies nicht weiter.“"
+        }
+      ],
+      "illustration": "face_cover"
+    },
+    "19": {
+      "title": "Klara",
+      "text": "„Klara“, sagt eine Frauenstimme. „Glasmacherin. Ich habe ihm meinen letzten Splitter in den Hals gerammt. Es kam nichts heraus. Da war schon lange nichts mehr drin.“ Sie lacht, und es klingt wie ein Riss in einer Scheibe.\n\n„Er wollte nicht sterben. Also hat er sich selbst aufgeschrieben, vor dem Spiegel, mit dem eigenen Messer. Nur den Namen hat er ausgekratzt, damit der Tod ihn nicht findet. Er hieß Veit.“\n\n„Ohne Namen ist er bloß Fleisch, das noch umhergeht. Wenn ihn jemand ruft, dann findet ihn alles. Und zwar auf einmal.“",
+      "effects": {
+        "sanity": 1,
+        "set_flags": [
+          "veit"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Die Namen aus dem Verzeichnis vorlesen",
+          "to": "28",
+          "requires": {
+            "item": "Namensliste"
+          }
+        },
+        {
+          "text": "Zum Abt gehen und ihn beim Namen rufen",
+          "to": "29"
+        },
+        {
+          "text": "In der Bibliothek nach den Namen suchen",
+          "to": "9",
+          "requires": {
+            "not_item": "Namensliste"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "text": "Sie erzählt so schön."
+        }
+      ],
+      "illustration": "open_book"
+    },
+    "20": {
+      "title": "Es weiß es schon",
+      "sound": "still",
+      "text": "„Du liest weiter“, steht da. „Alle lesen weiter. Gleich kommen zwei Möglichkeiten. Du wirst die zweite nehmen, denn du möchtest wissen, wie es ausgeht.“\n\nDeine Finger liegen auf dem Pergament. Du bist nicht sicher, wo sie aufhören.\n\n„Es geht nicht um das Kloster“, steht ganz unten, in kleiner Schrift. „Es geht um dich, da draußen, mit dem Licht im Gesicht. Halt still. Es tut nicht weh.“",
+      "effects": {
+        "sanity": -2
+      },
+      "choices": [
+        {
+          "text": "Das Buch zuschlagen",
+          "to": "18"
+        },
+        {
+          "text": "Wissen, wie es ausgeht",
+          "to": "30"
+        },
+        {
+          "text": "Eine dritte Möglichkeit wählen",
+          "phantom": true,
+          "phantom_text": "Netter Versuch."
+        }
+      ],
+      "notes": [
+        {
+          "text": "Du liest zu schnell."
+        }
+      ],
+      "again": {
+        "any": "„Du liest weiter“, steht da. „Wie beim letzten Mal. Gleich kommen zwei Möglichkeiten. Du wirst die zweite nehmen, denn du möchtest wissen, wie es ausgeht.“\n\nDeine Finger liegen auf dem Pergament. Du bist nicht sicher, wo sie aufhören.\n\n„Es geht nicht um das Kloster“, steht ganz unten, in kleiner Schrift. „Es geht um dich, da draußen, mit dem Licht im Gesicht. Halt still. Es tut nicht weh.“"
+      },
+      "illustration": "blank_page"
+    },
+    "21": {
+      "title": "Herausgerissen",
+      "sound": "still",
+      "text": "Mit einem Ruck reißt du die Seite aus der Bindung. Das Buch schreit auf, und dieses Mal ist es kein Chor. Es ist eine einzige Stimme, und sie klingt überrascht.\n\nDas Pergament in deiner Hand wird rasch kalt. In der Ecke steht dein Name. Während du hinsiehst, verblasst er.\n\nAuf dem Gang hörst du Filzsohlen. Viele. Sie rennen.",
+      "effects": {
+        "sanity": -1,
+        "set_flags": [
+          "frei"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Durch das Fenster fliehen",
+          "to": "23"
+        },
+        {
+          "text": "Bleiben und den anderen helfen",
+          "to": "18"
+        }
+      ],
+      "illustration": "blank_page"
+    },
+    "22": {
+      "title": "Es hält dich fest",
+      "sound": "still",
+      "text": "Das Pergament reißt nicht. Es gibt nach, wie Haut nachgibt, und schließt sich um deine Finger. Dann beginnt es zu saugen.\n\nVom Handgelenk an löst sich deine Haut, sauber und ohne Eile, wie ein nasser Handschuh. Darunter siehst du deine Sehnen arbeiten. Der Schmerz kommt erst einen Atemzug später, und er ist weiß. Auf dem abgezogenen Streifen erscheinen Buchstaben. Es ist deine Kindheit, und sie ist gut geschrieben.\n\n„Ich“, beginnt die Seite, und wartet.",
+      "effects": {
+        "hp": -2,
+        "sanity": -1
+      },
+      "choices": [
+        {
+          "text": "Die Hand mit aller Kraft zurückreißen",
+          "check": {
+            "attribute": "mut",
+            "dc": 11,
+            "success": "18",
+            "failure": "30"
+          }
+        },
+        {
+          "text": "Weiterdiktieren",
+          "to": "30"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Schön warm, deine Hand."
+        }
+      ],
+      "illustration": "blank_page"
+    },
+    "23": {
+      "title": "Durch den Schnee",
+      "sound": "wind",
+      "text": "Du rennst, bis das Kloster nur noch ein Schatten am Hang ist. Niemand folgt dir. Im Dorf fragt man dich, woher das ganze Blut kommt, und du sagst: vom Rasieren.\n\nDu bindest keine Bücher mehr. Du hast jetzt einen kleinen Laden für Schirme.\n\nAber zwischen deinen Schulterblättern wächst eine Zeile, Narbe um Narbe, und sie juckt, wenn sie frisch ist. Du hast es mit dem Rasiermesser versucht. Am nächsten Morgen stand sie wieder da, eine Reihe tiefer. Und du hast noch nie jemanden gebeten, sie dir vorzulesen.",
+      "choices": [],
+      "ending": "neutral",
+      "ending_label": "Ende – Durch den Schnee",
+      "shifts": [
+        {
+          "from": "Und du hast noch nie jemanden gebeten, sie dir vorzulesen.",
+          "to": "Und jemand liest sie gerade vor."
+        }
+      ],
+      "illustration": "snow"
+    },
+    "24": {
+      "title": "Vier Ketten",
+      "sound": "gruft",
+      "text": "Es sind alte Männer, aber es sind viele. Einer tritt dir in die Rippen, bis sie brechen. Du hörst es, bevor du es spürst.\n\nSie tragen dich in die Werkstatt und legen dir eine der vier Ketten um den Knöchel. Einer wäscht dir mit einem weichen Schwamm den Rücken. Er ist dabei sehr sorgfältig. Mit Kohle zieht er eine Linie, das Rückgrat entlang und über die Schultern, wie ein Schneider.\n\n„Bis zum Morgen“, schreibt der Abt, und sie gehen. Auf dem Tisch hat man die Messer liegen lassen, der Größe nach. Mit dem kleinsten bekommst du das Schloss am Knöchel auf.",
+      "effects": {
+        "hp": -2,
+        "sanity": -1
+      },
+      "choices": [
+        {
+          "text": "Die Naht schließen, wie verlangt",
+          "to": "10"
+        },
+        {
+          "text": "Das Ohr an das Buch legen",
+          "to": "18"
+        },
+        {
+          "text": "Das Buch aufschlagen",
+          "to": "7"
+        }
+      ],
+      "illustration": "workshop"
+    },
+    "25": {
+      "title": "Der Schlüssel",
+      "sound": "gruft",
+      "text": "Du hast den Schlüssel, ehe der Abt begreift. Er will die Brüder rufen, aber neunzehn Stimmen weigern sich. Sie drängen sich in seinem Hals, bis die Haut am Kehlkopf reißt und nur noch Luft herauspfeift.\n\nIn der Werkstatt fallen die Ketten. Das Buch schiebt sich auf dich zu, auf nassen Kanten, und zieht eine Spur über den Stein. Es zittert.\n\nDir wird klar, dass man etwas nicht ankettet, weil es böse ist. Man kettet es an, weil es sonst fortliefe.",
+      "effects": {
+        "set_flags": [
+          "ketten_los"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Ihm zuhören",
+          "to": "18"
+        },
+        {
+          "text": "Es in den Kamin werfen",
+          "to": "35"
+        },
+        {
+          "text": "Es unter den Mantel nehmen und fliehen",
+          "to": "23"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Danke."
+        }
+      ],
+      "illustration": "workshop"
+    },
+    "26": {
+      "title": "Sein Name",
+      "text": "„Wie hast du geheißen?“, fragst du, ganz leise und ganz freundlich. So hat ihn seit zweihundert Jahren niemand mehr etwas gefragt.\n\nDer Abt hebt die Hand, um zu schreiben. Die Kreide bleibt in der Luft stehen. In seinem Gesicht, das auf einmal sitzt wie eine Maske, sucht etwas, findet nichts und sucht weiter.\n\n„Ve…“, sagt er, mit einer dünnen, brüchigen Stimme, und das ist seine eigene. „Vei…“ Dann schlägt er sich die Hand vor den Mund, und in seinen Augen steht nackte Angst.",
+      "effects": {
+        "set_flags": [
+          "veit"
+        ]
+      },
+      "choices": [
+        {
+          "text": "„Veit“, sagst du",
+          "to": "29"
+        },
+        {
+          "text": "Ihn stehen lassen und zum Buch laufen",
+          "to": "18"
+        }
+      ],
+      "illustration": "abbot"
+    },
+    "27": {
+      "title": "Gut bezahlt",
+      "sound": "wind",
+      "text": "Du kaufst das Haus. Es hat dicke Wände. Deine Kunden loben deine Nähte. Besonders das Leder loben sie, so fein, so hell, und du sagst ihnen nicht, woher du es jetzt beziehst.\n\nNachts kratzt es in den Regalen. Du hast dich daran gewöhnt.\n\nZehn Jahre später bringt ein Mann in Filzschuhen einen Brief. Es steht nur ein Satz darin: „Die Naht ist wieder aufgegangen.“ Du merkst, dass du schon den Mantel anhast. Und dass du die Messer eingepackt hast, der Größe nach.",
+      "choices": [],
+      "ending": "neutral",
+      "ending_label": "Ende – Gut bezahlt",
+      "shifts": [
+        {
+          "from": "Du hast dich daran gewöhnt.",
+          "to": "Du kratzt inzwischen zurück."
+        }
+      ],
+      "illustration": "snow"
+    },
+    "28": {
+      "title": "Neunzehn Namen",
+      "sound": "gesang",
+      "text": "Du liest sie vor, einen nach dem anderen, langsam und bis zum Ende. Anselm. Klara. Bei jedem Namen wird eine Seite weiß, und etwas Leichtes streift deine Wange und ist fort.\n\nNach dem neunzehnten ist es so still, dass die Kerze zu flackern wagt. Das Gesicht auf dem Einband hat den Mund geschlossen.\n\nEin Name steht noch da. Deiner. Und darüber ist die ausgekratzte Zeile.",
+      "mad_text": "Du liest sie vor, einen nach dem anderen. Bei jedem Namen wird eine Seite weiß, und bei jedem wirst du ein wenig leichter. Du hoffst, dass das so sein soll.\n\nNach dem neunzehnten ist es still. Das Gesicht auf dem Einband sieht dich an. Es hat deine Augenbrauen.\n\nEin Name steht noch da. Du weißt nicht mehr, wem er gehört. Darüber ist die ausgekratzte Zeile.",
+      "effects": {
+        "sanity": 2
+      },
+      "choices": [
+        {
+          "text": "Den ausgekratzten Namen aussprechen",
+          "to": "33",
+          "requires": {
+            "flag": "veit"
+          }
+        },
+        {
+          "text": "Deinen eigenen Namen vorlesen",
+          "to": "32"
+        },
+        {
+          "text": "Das Buch zuschlagen und gehen",
+          "to": "23"
+        }
+      ],
+      "illustration": "library"
+    },
+    "29": {
+      "title": "Veit",
+      "text": "„Veit“, sagst du, und zweihundert Jahre finden ihn auf einmal. Das Wachs springt ab. Das Fleisch darunter wird grau, dann schwarz, dann flüssig. Er steht noch, als ihm die Augen über die Wangen laufen. Er steht noch, als der Kiefer fällt.\n\n„Ach“, sagt es aus dem, was übrig ist, „so habe ich geklungen.“ Dann klatscht eine leere Kutte auf die Fliesen, und etwas sickert zur Rinne.\n\nDas Buch wartet. Die Brüder in der Tür nehmen sich das Wachs aus den Ohren und sehen dich an.",
+      "choices": [
+        {
+          "text": "Die Namen der Gefangenen vorlesen",
+          "to": "33",
+          "requires": {
+            "item": "Namensliste"
+          }
+        },
+        {
+          "text": "Die Kutte aufheben",
+          "to": "34"
+        },
+        {
+          "text": "Das Buch verbrennen",
+          "to": "35"
+        }
+      ],
+      "illustration": "abbot"
+    },
+    "30": {
+      "title": "Eine neue Seite",
+      "text": "Er fängt wirklich an den Fersen an. Die Brüder halten dich, und Tillo hält die Füße und sieht weg. Du bist sehr lange wach. Du siehst dich selbst zum Trocknen an der Leine hängen, und der Wind bläht dich ein wenig, als würdest du atmen.\n\n„Ich war Buchbinder“, beginnt die neue Seite. „Rechts von mir ist Klara. Wir rufen im Takt, damit man uns besser versteht. Bisher versteht man uns nicht.“\n\n„Du, der das hier liest: Was du gerade berührst, das bin ich. Sag meinen Namen. Du kennst ihn nicht? Dann blättere zurück. Fang noch einmal an.“",
+      "choices": [],
+      "ending": "death",
+      "ending_label": "Ende – Eine neue Seite",
+      "notes": [
+        {
+          "text": "Hier ist noch Platz."
+        }
+      ],
+      "illustration": "open_book"
+    },
+    "31": {
+      "title": "Der Schrei",
+      "text": "Du hast ihn so lange zurückgehalten. Jetzt öffnest du den Mund, und er kommt. Deine Mundwinkel reißen ein. Der Kiefer springt aus dem Gelenk, damit mehr Platz ist. Etwas löst sich im Hals und fliegt mit hinaus. Es ist wunderbar.\n\nAlle hören dich. Den Brüdern läuft das Blut unter dem Wachs hervor. Du spürst kaum, wie sie dich über das Holz spannen, denn du bist beschäftigt.\n\nAls der Morgen graut, legt jemand eine Hand auf dich. „Es ist warm“, sagt eine fremde Stimme. „Bartstoppeln.“ Eine Naht ist aufgegangen. Man hat nach dem besten Buchbinder im Land geschickt.",
+      "choices": [],
+      "ending": "madness",
+      "ending_label": "Ende – Der Schrei",
+      "illustration": "face_cover"
+    },
+    "32": {
+      "title": "Der eigene Name",
+      "sound": "wind",
+      "text": "Du liest ihn vor, wie die anderen, langsam und bis zum Ende. Auch deine Seite wird weiß. Das Buch ist leer. Es ist nur noch ein Buch.\n\nAm Morgen öffnet Tillo das Tor. In seinem Mund ist wieder eine Zunge, und er betastet sie immerzu, als könnte sie ihm fortlaufen. „Danke …“, sagt er und stockt. „Wie war noch dein Name?“\n\nDu öffnest den Mund. Es schneit. Dir fällt nichts ein, und es fehlt dir auch nichts. Du gehst ins Tal hinunter, und unterwegs überlegst du dir einen schönen neuen.",
+      "choices": [],
+      "ending": "neutral",
+      "ending_label": "Ende – Namenlos",
+      "illustration": "snow"
+    },
+    "33": {
+      "title": "Weiße Seiten",
+      "sound": "wind",
+      "text": "Als der letzte Name verklungen ist, seufzt das Buch, und alle Seiten sind weiß. Durch die Werkstatt weht ein Wind, der nach Sommer riecht, nach Glasofen und nach frischem Brot. Dann ist er fort, hinaus in den Schnee.\n\nDie Brüder haben ihre Zungen wieder. Sie reden alle durcheinander und können nicht aufhören. Tillo hängt der Glocke einen Klöppel ein, und sie läutet, bis man im Tal die Fenster aufmacht.\n\nDas leere Buch schenken sie dir. Du trägst es lange mit dir herum. Eines Abends schlägst du die erste Seite auf und schreibst: „Ich“. Es ist deine eigene Schrift. Du siehst trotzdem kurz über die Schulter.",
+      "choices": [],
+      "ending": "victory",
+      "ending_label": "Ende – Weiße Seiten",
+      "notes": [
+        {
+          "text": "Danke, dass du zugehört hast."
+        }
+      ],
+      "shifts": [
+        {
+          "from": "Du siehst trotzdem kurz über die Schulter.",
+          "to": "Du schreibst weiter. Hinter dir liest jemand mit."
+        }
+      ],
+      "illustration": "belltower"
+    },
+    "34": {
+      "title": "Der neue Abt",
+      "sound": "gesang",
+      "text": "Die Kutte passt. Innen ist sie nass, aber daran gewöhnt man sich. Jemand muss schließlich dafür sorgen, dass es nicht wieder schreit, und du kennst dich mit Nähten aus.\n\nIn der ersten Nacht stellst du den Spiegel auf und legst die Messer bereit. Man fängt an den Fersen an. Danach frierst du immer, aber du stirbst nicht mehr. Deinen Namen hast du ausgekratzt. Es fragt ja niemand.\n\nNach zehn Jahren geht eine Naht auf. Du setzt dich an das Pult und schreibst einen Brief an den besten Buchbinder im Land.",
+      "choices": [],
+      "ending": "neutral",
+      "ending_label": "Ende – Der neue Abt",
+      "illustration": "abbot"
+    },
+    "35": {
+      "title": "Im Kamin",
+      "sound": "kamin",
+      "text": "Haut brennt langsam. Sie wirft Blasen, und in jeder Blase öffnet sich ein kleiner Mund. Das Fett läuft zischend in die Glut, und der ganze Raum riecht nach Braten. Dir läuft das Wasser im Mund zusammen. Das wirst du dir nie verzeihen.\n\nDann gehen die Stimmen den Kamin hinauf und zerstreuen sich im Wind.\n\nIm Tal erwacht in dieser Nacht ein Müller und zählt immerzu bis zehn. Seine Frau spricht wie eine Glasmacherin und schneidet sich langsam die Fersen auf. Es gibt jetzt keine Seite mehr, auf der man die Namen nachlesen könnte.",
+      "choices": [],
+      "ending": "neutral",
+      "ending_label": "Ende – Im Kamin",
+      "illustration": "fire"
+    }
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "id": "klassisch",
+  "title": "Der Schatz im Hügel",
+  "subtitle": "Ein kleines Abenteuer",
+  "cover_color": "#5a2a1a",
+  "emblem": "dragon",
+  "order": 100,
+  "start": "1",
+  "death_page": "9",
+  "hero": {
+    "name": "Wanderer",
+    "hp": 10,
+    "attributes": {
+      "staerke": 2,
+      "geschick": 2,
+      "wissen": 1
+    },
+    "items": [
+      "Brot"
+    ]
+  },
+  "pages": {
+    "1": {
+      "title": "Am Kreuzweg",
+      "illustration": "crossroads",
+      "text": "Ein Hirte hat dir von einem Schatz erzählt. Er soll in einem Hügel liegen, gleich hinter dem Dorf.\n\nNun stehst du am Kreuzweg. Links führt ein Pfad in den Wald, rechts siehst du die Dächer des Dorfes.",
+      "choices": [
+        {
+          "text": "In den Wald gehen",
+          "to": "2"
+        },
+        {
+          "text": "Zuerst ins Dorf gehen",
+          "to": "3"
+        }
+      ]
+    },
+    "2": {
+      "title": "Im Wald",
+      "illustration": "forest",
+      "text": "Unter den Bäumen ist es still. Zu still. Zwischen zwei Tannen steht ein Wolf und sieht dich an.\n\nHinter ihm erkennst du den Hügel. Der Wolf knurrt, aber er sieht hungrig aus, nicht böse.",
+      "choices": [
+        {
+          "text": "Dem Wolf dein Brot geben",
+          "to": "4",
+          "requires": {
+            "item": "Brot"
+          },
+          "effects": {
+            "remove_items": [
+              "Brot"
+            ]
+          }
+        },
+        {
+          "text": "Leise vorbeischleichen",
+          "check": {
+            "attribute": "geschick",
+            "dc": 12,
+            "success": "4",
+            "failure": "5"
+          }
+        },
+        {
+          "text": "Zurück und ins Dorf gehen",
+          "to": "3"
+        }
+      ]
+    },
+    "3": {
+      "title": "Im Dorf",
+      "illustration": "village",
+      "text": "Auf dem Dorfplatz verkauft eine alte Frau allerlei Kram. „Zum Hügel willst du?“, fragt sie. „Dann nimm die hier mit. Drinnen ist es finster.“\n\nSie drückt dir eine Laterne in die Hand und will kein Geld dafür.",
+      "effects": {
+        "add_items": [
+          "Laterne"
+        ]
+      },
+      "choices": [
+        {
+          "text": "Durch den Wald zum Hügel gehen",
+          "to": "2"
+        },
+        {
+          "text": "Den Weg über die Wiese nehmen",
+          "to": "4"
+        }
+      ]
+    },
+    "4": {
+      "title": "Der Hügel",
+      "illustration": "cave",
+      "text": "Im Hügel öffnet sich ein Gang, gerade hoch genug für dich. Kalte Luft weht dir entgegen.\n\nNach wenigen Schritten siehst du die Hand vor Augen nicht mehr. Irgendwo tropft Wasser.",
+      "choices": [
+        {
+          "text": "Die Laterne anzünden",
+          "to": "6",
+          "requires": {
+            "item": "Laterne"
+          }
+        },
+        {
+          "text": "Dich im Dunkeln vorantasten",
+          "check": {
+            "attribute": "wissen",
+            "dc": 11,
+            "success": "6",
+            "failure": "7"
+          }
+        }
+      ]
+    },
+    "5": {
+      "title": "Zähne im Dunkeln",
+      "illustration": "wolf",
+      "text": "Ein Ast knackt unter deinem Fuß. Der Wolf springt, und du spürst seine Zähne am Arm. Dann ist er fort, so schnell, wie er gekommen ist.\n\nDer Weg zum Hügel ist frei.",
+      "effects": {
+        "hp": -4
+      },
+      "choices": [
+        {
+          "text": "Zum Hügel gehen",
+          "to": "4"
+        }
+      ]
+    },
+    "6": {
+      "title": "Die Kammer",
+      "illustration": "treasure",
+      "text": "Vor dir liegt eine Kammer. In der Mitte steht eine Truhe mit einem schweren Deckel.\n\nAn der Wand hat jemand eine Warnung eingeritzt: Nimm nur, was du tragen kannst.",
+      "choices": [
+        {
+          "text": "Den Deckel aufstemmen",
+          "check": {
+            "attribute": "staerke",
+            "dc": 11,
+            "success": "8",
+            "failure": "7"
+          }
+        },
+        {
+          "text": "Der Warnung glauben und umkehren",
+          "to": "10"
+        }
+      ]
+    },
+    "7": {
+      "title": "Der Boden gibt nach",
+      "illustration": "ruins",
+      "text": "Ein Stein löst sich, dann der ganze Boden. Du stürzt, rollst einen Hang hinab und landest in einer Pfütze.\n\nDir tut alles weh. Über dir schimmert Licht.",
+      "effects": {
+        "hp": -4
+      },
+      "choices": [
+        {
+          "text": "Zur Kammer hinaufklettern",
+          "to": "6"
+        },
+        {
+          "text": "Nach draußen kriechen",
+          "to": "10"
+        }
+      ]
+    },
+    "8": {
+      "title": "Der Schatz",
+      "illustration": "victory",
+      "text": "Der Deckel springt auf. Gold funkelt dir entgegen, dazwischen liegt ein Brief: „Gut gemacht. Teile es.“\n\nAm Abend feiert das ganze Dorf mit dir.",
+      "ending": "victory"
+    },
+    "9": {
+      "title": "Das Ende der Reise",
+      "illustration": "death",
+      "text": "Deine Kräfte verlassen dich. Du setzt dich an einen Stein und schließt die Augen.\n\nVielleicht erzählt der Hirte eines Tages auch von dir.",
+      "ending": "death"
+    },
+    "10": {
+      "title": "Heimwärts",
+      "illustration": "path",
+      "text": "Du trittst hinaus in die Abendsonne. Der Schatz bleibt, wo er ist.\n\nAber eine gute Geschichte hast du allemal.",
+      "ending": "neutral"
+    }
+  }
+}

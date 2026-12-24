@@ -1,0 +1,207 @@
+{
+  "id": "tiefe",
+  "title": "Das Licht unter dem Steg",
+  "subtitle": "Eine Nacht an der Küste",
+  "cover_color": "#1a2a20",
+  "emblem": "deep",
+  "order": 100,
+  "start": "1",
+  "death_page": "8",
+  "madness_page": "9",
+  "mad_at": 3,
+  "mood": "deep",
+  "aftermath": "wet",
+  "hero": {
+    "name": "Gast",
+    "hp": 8,
+    "sanity": 6,
+    "attributes": {
+      "geschick": 2,
+      "wissen": 2,
+      "mut": 1
+    },
+    "items": [
+      "Taschenlampe"
+    ]
+  },
+  "pages": {
+    "1": {
+      "title": "Das Zimmer am Hafen",
+      "illustration": "bedroom",
+      "text": "Du wachst mitten in der Nacht auf. Unter dem Steg vor deinem Fenster leuchtet das Wasser, grün und ruhig wie ein Atemzug.\n\nDie Wirtin hat dich gewarnt: „Wenn es leuchtet, bleiben Sie im Bett.“",
+      "choices": [
+        {
+          "text": "Hinausgehen und nachsehen",
+          "to": "2"
+        },
+        {
+          "text": "Die Wirtin wecken",
+          "to": "3"
+        }
+      ]
+    },
+    "2": {
+      "title": "Auf dem Steg",
+      "illustration": "harbor",
+      "text": "Die Bretter sind nass, obwohl es nicht geregnet hat. Das Licht wird heller, sobald du näher kommst.\n\nDann hörst du es. Jemand summt, tief unter dir.",
+      "mad_text": "Die Bretter sind warm. Das Licht kennt deinen Namen und spricht ihn richtig aus.\n\nDas Summen kommt nicht von unten. Du summst.",
+      "effects": {
+        "sanity": -1
+      },
+      "choices": [
+        {
+          "text": "Ins Wasser leuchten",
+          "to": "4",
+          "requires": {
+            "item": "Taschenlampe"
+          }
+        },
+        {
+          "text": "Die Ohren zuhalten und weitergehen",
+          "check": {
+            "attribute": "mut",
+            "dc": 10,
+            "success": "5",
+            "failure": "4"
+          }
+        },
+        {
+          "text": "Zurück zum Gasthaus laufen",
+          "to": "3"
+        }
+      ]
+    },
+    "3": {
+      "title": "Die Wirtin",
+      "illustration": "inn",
+      "text": "Die Wirtin sitzt wach am Herd. Sie wirkt nicht überrascht. „Es sucht jemanden, der ihm zuhört“, sagt sie.\n\nSie gibt dir eine kleine Glocke. „Läuten Sie. Dann hört es selbst zu.“",
+      "effects": {
+        "add_items": [
+          "Glocke"
+        ],
+        "sanity": 1
+      },
+      "choices": [
+        {
+          "text": "Mit der Glocke zum Steg gehen",
+          "to": "5"
+        },
+        {
+          "text": "Zum alten Leuchtturm gehen",
+          "to": "6"
+        }
+      ]
+    },
+    "4": {
+      "title": "Etwas sieht zurück",
+      "illustration": "eye",
+      "text": "Du siehst Sand, Tang und einen runden Stein. Dann öffnet sich der Stein.\n\nEr sieht dich lange an. Du vergisst, warum du gekommen bist.",
+      "effects": {
+        "sanity": -2
+      },
+      "choices": [
+        {
+          "text": "Dich losreißen",
+          "check": {
+            "attribute": "geschick",
+            "dc": 11,
+            "success": "5",
+            "failure": "7"
+          }
+        },
+        {
+          "text": "Zurückschauen",
+          "to": "7"
+        }
+      ]
+    },
+    "5": {
+      "title": "Das Lied",
+      "illustration": "beach",
+      "text": "Das Summen ist jetzt überall. Es ist kein böses Lied, nur ein sehr altes. Das Wasser steht still und wartet.",
+      "choices": [
+        {
+          "text": "Die Glocke läuten",
+          "to": "10",
+          "requires": {
+            "item": "Glocke"
+          }
+        },
+        {
+          "text": "Das Lied zu Ende summen",
+          "check": {
+            "attribute": "wissen",
+            "dc": 12,
+            "success": "10",
+            "failure": "7"
+          }
+        },
+        {
+          "text": "Zum Leuchtturm rennen",
+          "to": "6"
+        }
+      ]
+    },
+    "6": {
+      "title": "Der Leuchtturm",
+      "illustration": "lighthouse",
+      "text": "Die Tür steht offen. Oben hängt eine große Lampe, daneben ein Zettel: „Nicht blenden. Es erschrickt.“\n\nVom Fenster aus siehst du, wie groß das Licht im Wasser wirklich ist.",
+      "effects": {
+        "sanity": -1
+      },
+      "choices": [
+        {
+          "text": "Die Lampe trotzdem entzünden",
+          "to": "11"
+        },
+        {
+          "text": "Zum Steg zurückgehen",
+          "to": "5"
+        }
+      ]
+    },
+    "7": {
+      "title": "Bis zu den Knien",
+      "illustration": "sunken_city",
+      "text": "Du stehst im Wasser und weißt nicht, wie du hineingekommen bist. Es ist eiskalt.\n\nUnter dir siehst du Dächer. In einem Fenster brennt Licht.",
+      "effects": {
+        "hp": -3,
+        "sanity": -1
+      },
+      "choices": [
+        {
+          "text": "Zurück an Land kämpfen",
+          "to": "5"
+        },
+        {
+          "text": "Noch einen Schritt gehen",
+          "to": "9"
+        }
+      ]
+    },
+    "8": {
+      "title": "Kaltes Wasser",
+      "illustration": "deep_death",
+      "text": "Das Wasser schließt sich über dir. Es ist stiller, als du gedacht hast.\n\nAm Morgen liegt nur deine Lampe auf dem Steg.",
+      "ending": "death"
+    },
+    "9": {
+      "title": "Du summst",
+      "illustration": "madness",
+      "text": "Das Lied ist schön. Du verstehst nicht, warum du dich je gefürchtet hast.\n\nIn der nächsten Nacht leuchtet es wieder unter dem Steg, und jemand summt mit. Du.",
+      "ending": "madness"
+    },
+    "10": {
+      "title": "Stille",
+      "illustration": "victory",
+      "text": "Ein heller Ton, dann nichts mehr. Das Licht sinkt langsam in die Tiefe, als würde dort unten jemand eine Decke über sich ziehen.\n\n„Danke“, sagt die Wirtin hinter dir. „Jetzt schläft es wieder.“",
+      "ending": "victory"
+    },
+    "11": {
+      "title": "Der neue Wärter",
+      "illustration": "lighthouse_lit",
+      "text": "Das Licht im Wasser zuckt zusammen und verschwindet. Aber du ahnst, dass es wiederkommt, sobald die Lampe erlischt.\n\nAlso bleibst du. Eine Nacht noch. Und dann noch eine.",
+      "ending": "neutral"
+    }
+  }
+}
