@@ -10,6 +10,12 @@
 | cover_tiefe.jpg | cover_deep_*, spine_deep |
 | cover_fratze.jpg | cover_flesh_*, spine_flesh |
 | requisite_elixier.jpg | label.png (Etikett); Flasche danach nachmodelliert |
+| wandschmuck.jpg | wall_shield, wall_skull, wall_banner, wall_torch und der Rahmen von wall_frame |
+| kartenblatt_gross.jpg | Karte in wall_frame |
+| haengelampe.jpg | lantern_glass |
+| requisite_kamin.jpg | hearth_* (Kamin) |
+| requisite_krug.jpg | stave_* (Bierkrug) |
+| Heldenblatt | assets/portraits (zwölf Porträts) |
 | requisite_kerze.jpg, w20.jpg | Vorbild für Kerze und Würfel, keine Bilddaten übernommen |
 
 ## Poly Haven, Lizenz CC0 1.0 (https://polyhaven.com/license)

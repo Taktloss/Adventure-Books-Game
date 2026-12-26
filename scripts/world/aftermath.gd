@@ -3,7 +3,8 @@ extends Node3D
 ## Spuren eines Endes neben und auf einem geschlossenen Buch. Neue Art: Eintrag in KINDS
 ## und eine Funktion _build_<art>(). Liegt im System des geschlossenen Buchs.
 
-const KINDS: Array[String] = ["wet", "scale", "gold", "scorched", "flesh"]
+## "dawn" ist "scale" ohne die Schuppe, wenn sie schon als Andenken auf dem Tisch liegt.
+const KINDS: Array[String] = ["wet", "scale", "dawn", "gold", "scorched", "flesh"]
 const EDGE := Book3D.HINGE + Book3D.COVER_W ## Vorderkante des Deckels
 const FRONT := Book3D.COVER_H * 0.5
 const _NOISE := preload("res://assets/textures/noise.png")
@@ -19,7 +20,10 @@ static func make(id: String, coin: Mesh) -> Aftermath:
 	a.kind = id
 	match id:
 		"wet": a._build_wet()
-		"scale": a._build_scale()
+		"scale":
+			a._build_scale()
+			a._build_dawn()
+		"dawn": a._build_dawn()
 		"gold": a._build_gold(coin)
 		"scorched": a._build_scorched()
 		"flesh": a._build_flesh()
@@ -92,7 +96,10 @@ func _build_scale() -> void:
 	var mi := _mesh(scale_mesh(), scale_material(), _holder(_beside))
 	mi.position = Vector3(EDGE + 0.245, 0.0, -0.36)
 	mi.rotation = Vector3(0.0, deg_to_rad(-21.0), 0.0)
-	# Erstes Tageslicht: flacher, blasser Strahl von links hinten
+
+
+## Erstes Tageslicht: flacher, blasser Strahl von links hinten.
+func _build_dawn() -> void:
 	var dawn := SpotLight3D.new()
 	dawn.light_color = Color(1.0, 0.80, 0.72)
 	dawn.light_energy = 3.6

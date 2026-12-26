@@ -419,8 +419,12 @@ func apply_pose() -> void:
 	var left_visible := left_share > 0.002
 	_page_l.visible = left_visible
 	_block_l.visible = left_visible
+	# Geschlossen zeigt der Block den Schnitt: Die Lagen waeren von weitem duenner als ein Pixel und flimmern
+	var ajar := cover_open > 0.004
 	for layer: MeshInstance3D in _stack[0]:
-		layer.visible = left_visible
+		layer.visible = left_visible and ajar
+	for layer: MeshInstance3D in _stack[1]:
+		layer.visible = ajar
 
 
 func apply_ribbons() -> void:

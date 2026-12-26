@@ -66,6 +66,27 @@ func test_places() -> void:
 	await tree.process_frame
 
 
+func test_outside() -> void:
+	var audio: GameAudio = GameAudio.new()
+	tree.root.add_child(audio)
+	for calls: Array in Weather.CALLS.values():
+		for sound: String in calls + ["thunder_far", "thunder_near"]:
+			eq(audio.play(sound), true, "%s ist da" % sound)
+	audio.start_ambience()
+	audio.set_outside({"rain_loop": 0.5})
+	audio._process(10.0)
+	ok(audio._outside["rain_loop"].playing and is_equal_approx(audio._outside["rain_loop"].volume_linear, 0.5), "Regen vor dem Fenster")
+	eq(audio.playing_loops(), ["fire_loop"] as Array[String], "drinnen bleibt es der Kamin")
+	audio.set_mood("", "hoehle")
+	audio._process(10.0)
+	ok(audio._outside["rain_loop"].volume_linear < 0.2, "auf einer Seite mit eigenem Klang nur leise")
+	audio.set_outside({})
+	audio._process(10.0)
+	ok(not audio._outside["rain_loop"].playing, "Regen hört auf")
+	audio.queue_free()
+	await tree.process_frame
+
+
 func test_every_page_has_a_place() -> void:
 	for file: String in DirAccess.get_files_at("res://stories"):
 		var story: Story = Story.load_file("res://stories/" + file)

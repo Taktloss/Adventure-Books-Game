@@ -82,8 +82,9 @@ func test_hero_file() -> void:
 		FileAccess.open(dir.path_join(Hero.FILE), FileAccess.WRITE).store_string(text)
 		eq(Hero.new(dir, saves).name, "", "kaputte Datei stört nicht")
 	for index: int in Hero.PORTRAITS.size():
-		var picture: AtlasTexture = Hero.portrait_texture(index)
-		ok(Rect2(Vector2.ZERO, picture.atlas.get_size()).encloses(picture.region), "Porträt %d liegt im Bild" % index)
+		eq(Hero.portrait_texture(index).get_size(), Vector2(640, 640), "Porträt %d ist da" % index)
+		ok(Hero.portrait_title(index) != "", "Porträt %d hat einen Namen" % index)
+	eq(Hero.portrait_title(-1), Hero.portrait_title(Hero.PORTRAITS.size() - 1), "reihum")
 
 
 func test_votes() -> void:

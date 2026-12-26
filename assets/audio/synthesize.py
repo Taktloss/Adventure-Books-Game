@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Erzeugt alle Töne des Spiels rein rechnerisch (nur numpy). Aufruf: python3 synthesize.py"""
+"""Erzeugt alle Töne des Spiels rein rechnerisch (nur numpy). Aufruf: python3 synthesize.py
+Nur die Laute von draußen: python3 synthesize.py draussen"""
 import pathlib
+import sys
 import wave
 
 import numpy as np
@@ -405,7 +407,92 @@ def chant_loop():
     return band(0.35 * out / np.max(np.abs(out)) + wet / np.max(np.abs(wet)), 60, 1500)
 
 
+def owl():
+    """Waldkauz mit Widerhall am Waldrand."""
+    out = np.zeros(int(4.0 * RATE))
+    for offset, length, gain in ((0.0, 0.6, 0.7), (1.15, 0.14, 0.4), (1.38, 0.95, 1.0)):
+        x = t(length)
+        trill = 1 + 0.45 * np.sin(2 * np.pi * 13 * x) * (length > 0.8)
+        put(out, np.sin(2 * np.pi * (365 * x + 12 * np.sin(np.pi * x / length))) * np.sin(np.pi * x / length) ** 0.8 * trill, offset, gain)
+    return tail(out, 1.8, 0.45)
+
+
+def wolf():
+    """Ein Wolf heult, ein zweiter antwortet weiter weg."""
+    out = np.zeros(int(7.0 * RATE))
+    for at, base, length, gain in ((0.0, 290, 3.6, 1.0), (2.7, 345, 3.4, 0.45)):
+        x = t(length)
+        s = x / length
+        pitch = base * (1 + 0.62 * np.clip(s / 0.18, 0, 1) ** 0.7 - 0.35 * np.clip((s - 0.62) / 0.38, 0, 1) ** 1.5 + 0.008 * np.sin(2 * np.pi * 5.2 * x))
+        phase = 2 * np.pi * np.cumsum(pitch) / RATE
+        voice = np.sin(phase) + 0.35 * np.sin(2 * phase) + 0.12 * np.sin(3 * phase) + 0.05 * noise(length, 300, 1400)
+        put(out, voice * np.clip(s / 0.12, 0, 1) * np.clip((1 - s) / 0.35, 0, 1), at, gain)
+    return tail(out, 2.4, 0.6)
+
+
+def bell():
+    """Kirchenglocke im Dorf, drei Schläge."""
+    out = np.zeros(int(11.0 * RATE))
+    x = t(5.0)
+    stroke = sum(g * np.sin(2 * np.pi * 196 * k * x) * np.exp(-x * d) for k, g, d in
+        ((0.5, 0.6, 0.55), (1.0, 1.0, 0.8), (1.19, 0.7, 1.0), (1.5, 0.35, 1.4), (2.0, 0.6, 1.6), (2.52, 0.25, 2.6), (3.01, 0.2, 3.5), (4.1, 0.1, 5.0)))
+    for index in range(3):
+        put(out, stroke, index * 2.7, 1.0 - 0.06 * index)
+    return tail(out, 1.6, 0.3)
+
+
+def hoofs():
+    """Ein Reiter trabt übers Pflaster vorbei."""
+    seconds = 8.0
+    out = np.zeros(int(seconds * RATE))
+    at = 0.1
+    while at < seconds - 0.4:
+        near = np.exp(-(((at - 4.0) / 1.9) ** 2))
+        for offset, freq in ((0.0, 420), (0.085, 510)):
+            x = t(0.09)
+            clop = np.sin(2 * np.pi * freq * rng.uniform(0.95, 1.05) * x) * np.exp(-x * 70) + 0.5 * noise(0.09, 500, 2600) * np.exp(-x * 110)
+            put(out, clop, at + offset + rng.uniform(0, 0.012), near * rng.uniform(0.7, 1.0))
+        at += 0.36
+    return tail(out, 0.7, 0.25)
+
+
+def gust():
+    """Eine Böe fährt ums Haus und rüttelt am Laden."""
+    seconds = 5.0
+    x = t(seconds)
+    swell = bump(x, 1.9, 0.9) + 0.5 * bump(x, 3.2, 0.7)
+    out = noise(seconds, 90, 700) * swell + 0.35 * noise(seconds, 480, 620) * swell**2
+    for at in (1.7, 1.86, 2.1, 2.55, 2.68):
+        put(out, thud(150, 0.12, 200, 1800), at, rng.uniform(0.15, 0.4))
+    return out
+
+
+def thunder_far():
+    """Donner hinter den Hügeln, rollt lange aus."""
+    seconds = 7.0
+    x = t(seconds)
+    roll = sum(g * bump(x, c, w) for c, w, g in ((0.9, 0.4, 0.7), (1.8, 0.45, 1.0), (3.0, 0.6, 0.65), (4.4, 0.8, 0.35)))
+    return noise(seconds, 26, 170) * roll * (0.75 + 0.25 * noise(seconds, 1, 7)) + 0.12 * noise(seconds, 170, 600) * roll
+
+
+def thunder_near():
+    """Naher Einschlag: Krachen, dann tiefes Rollen."""
+    seconds = 6.5
+    x = t(seconds)
+    crack = noise(seconds, 300, 4200) * (np.exp(-x * 9) + 0.6 * np.exp(-np.maximum(x - 0.16, 0) * 7) * (x > 0.16))
+    roll = np.clip(x / 0.12, 0, 1) * np.exp(-x * 0.8) + 0.5 * bump(x, 2.4, 0.5)
+    return 0.55 * crack + noise(seconds, 24, 260) * roll * (0.75 + 0.25 * noise(seconds, 1, 9))
+
+
 if __name__ == "__main__":
+    only_outside = "draussen" in sys.argv
+    # Eigener Zufall: Die Laute von draußen hängen nicht von allem davor ab.
+    before, rng = rng, np.random.default_rng(2026)
+    for maker, peak in ((owl, 0.30), (wolf, 0.30), (bell, 0.26), (hoofs, 0.34), (gust, 0.45), (thunder_far, 0.55), (thunder_near, 0.75)):
+        save(maker.__name__, maker(), peak)
+    rng = before
+    if only_outside:
+        sys.exit()
     for maker, peak in ((page_turn, 0.6), (book_open, 0.7), (book_close, 0.8), (dice_roll, 0.75), (seal, 0.65), (click, 0.35)):
         save(maker.__name__, maker(), peak)
     save("fire_loop", fire_loop(), 0.5, fade=False)

@@ -13,10 +13,10 @@ const GIFTS: Array[Dictionary] = [
 	{"id": "glueck", "title": "Glückskind", "text": "Einmal in jedem Durchgang darfst du eine misslungene Probe wiederholen."},
 ]
 const EXTRA_HP: int = 2
-## Bild und Ausschnitt (Mitte x, y und Kantenlänge in Bildpunkten).
-const PORTRAITS: Array = [["magistrate", 428, 212, 230], ["old_gravedigger", 441, 238, 240], ["star_setter", 362, 312, 230], ["witch", 470, 246, 240],
-	["knight", 484, 330, 220], ["memory_stool", 285, 288, 220], ["listening_king", 419, 236, 240], ["first_in_line", 468, 290, 200],
-	["wolf", 335, 190, 250], ["brass_owl", 457, 168, 320]]
+## Bild in assets/portraits und wer darauf zu sehen ist. Gespeichert wird die Nummer: Neue nur hinten anhängen.
+const PORTRAITS: Array = [["wanderer", "Wanderer"], ["gravedigger", "Totengräber"], ["mapmaker", "Kartenzeichnerin"], ["bookbinder", "Buchbinder"],
+	["traveller", "Reisende"], ["dwarf", "Zwergenkrieger"], ["elf", "Elfenschützin"], ["wizard", "Magierin"],
+	["knight", "Ritterin"], ["rogue", "Schurkin"], ["half_orc", "Halbork"], ["bard", "Halblingsbarde"]]
 ## Ab so vielen gefundenen Enden.
 const RANKS: Array = [[0, "Unbeschriebenes Blatt"], [1, "Leseratte"], [4, "Seitenwanderer"], [9, "Abenteurerseele"], [16, "Veteran der Kapitel"], [26, "Legende der Taverne"]]
 const MARKS: Dictionary = {"victory": "Ehrenzeichen", "death": "Narbe", "madness": "Schatten", "neutral": "Erinnerung"}
@@ -84,8 +84,8 @@ static func marks(achievements: Achievements, stories: Array[Story]) -> Array[Di
 
 
 static func portrait_texture(index: int) -> Texture2D:
-	var entry: Array = PORTRAITS[posmod(index, PORTRAITS.size())]
-	var out: AtlasTexture = AtlasTexture.new()
-	out.atlas = load(Story.illustration_path(entry[0]))
-	out.region = Rect2(entry[1] - entry[3] / 2.0, entry[2] - entry[3] / 2.0, entry[3], entry[3])
-	return out
+	return load("res://assets/portraits/%s.png" % PORTRAITS[posmod(index, PORTRAITS.size())][0])
+
+
+static func portrait_title(index: int) -> String:
+	return PORTRAITS[posmod(index, PORTRAITS.size())][1]

@@ -1,7 +1,7 @@
 class_name Keepsakes
 extends RefCounted
 ## Andenken: Wer in einem mitgelieferten Buch ein Ende erreicht hat, findet ein Stück daraus auf dem Tisch.
-## Jedes trägt eine Inschrift. Wer alle hat und sie in der Reihenfolge berührt, die sie erzählen, weckt das geheime Buch.
+## Jedes trägt eine Inschrift. Wer alle auf dem Tisch hat und sie in der Reihenfolge berührt, die sie erzählen, weckt das geheime Buch.
 
 ## Buch -> {id (Modell in KeepsakeTable), title, text}.
 const LIST: Dictionary = {
@@ -11,7 +11,8 @@ const LIST: Dictionary = {
 	"ruf_der_tiefe": {"id": "brief", "title": "Nasser Brief", "text": "„Mein Siegel ist unter einer Schuppe geschmolzen.“"},
 	"schreiendes_buch": {"id": "schluessel", "title": "Messingschlüssel", "text": "„Austrinken. Abschließen. Dann erst lesen.“"},
 }
-const ORDER: Array[String] = ["schuppe", "brief", "klopfer", "tasse", "schluessel"]
+## Was davon auf dem Tisch liegt. Die Tasse steht nur im Charakterbogen, sonst wird der Tisch zu voll.
+const ORDER: Array[String] = ["schuppe", "brief", "klopfer", "schluessel"]
 const SECRET_DIR: String = "res://geheim"
 const ACHIEVEMENT: String = "leeres_buch"
 
@@ -33,6 +34,18 @@ static func owned(achievements: Achievements, bundled: Array[Story]) -> Array[St
 		if LIST.has(story.id) and not achievements.found_endings(story).is_empty():
 			out.append(LIST[story.id]["id"])
 	return out
+
+
+static func on_table(achievements: Achievements, bundled: Array[Story]) -> Array[String]:
+	return owned(achievements, bundled).filter(func(id: String) -> bool: return ORDER.has(id))
+
+
+## Spuren eines Endes, ohne das, was schon als Andenken auf dem Tisch liegt: Es gibt nur eine Drachenschuppe.
+static func traces(story: Story, page_id: String, on_table_now: Array[String]) -> String:
+	var kind: String = story.aftermath_of(page_id)
+	if kind == "scale" and LIST.has(story.id) and on_table_now.has(LIST[story.id]["id"]):
+		return "dawn"
+	return kind
 
 
 ## Berührt ein Andenken. Ein falsches lässt alle wieder erlöschen, beginnt aber selbst neu, wenn es das erste ist.

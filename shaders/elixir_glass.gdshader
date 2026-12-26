@@ -12,9 +12,9 @@ void fragment() {
 	// Wandstaerke: am Umriss lang durch gruenlich graues Glas
 	vec3 c = bg * mix(vec3(0.95, 0.97, 0.94), vec3(0.34, 0.38, 0.33), pow(f, 3.2));
 	float inner = smoothstep(0.80, 0.86, f) * smoothstep(0.95, 0.89, f);
-	c += vec3(0.10, 0.095, 0.08) * inner * 0.5 + vec3(0.003);
+	c += vec3(0.10, 0.095, 0.08) * inner * 0.9 + vec3(0.004);
 	ALBEDO = vec3(0.0);
 	EMISSION = c;
-	ROUGHNESS = 0.07;
-	SPECULAR = 0.32;
+	ROUGHNESS = 0.05;
+	SPECULAR = 0.36;
 }

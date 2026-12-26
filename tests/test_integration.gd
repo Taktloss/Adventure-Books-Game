@@ -223,3 +223,129 @@ func _expect_free(area: Rect2, label: String) -> void:
 		for row: int in 7:
 			covered = covered or main.tavern.book_at(area.position + area.size * Vector2(column / 40.0, row / 6.0)) >= 0
 	ok(not covered, label + " verdeckt ein Buch: %s" % area)
+
+
+## Das Ladebild deckt die Taverne nach und nach auf; danach muss alles so sein wie ohne.
+func test_loading_reveals_everything() -> void:
+	var tavern: Tavern = (load("res://scenes/tavern.tscn") as PackedScene).instantiate()
+	tavern.veil()
+	tree.root.add_child(tavern)
+	tavern.setup_books([{"title": "Probe", "extra": false, "sealed": false}] as Array[Dictionary])
+	var effects: Array[String] = ["glow_enabled", "ssao_enabled", "ssr_enabled", "ssil_enabled", "sdfgi_enabled", "volumetric_fog_enabled"]
+	var state: Callable = func() -> Array: return effects.map(func(effect: String) -> bool: return tavern._set.environment.get(effect))
+	var before_loading: Array = state.call()
+	var steps: Array[float] = []
+	await tavern.unveil(func(part: float) -> void: steps.append(part))
+	eq(state.call(), before_loading, "alle Effekte wieder an")
+	ok(steps.size() > 5, "Balken bewegt sich in %d Schritten" % steps.size())
+	var sorted: Array[float] = steps.duplicate()
+	sorted.sort()
+	eq(steps, sorted, "läuft nie zurück")
+	eq(steps.back(), 1.0, "bis zum Ende")
+	ok(not tree.root.disable_3d, "der Raum wird gezeichnet")
+	tavern.queue_free()
+	await tree.process_frame
+
+
+func test_moon_crosses_the_window() -> void:
+	var room := TavernSet.new()
+	tree.root.add_child(room)
+	await tree.process_frame
+	var glass := WorldMaterials.get_mat("moonglass") as ShaderMaterial
+	room._moon_clock = 0.0
+	room._process(TavernSet.MOON_SECONDS * 0.25)
+	var early: Vector2 = glass.get_shader_parameter("moon")
+	var early_yaw: float = room._moon.rotation_degrees.y
+	room._process(TavernSet.MOON_SECONDS * 0.5)
+	var late: Vector2 = glass.get_shader_parameter("moon")
+	ok(early.x > 0.0 and late.x < 1.0 and late.x > early.x + 0.5, "zieht von links nach rechts durchs Fenster")
+	ok(not is_equal_approx(early_yaw, room._moon.rotation_degrees.y), "sein Licht wandert mit")
+	for part: String in ["lantern_new", "shield", "skull", "banner", "map", "torch"]:
+		ok(room.find_child(part, true, false) != null, "%s hängt im Raum" % part)
+	room.queue_free()
+	await tree.process_frame
+
+
+func test_weather() -> void:
+	var weather: Weather = Weather.new()
+	tree.root.add_child(weather)
+	weather.set_process(false)
+	var seen: Dictionary = {}
+	var thunder: Array[String] = []
+	weather.heard.connect(func(sound: String) -> void:
+		if sound.begins_with("thunder"):
+			thunder.append(sound))
+	var brightest: float = 0.0
+	for i: int in 40000: # gut zweieinhalb Stunden
+		weather._process(0.25)
+		seen[weather.kind] = true
+		brightest = maxf(brightest, weather.flash)
+		if weather.flash > 0.5 and weather.now["storm"] < 0.3:
+			ok(false, "Blitz ohne Gewitter")
+	eq(seen.size(), Weather.KINDS.size(), "jedes Wetter kommt vor: %s" % [seen.keys()])
+	ok(thunder.size() > 10 and brightest > 0.05, "es blitzt und donnert")
+	weather.lightning = false
+	weather.choose("gewitter")
+	var count: int = thunder.size()
+	brightest = 0.0
+	for i: int in 1000:
+		weather._process(0.25)
+		brightest = maxf(brightest, weather.flash)
+	eq(weather.kind, "gewitter", "gewähltes Wetter bleibt")
+	eq(brightest, 0.0, "ohne Blitze bleibt es dunkel")
+	ok(thunder.size() > count, "der Donner bleibt")
+	var offered: Array = GameSettings.SPECS["spiel/wetter"]["options"].map(func(option: Array) -> String: return option[0])
+	eq(offered, [Weather.CHANGING] + Weather.KINDS.keys(), "Einstellungen bieten jedes Wetter an")
+	weather.queue_free()
+	await tree.process_frame
+
+
+func test_weather_is_felt_indoors() -> void:
+	var tavern: Tavern = Tavern.new()
+	tree.root.add_child(tavern)
+	await tree.process_frame
+	var room: TavernSet = tavern._set
+	room.set_process(false)
+	room.weather.set_process(false)
+	room.weather.choose("gewitter")
+	room.weather.now = Weather.KINDS["gewitter"].duplicate()
+	var widest: float = 0.0
+	var strongest: float = 0.0
+	for i: int in 1800: # eine Minute Sturm
+		room.weather._process(0.033)
+		room._process(0.033)
+		widest = maxf(widest, room._lantern.rotation.length())
+		strongest = maxf(strongest, room.draught)
+	ok(strongest > 0.3, "im Sturm zieht es: %.2f" % strongest)
+	ok(widest > deg_to_rad(0.3) and widest < deg_to_rad(4.0), "Laterne schaukelt sacht: %.2f Grad" % rad_to_deg(widest))
+	ok(room.weather.wet > 0.9, "Regen macht nass")
+	ok(room._films[0].get_shader_parameter("wet") > 0.9, "Fensterbrett ist nass")
+	tavern.set_weather_indoors(false)
+	for i: int in 1800:
+		room.weather._process(0.033)
+		room._process(0.033)
+	eq(room.draught, 0.0, "abgeschaltet zieht es nicht")
+	eq(room._films[0].get_shader_parameter("wet"), 0.0, "abgeschaltet bleibt es trocken")
+	ok(room._lantern.rotation.length() < deg_to_rad(0.05), "Laterne kommt zur Ruhe")
+	ok(room.weather.wet > 0.9, "draußen stürmt es weiter")
+	tavern.queue_free()
+	await tree.process_frame
+
+
+func test_shut_books_show_no_thin_sheets() -> void:
+	var book: Book3D = Book3D.new()
+	tree.root.add_child(book)
+	book.setup({"title": "Probe"})
+	for open: float in [0.0, 0.5, 1.0, 0.0]:
+		book.cover_open = open
+		book.apply_pose()
+		eq(book._stack[1].any(func(sheet: MeshInstance3D) -> bool: return sheet.visible), open > 0.0, "Lagen bei %.1f" % open)
+		ok(book._block_r.visible, "der Schnitt ist immer da")
+	book.queue_free()
+	await tree.process_frame
+
+
+func test_start_scene_is_the_loading_screen() -> void:
+	eq(ProjectSettings.get_setting("application/run/main_scene"), "res://scenes/start.tscn", "Spiel beginnt mit dem Ladebild")
+	for path: String in [StartScreen.MAIN_SCENE, StartScreen.TAVERN_SCENE]:
+		ok(ResourceLoader.exists(path), path)

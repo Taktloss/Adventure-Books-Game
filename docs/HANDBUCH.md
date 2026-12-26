@@ -223,6 +223,12 @@ Layout und Tippfehler eines Buches, auch außerhalb von `stories/`, prüft:
 godot --headless --path . --script res://tests/tools/check_layout.gd -- /pfad/zum/buch.json
 ```
 
+## Wetter und Nebel
+
+- `scripts/world/weather.gd`: Wetter vor dem Fenster samt Geräuschen von draußen und Wirkung im Raum (Zugluft, Nässe). Einstellbar unter
+  *Gameplay*, „Wechselnd“ wandert langsam von einem zum nächsten.
+- `scripts/world/table_fog.gd`: Nebel über dem Tisch als `FogVolume`. Die Stärke steht unter *Grafik*, bei 0 ist er aus.
+
 ## Tests
 
 ```bash

@@ -31,7 +31,10 @@ var get_window_mode: Callable = func() -> int: return DisplayServer.window_get_m
 var set_window_mode: Callable = func(mode: int) -> void: DisplayServer.window_set_mode(mode)
 var set_window_size: Callable = func(size: Vector2i) -> void: _center_window(size)
 
-var state: State = State.MENU
+var state: State = State.MENU:
+	set(value):
+		state = value
+		_smooth_over_time()
 var game: GameState
 var saves: SaveManager
 var library: StoryLibrary = StoryLibrary.new()
@@ -185,6 +188,8 @@ func _press(key: Key) -> void:
 	elif way_panel.visible:
 		if key in [KEY_ESCAPE, KEY_K, KEY_ENTER, KEY_KP_ENTER]:
 			way_panel.close()
+		elif key == KEY_LEFT or key == KEY_RIGHT:
+			way_panel.scroll_by(-400.0 if key == KEY_LEFT else 400.0)
 	elif state == State.TITLE:
 		if key != KEY_ESCAPE:
 			title.focus_first()
@@ -434,6 +439,17 @@ func _apply(key: String) -> void:
 			audio.set_volume(0.0 if _in_background and not settings.value("ton/hintergrund") else settings.value("ton/lautstaerke"))
 		"ton/umgebung":
 			audio.set_volume(value, GameAudio.AMBIENCE_BUS)
+		"ton/draussen":
+			audio.set_volume(value, GameAudio.OUTSIDE_BUS)
+		"spiel/wetter":
+			if tavern.has_method("set_weather"):
+				tavern.set_weather(value)
+		"spiel/zugluft":
+			if tavern.has_method("set_weather_indoors"):
+				tavern.set_weather_indoors(value)
+		"zugang/blitze":
+			if tavern.has_method("set_lightning"):
+				tavern.set_lightning(value)
 		"ton/effekte":
 			audio.set_volume(value, GameAudio.EFFECTS_BUS)
 		_:
@@ -444,14 +460,26 @@ func _apply(key: String) -> void:
 ## 3D-Auflösung, Hochrechnen und Kantenglättung hängen zusammen: FSR 2 glättet selbst, auch bei 100 %.
 func _apply_resolution(world: Viewport) -> void:
 	var scale: float = settings.value("grafik/skalierung")
-	var temporal: bool = settings.value("grafik/verfahren") == "fsr2"
+	var method: String = settings.value("grafik/verfahren")
+	var temporal: bool = method == "fsr2"
 	if temporal:
 		world.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2
 	else:
-		world.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR if scale < 0.99 else Viewport.SCALING_3D_MODE_BILINEAR
+		world.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR if method == "fsr1" and scale < 0.99 else Viewport.SCALING_3D_MODE_BILINEAR
 	world.scaling_3d_scale = scale
-	world.msaa_3d = Viewport.MSAA_DISABLED if temporal else {0: Viewport.MSAA_DISABLED, 2: Viewport.MSAA_2X, 4: Viewport.MSAA_4X, 8: Viewport.MSAA_8X}[settings.value("grafik/kanten")]
+	world.msaa_3d = Viewport.MSAA_DISABLED if temporal else {0: Viewport.MSAA_DISABLED, 1: Viewport.MSAA_2X, 2: Viewport.MSAA_2X, 4: Viewport.MSAA_4X, 8: Viewport.MSAA_8X}[settings.value("grafik/kanten")]
+	_smooth_over_time()
 	world.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED if temporal else Viewport.SCREEN_SPACE_AA_SMAA
+
+
+## TAA mittelt über mehrere Bilder. Solange Blätter oder Würfel fliegen, würde die Schrift verwischen: Dann pausiert es.
+func _smooth_over_time() -> void:
+	if settings == null or not is_inside_tree():
+		return
+	var wanted: bool = settings.value("grafik/kanten") == 1 and settings.value("grafik/verfahren") != "fsr2" \
+		and state in [State.TITLE, State.MENU, State.DIALOG, State.READING]
+	if get_viewport().use_taa != wanted:
+		get_viewport().use_taa = wanted
 
 
 ## Nie größer als der Bildschirm und wieder in dessen Mitte.
@@ -607,7 +635,7 @@ func _lay_out() -> void:
 
 ## Andenken aus beendeten Büchern.
 func _show_keepsakes() -> void:
-	tavern.set_keepsakes(Keepsakes.owned(achievements, _bundled()), keepsakes.touched)
+	tavern.set_keepsakes(Keepsakes.on_table(achievements, _bundled()), keepsakes.touched)
 
 
 func _point_out(item: String) -> void:
@@ -618,7 +646,7 @@ func _point_out(item: String) -> void:
 
 ## Mit der Tabulatortaste geht es reihum durch die Andenken, die Eingabetaste berührt das gewählte.
 func _choose_keepsake() -> void:
-	var items: Array[String] = Keepsakes.owned(achievements, _bundled())
+	var items: Array[String] = Keepsakes.on_table(achievements, _bundled())
 	if _is_covered() or items.is_empty():
 		return
 	_chosen_item = items[(items.find(_chosen_item) + 1) % items.size()]
@@ -628,7 +656,7 @@ func _choose_keepsake() -> void:
 
 func _touch(item: String) -> void:
 	speaker.announce(Keepsakes.find(item)["title"] + ". " + Keepsakes.find(item)["text"], Narration.keepsake(item))
-	if achievements.earned.has(Keepsakes.ACHIEVEMENT) or Keepsakes.owned(achievements, _bundled()).size() < Keepsakes.ORDER.size():
+	if achievements.earned.has(Keepsakes.ACHIEVEMENT) or Keepsakes.on_table(achievements, _bundled()).size() < Keepsakes.ORDER.size():
 		audio.play("click")
 		return
 	audio.play("ink" if keepsakes.touch(item) else "whisper")
@@ -654,7 +682,7 @@ func _wake_secret_book() -> void:
 ## Spuren des Endes, das dieses Buch zuletzt genommen hat.
 func _show_traces(index: int) -> void:
 	var story: Story = _table()[index]
-	var traces: String = story.aftermath_of(_ended[story.id]) if _ended.has(story.id) and story.pages.has(_ended[story.id]) else ""
+	var traces: String = Keepsakes.traces(story, _ended[story.id], Keepsakes.on_table(achievements, _bundled())) if _ended.has(story.id) and story.pages.has(_ended[story.id]) else ""
 	if traces != "" and tavern.has_method("set_aftermath"):
 		tavern.set_aftermath(index, traces)
 
@@ -1245,6 +1273,8 @@ func _load_books() -> void:
 		tavern = (load(TAVERN_SCENE) as PackedScene).instantiate() as Node3D
 	add_child(tavern)
 	tavern.sfx.connect(func(sound: String) -> void: audio.play(sound))
+	if tavern.has_signal("outside"):
+		tavern.outside.connect(audio.set_outside)
 	# Nach der Kamerafahrt liegt unter dem ruhenden Zeiger vielleicht ein Buch
 	tavern.arrived.connect(func() -> void:
 		if state == State.MENU:

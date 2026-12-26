@@ -610,3 +610,36 @@ func test_picture_import() -> void:
 	picks = [dir.path_join("kein.png")]
 	await _click(_field("picture_own"))
 	ok(_book() != null and editor.toast_text().contains("kein lesbares"), "verständliche Meldung")
+
+
+func test_thick_book_is_checked_in_steps() -> void:
+	var pages: Dictionary = {}
+	for number: int in range(1, 91):
+		pages[str(number)] = {"title": "Seite %d" % number, "text": "Weiter."}
+		if number < 90:
+			pages[str(number)]["choices"] = [{"text": "Weiter", "to": str(number + 1)}]
+	pages["90"]["ending"] = "victory"
+	pages["7"]["choices"].append({"text": "", "to": "8"})
+	DirAccess.make_dir_recursive_absolute(editor.store.folder("dick"))
+	FileAccess.open(editor.store.book_path("dick"), FileAccess.WRITE).store_string(
+		JSON.stringify({"id": "dick", "title": "Dick", "start": "1", "hero": {"hp": 10}, "pages": pages}))
+	editor.edit_book("dick")
+	await _frames()
+	var kept: Button = _book().page_buttons["5"]
+	await _click(kept)
+	eq([_book().page_id, _book().page_buttons["5"] == kept, kept.button_pressed], ["5", true, true], "Liste bleibt beim Blättern stehen")
+	eq(_book().draft.unmeasured().size(), 90, "noch nichts geprüft")
+	_book().show_problems()
+	eq(_book().fields.has("problem0"), false, "Prüfung läuft noch")
+	_book().show_page("6")
+	await _frames(5)
+	ok(_book().fields.has("title") and not _book().fields.has("problem0"), "Weggehen bricht die Prüfung ab")
+	_book().show_problems()
+	for _index: int in 300:
+		if _book().fields.has("problem0"):
+			break
+		await tree.process_frame
+	ok(_book().fields.has("problem0"), "Ergebnis erscheint")
+	eq(_book().draft.unmeasured(), [] as Array[String], "alles geprüft")
+	_book().draft.put(_book().draft.pages()["9"], "text", "Neu.")
+	eq(_book().draft.unmeasured(), ["9"] as Array[String], "nur die geänderte Seite noch einmal")

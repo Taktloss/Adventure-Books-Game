@@ -55,7 +55,9 @@ func walked(story: Story, from: String, to: String) -> bool:
 ## Seiten, von denen man auf gelesenen Seiten schon weiß: {Seite: [von …]}. Verborgene Wahlen verrät die Karte nicht.
 func rumours(story: Story) -> Dictionary:
 	var out: Dictionary = {}
-	var known: Array[String] = seen(story)
+	var known: Dictionary = {}
+	for page: String in seen(story):
+		known[page] = true
 	for page: String in known:
 		for choice: Dictionary in story.page(page)["choices"]:
 			if choice["phantom"] or choice["requires"].has("sanity_max"):
@@ -66,13 +68,30 @@ func rumours(story: Story) -> Dictionary:
 	return out
 
 
+## Gegangene Wege zwischen Seiten, die es im Buch noch gibt: [von, nach].
+func trails(story: Story) -> Array[PackedStringArray]:
+	var out: Array[PackedStringArray] = []
+	for way: String in books.get(story.id, {"ways": []})["ways"]:
+		var ends: PackedStringArray = way.split(">")
+		if ends.size() == 2 and story.has_page(ends[0]) and story.has_page(ends[1]):
+			out.append(ends)
+	return out
+
+
 ## Seite -> Ort in 0..1, von links (Anfang) nach rechts. Hängt nur vom Buch ab, damit die Karte nie umspringt.
 static func layout(story: Story) -> Dictionary:
+	return arrange(story)["places"]
+
+
+## {places: siehe layout(), columns: Zahl der Spalten}.
+static func arrange(story: Story) -> Dictionary:
 	var depth: Dictionary = {story.start: 0}
 	var parents: Dictionary = {}
 	var queue: Array[String] = [story.start]
-	while not queue.is_empty():
-		var page: String = queue.pop_front()
+	var next: int = 0
+	while next < queue.size():
+		var page: String = queue[next]
+		next += 1
 		for to: String in story.targets(page):
 			if not story.has_page(to):
 				continue
@@ -84,10 +103,14 @@ static func layout(story: Story) -> Dictionary:
 	for page: String in story.pages: # Tod und Wahnsinn, zu denen kein Weg führt
 		if not depth.has(page):
 			depth[page] = last
+	var levels: Array[Array] = []
+	for level: int in last + 1:
+		levels.append([])
+	for page: String in story.pages:
+		levels[depth[page]].append(page)
 	var columns: Array[Array] = []
 	var height: Dictionary = {} # Seite -> Höhe 0..1
-	for level: int in last + 1:
-		var row: Array = story.pages.keys().filter(func(page: String) -> bool: return depth[page] == level)
+	for row: Array in levels:
 		var wish: Dictionary = {}
 		for index: int in row.size():
 			var above: Array = parents.get(row[index], []).filter(func(page: String) -> bool: return height.has(page))
@@ -112,7 +135,7 @@ static func layout(story: Story) -> Dictionary:
 			var shift: float = (0.10 if index % 2 == 0 else -0.10) / maxf(columns[index].size(), 2.0) # benachbarte Spalten versetzt
 			out[page] = Vector2((index + 0.5) / columns.size() + wobble.x * 0.22 / columns.size(),
 				clampf(height[page] + shift + wobble.y * 0.04, 0.04, 0.96))
-	return out
+	return {"places": out, "columns": columns.size()}
 
 
 static func _targets(choice: Dictionary) -> Array[String]:

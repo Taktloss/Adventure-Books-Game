@@ -5,6 +5,8 @@ extends VBoxContainer
 
 const Widgets: GDScript = preload("res://scripts/ui/book_editor_widgets.gd")
 const SAVE_AFTER: float = 1.0
+## Bis zu so viele neue Seiten prüft „Prüfen“ in einem Zug.
+const SHORT_CHECK: int = 60
 const MAX_ATTRIBUTES: int = 4
 const EMBLEMS: Array = [["dragon", "Drache"], ["star", "Sternenturm"], ["skull", "Totenkopf"], ["deep", "Tiefe"], ["flesh", "Fratze"]]
 const MOODS: Array = [["", "Ruhig"], ["deep", "Unheimliche Tiefe"], ["flesh", "Schauriges Kloster"]]
@@ -38,6 +40,10 @@ var _dirty: bool = false
 ## Laufen nach jeder Änderung, damit Warnungen und Zähler stimmen, ohne das Formular neu aufzubauen.
 var _live: Array[Callable] = []
 var _effects: BookEditorEffects
+## Beschriftungen, wie sie gerade in der Seitenliste stehen.
+var _labels: PackedStringArray = []
+## Zählt, wie oft die rechte Seite neu entstand: Eine laufende Prüfung merkt daran, dass sie überholt ist.
+var _forms: int = 0
 
 
 func _init(editor: BookEditor, book: BookDraft, first_page: String = "") -> void:
@@ -145,6 +151,7 @@ func tell(message: String) -> void:
 
 
 func _clear_form() -> void:
+	_forms += 1
 	_live.clear()
 	fields.clear()
 	Widgets.clear(_form)
@@ -167,10 +174,22 @@ func _rebuild(keep_scroll: bool = true) -> void:
 				_pages_scroll.ensure_control_visible(page_buttons[page_id])
 
 
+## Baut die Liste nur neu, wenn sich Seiten oder Titel geändert haben: Bei dicken Büchern sind das Tausende Knöpfe.
 func _list_pages() -> void:
+	var ids: Array[String] = draft.page_ids()
+	var labels: PackedStringArray = []
+	for other: String in ids:
+		labels.append(draft.page_label(other))
+	if labels == _labels and page_buttons.size() == ids.size():
+		for other: String in ids:
+			page_buttons[other].set_pressed_no_signal(other == page_id)
+		book_button.set_pressed_no_signal(page_id == "")
+		remove_button.disabled = page_id == ""
+		return
+	_labels = labels
 	Widgets.clear(_pages)
 	page_buttons.clear()
-	for other: String in draft.page_ids():
+	for other: String in ids:
 		var button: Button = _entry(draft.page_label(other), show_page.bind(other))
 		button.set_pressed_no_signal(other == page_id)
 		page_buttons[other] = button
@@ -537,9 +556,34 @@ func _build_rare_hint(into: Control, part: Dictionary) -> void:
 
 #region Prüfen und Spielen
 
+## Setzt bei dicken Büchern die Seiten vorab in kleinen Portionen, damit nichts einfriert. false = inzwischen überholt.
+func _measure_pages() -> bool:
+	var ids: Array[String] = draft.unmeasured()
+	if ids.size() <= SHORT_CHECK or not is_inside_tree():
+		return true
+	_clear_form()
+	var form: int = _forms
+	var line: Label = Widgets.text("", 26)
+	_form.add_child(Widgets.heading("Prüfung"))
+	_form.add_child(line)
+	var story: Story = draft.story()
+	var since: int = 0
+	for index: int in ids.size():
+		if Time.get_ticks_msec() - since > 30:
+			line.text = "Prüfe Seite %d von %d …" % [index + 1, ids.size()]
+			await get_tree().process_frame
+			if not is_inside_tree() or form != _forms:
+				return false
+			since = Time.get_ticks_msec()
+		draft.measure(story, ids[index])
+	return true
+
+
 ## Zeigt alle Auffälligkeiten; ein Klick springt zur Seite.
 func show_problems() -> void:
 	save()
+	if not await _measure_pages():
+		return
 	var problems: Array[Dictionary] = draft.problems()
 	_clear_form()
 	_form.add_child(Widgets.heading("Prüfung"))

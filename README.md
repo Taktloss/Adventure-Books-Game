@@ -43,9 +43,10 @@ Am Anfang ist nur das erste Buch offen, jedes Ende in einem Buch öffnet das nä
 - **Lebendige Seiten:** Bilder bewegen sich, Sätze verändern sich beim Lesen, und am Rand kritzelt jemand mit.
 - **Bücher mit Gedächtnis:** Beim zweiten Durchgang wissen sie noch, wie es beim ersten ausging.
 - **Vorgelesen:** Eine Erzählerin oder ein Erzähler liest alle Bücher vor. Die Stimmen stammen von einer KI.
-- **Dein eigener Held:** Name, Porträt und eine Gabe, dazu Andenken, Narben und Ehrenzeichen aus allen Büchern.
+- **Dein eigener Held:** Name, eines von zwölf Porträts und eine Gabe, dazu Andenken, Narben und Ehrenzeichen aus allen Büchern.
 - **Karte deiner Wege:** Zu jedem Buch zeichnet sich beim Lesen eine Karte. Was du noch nicht kennst, bleibt ein Fragezeichen.
 - **Spieleabend:** Zwei bis sechs Leute an einem Bildschirm stimmen ab und würfeln reihum.
+- **Wetter und Nebel:** Vor dem Fenster wechseln Mond, Regen, Gewitter und Schnee, und langsam zieht Nebel über den Tisch.
 - **Klangkulisse:** Kamin, Regen, Brandung oder Gruft, leise und passend zur Seite.
 - **Eine Taverne, die sich erinnert:** Beendete Bücher lassen etwas auf dem Tisch zurück. Schau genau hin.
 - **Buchwerkstatt:** Schreib eigene Bücher ohne Programmieren und verschick sie als `.abook`-Datei.
@@ -59,7 +60,7 @@ Am Anfang ist nur das erste Buch offen, jedes Ende in einem Buch öffnet das nä
 3. Ein Buch anklicken.
 
 Du brauchst eine Grafikkarte mit Vulkan, unter Windows geht auch Direct3D 12. Wenn es ruckelt, hilft eine niedrigere
-Grafikstufe in den Einstellungen.
+Grafikstufe in den Einstellungen. Wenn feine Kanten flimmern, stell die Kantenglättung auf *TAA*.
 
 | Eingabe | Wirkung |
 |---|---|

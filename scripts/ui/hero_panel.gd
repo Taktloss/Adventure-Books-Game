@@ -12,6 +12,7 @@ var gift_buttons: Array[Button] = []
 
 var _hero: Hero
 var _portrait: TextureRect = TextureRect.new()
+var _portrait_title: Label
 var _gift_text: Label
 var _rank: Label
 var _list: VBoxContainer = VBoxContainer.new()
@@ -49,7 +50,7 @@ func _init() -> void:
 func open(hero: Hero, endings: int, keepsakes: Array[String], marks: Array[Dictionary]) -> void:
 	_hero = hero
 	name_edit.text = hero.name
-	_portrait.texture = Hero.portrait_texture(hero.portrait)
+	_show_portrait()
 	_show_gift()
 	_rank.text = "%s · %d %s" % [Hero.rank(endings), endings, "Ende" if endings == 1 else "Enden"]
 	for child: Node in _list.get_children():
@@ -79,7 +80,7 @@ func close() -> void:
 
 
 func text() -> String:
-	var parts: PackedStringArray = ["Dein Held.", name_edit.text, _rank.text]
+	var parts: PackedStringArray = ["Dein Held.", name_edit.text, _portrait_title.text, _rank.text]
 	for child: Node in _list.get_children():
 		parts.append((child as Label).text)
 	return "\n".join(parts)
@@ -87,7 +88,12 @@ func text() -> String:
 
 func _turn_portrait(direction: int) -> void:
 	_hero.portrait = posmod(_hero.portrait + direction, Hero.PORTRAITS.size())
+	_show_portrait()
+
+
+func _show_portrait() -> void:
 	_portrait.texture = Hero.portrait_texture(_hero.portrait)
+	_portrait_title.text = Hero.portrait_title(_hero.portrait)
 
 
 func _show_gift() -> void:
@@ -100,7 +106,7 @@ func _show_gift() -> void:
 func _build_person(parent: HBoxContainer) -> void:
 	var column: VBoxContainer = VBoxContainer.new()
 	column.custom_minimum_size.x = 540
-	column.add_theme_constant_override("separation", 14)
+	column.add_theme_constant_override("separation", 8)
 	parent.add_child(column)
 	column.add_child(_label("Dein Held", PageStyle.TITLE_BOLD, 50, PageStyle.RUBRIC))
 	var row: HBoxContainer = HBoxContainer.new()
@@ -109,13 +115,10 @@ func _build_person(parent: HBoxContainer) -> void:
 	column.add_child(row)
 	for direction: int in [-1, 0, 1]:
 		if direction == 0:
-			var frame: PanelContainer = PanelContainer.new()
-			frame.add_theme_stylebox_override("panel", UiStyle.box(Color(0.90, 0.82, 0.66), INK, 8))
-			_portrait.custom_minimum_size = Vector2(270, 270)
+			_portrait.custom_minimum_size = Vector2(290, 290)
 			_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			_portrait.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-			frame.add_child(_portrait)
-			row.add_child(frame)
+			row.add_child(_portrait)
 			continue
 		var arrow: Button = UiStyle.button("‹" if direction < 0 else "›", 40)
 		arrow.focus_mode = Control.FOCUS_ALL
@@ -124,6 +127,9 @@ func _build_person(parent: HBoxContainer) -> void:
 		arrow.tooltip_text = "Anderes Porträt"
 		arrow.pressed.connect(_turn_portrait.bind(direction))
 		row.add_child(arrow)
+	_portrait_title = _label("", PageStyle.SMALL, 25, INK)
+	_portrait_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	column.add_child(_portrait_title)
 	name_edit.placeholder_text = "Name"
 	name_edit.max_length = Hero.MAX_NAME
 	name_edit.alignment = HORIZONTAL_ALIGNMENT_CENTER

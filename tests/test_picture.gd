@@ -126,3 +126,12 @@ func test_pixels() -> void:
 		for spot: Vector2 in [Vector2(0.5, 0.5), Vector2(0.003, 0.3), Vector2(0.997, 0.3), Vector2(0.3, 0.004), Vector2(0.3, 0.996)]:
 			var alpha: float = image.get_pixelv(Vector2i(area.position + area.size * spot)).a * 255.0
 			ok(absf(alpha - entry[1]) < 3.0, "Bild %s an %s: %s" % [entry[0], spot, alpha])
+
+
+## Ohne Mipmaps flimmert eine Textur im Raum, sobald sich die Kamera bewegt.
+func test_room_textures_have_mipmaps() -> void:
+	for file: String in DirAccess.get_files_at("res://assets/textures"):
+		var config: ConfigFile = ConfigFile.new()
+		if file.ends_with(".import") and config.load("res://assets/textures/" + file) == OK and config.get_value("remap", "importer", "") == "texture" \
+				and config.has_section_key("params", "mipmaps/generate"):
+			eq(config.get_value("params", "mipmaps/generate"), true, file)

@@ -12,7 +12,8 @@ signal settings_pressed
 signal quit_pressed
 
 const EMBLEM: Texture2D = preload("res://assets/title/emblem.png")
-const EMBLEM_WIDTH: float = 500.0
+const EMBLEM_WIDTH: float = 400.0
+const EMBLEM_LIFT: int = 120 ## Abstand nach unten; darüber bleibt das Fenster frei
 const MARGIN: int = 56
 const FADE_SECONDS: float = 0.7
 
@@ -55,8 +56,12 @@ func _init() -> void:
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_content.add_child(row)
 	var emblem: Control = _emblem()
-	emblem.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	row.add_child(emblem)
+	var low: MarginContainer = MarginContainer.new()
+	low.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	low.size_flags_vertical = Control.SIZE_SHRINK_END
+	low.add_theme_constant_override("margin_bottom", EMBLEM_LIFT)
+	low.add_child(emblem)
+	row.add_child(low)
 	var gap: Control = Control.new()
 	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL

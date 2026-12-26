@@ -76,3 +76,45 @@ func test_panel() -> void:
 	eq(panel.visible, false, "zu")
 	panel.queue_free()
 	await tree.process_frame
+
+
+## Künstliches Buch: ein langer Weg mit weiten Sprüngen.
+func _thick(pages: int) -> Story:
+	var all: Dictionary = {}
+	for number: int in range(1, pages + 1):
+		var page: Dictionary = {"title": "Seite %d" % number, "text": "Weiter."}
+		if number == pages:
+			page["ending"] = "victory"
+		else:
+			page["choices"] = [{"text": "Weiter", "to": str(number + 1)}, {"text": "Sprung", "to": str(mini(number * 2, pages))}]
+		all[str(number)] = page
+	return Story.from_data({"id": "dick", "title": "Dick", "start": "1", "pages": all})
+
+
+func test_thick_book() -> void:
+	var story: Story = _thick(1500)
+	var map: WayMap = WayMap.new(dir, SaveManager.new(dir))
+	var read: Array = story.pages.keys()
+	var ways: Array = []
+	for number: int in range(1, read.size()):
+		ways.append("%d>%d" % [number, number + 1])
+	map.books = {"dick": {"pages": read, "ways": ways + ["1>gibtesnicht"]}}
+	eq(map.trails(story).size(), ways.size(), "nur Wege zwischen vorhandenen Seiten")
+	var panel: WayMapPanel = WayMapPanel.new()
+	tree.root.add_child(panel)
+	var since: int = Time.get_ticks_msec()
+	panel.open(story, map, "1500", 1)
+	await tree.process_frame
+	await tree.process_frame
+	ok(Time.get_ticks_msec() - since < 1500, "Karte ist schnell da (%d ms)" % (Time.get_ticks_msec() - since))
+	eq(panel.is_wide(), true, "breiter als ein Blatt")
+	ok(panel._is_in_view("1500"), "öffnet sich dort, wo man ist")
+	panel.scroll_by(-1e9)
+	ok(panel._is_in_view("1") and not panel._is_in_view("1500"), "lässt sich zum Anfang schieben")
+	ok(panel.text().length() < 2000, "Vorlesen zählt nicht alle Seiten auf")
+	panel.free()
+
+
+func test_our_books_fit_on_one_sheet() -> void:
+	for story: Story in _stories():
+		ok(WayMap.arrange(story)["columns"] <= WayMapPanel.FITTING, story.id)

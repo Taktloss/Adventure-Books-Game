@@ -95,8 +95,11 @@ func _open_dialog() -> void:
 	await _unlock()
 
 
+## Die Sperre zählt echte Zeit; ein Timer liefe nach einem langen Bild zu früh ab.
 func _unlock() -> void:
-	await tree.create_timer(0.1).timeout
+	await tree.process_frame
+	while Time.get_ticks_msec() < main._dialog_unlocks_at:
+		await tree.process_frame
 
 
 ## Legt einen Spielstand auf Seite 2 an und kehrt zum Tisch zurück.
@@ -897,6 +900,8 @@ func test_upscaling_modes() -> void:
 	var world: Viewport = main.get_viewport()
 	var before: Array = [world.scaling_3d_mode, world.scaling_3d_scale, world.msaa_3d, world.screen_space_aa]
 	main.settings.set_value("grafik/skalierung", 0.65)
+	eq(world.scaling_3d_mode, Viewport.SCALING_3D_MODE_BILINEAR, "ab Werk ohne FSR")
+	main.settings.set_value("grafik/verfahren", "fsr1")
 	eq(world.scaling_3d_mode, Viewport.SCALING_3D_MODE_FSR, "unter 100 % FSR 1")
 	main.settings.set_value("grafik/verfahren", "fsr2")
 	eq(world.scaling_3d_mode, Viewport.SCALING_3D_MODE_FSR2, "FSR 2")
@@ -908,10 +913,52 @@ func test_upscaling_modes() -> void:
 	main.settings.set_value("grafik/verfahren", "fsr1")
 	eq(world.scaling_3d_mode, Viewport.SCALING_3D_MODE_BILINEAR, "100 % ohne FSR 2 = unverändert")
 	eq(world.msaa_3d, Viewport.MSAA_8X, "Kantenglättung kehrt zurück")
+	main.settings.set_value("grafik/verfahren", "fsr2")
+	main.settings.set_value("grafik/verfahren", "aus")
+	for scale: float in [1.0, 0.65]:
+		main.settings.set_value("grafik/skalierung", scale)
+		eq(world.scaling_3d_mode, Viewport.SCALING_3D_MODE_BILINEAR, "Aus ist aus, bei %.2f" % scale)
+	eq(world.msaa_3d, Viewport.MSAA_8X, "Kantenglättung bleibt ohne FSR")
+	main.settings.set_value("grafik/kanten", 1)
+	eq([world.use_taa, world.msaa_3d], [true, Viewport.MSAA_2X], "TAA mit etwas MSAA")
+	var now: int = main.state
+	main.state = main.State.TURNING
+	eq(world.use_taa, false, "beim Umblättern pausiert TAA")
+	main.state = now
+	eq(world.use_taa, true, "danach läuft es weiter")
+	main.settings.set_value("grafik/verfahren", "fsr2")
+	eq(world.use_taa, false, "nicht doppelt mit FSR 2")
+	main.settings.set_value("grafik/verfahren", "aus")
+	main.settings.set_value("grafik/kanten", 4)
+	eq(world.use_taa, false, "MSAA schaltet TAA wieder ab")
 	world.scaling_3d_mode = before[0]
 	world.scaling_3d_scale = before[1]
 	world.msaa_3d = before[2]
 	world.screen_space_aa = before[3]
+
+
+func test_settings_do_not_jump() -> void:
+	main.settings_menu.open()
+	var first: Rect2
+	for section: String in GameSettings.SECTIONS:
+		main.settings_menu.show_section(section)
+		await _frames()
+		var panel: Rect2 = main.settings_menu._panel.get_global_rect()
+		if section == GameSettings.SECTIONS.keys()[0]:
+			first = panel
+		eq(panel, first, "gleiche Größe auf jeder Seite: " + section)
+		for key: String in main.settings_menu.rows:
+			(main.settings_menu.rows[key]["row"] as Control).grab_focus()
+			await _frames()
+			eq(main.settings_menu._hint.get_line_count(), 1, "eine Zeile: " + key)
+			eq(main.settings_menu._panel.get_global_rect(), panel, "Menü bleibt stehen: " + key)
+	main.settings_menu.close()
+
+
+## Zwei Bilder, dann steht die Anordnung der Bedienelemente.
+func _frames() -> void:
+	for i: int in 2:
+		await tree.process_frame
 
 
 func test_title_with_keys() -> void:
@@ -1127,3 +1174,14 @@ func test_party_reads() -> void:
 	_key(KEY_ESCAPE)
 	await _idle()
 	ok(not "stimmt ab" in main.overlay.caption_text(), "am Tisch kein Schild der Runde")
+
+
+func test_table_fog() -> void:
+	var down: Array = TableFog.wind(Vector3(0, 0.3, 0), Vector3(0, 0.1, 0), 0.1, 0.6, 1.0)
+	ok(down[0].w > 0.0, "was sich senkt, drückt den Nebel weg")
+	ok(TableFog.wind(Vector3(0, 0.1, 0), Vector3(0, 0.3, 0), 0.1, 0.6, 1.0)[0].w < 0.0, "was sich hebt, saugt ihn an")
+	var along: Array = TableFog.wind(Vector3.ZERO, Vector3(0.1, 0, 0), 0.1, 0.6, 1.0)
+	ok(along[1].x > 0.0 and is_zero_approx(along[1].y), "waagerecht nimmt es ihn mit")
+	var high: Array = TableFog.wind(Vector3(0, 2, 0), Vector3(0.1, 2, 0), 0.1, 0.6, 1.0)
+	ok(high[1].length() < along[1].length() * 0.1, "hoch über dem Tisch bleibt er ruhig")
+	ok(TableFog.wind(Vector3.ZERO, Vector3(9, 0, 9), 0.0, 0.6, 1.0)[1].length() < 3.0, "ein Sprung wird kein Sturm")

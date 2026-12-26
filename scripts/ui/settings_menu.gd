@@ -5,7 +5,7 @@ extends CanvasLayer
 
 signal closed
 
-const PANEL_SIZE: Vector2 = Vector2(1080, 780)
+const PANEL_SIZE: Vector2 = Vector2(1080, 846) ## reicht für die längste Seite, damit das Menü beim Wechsel nicht springt
 
 var tabs: Dictionary = {}
 ## Einstellung -> {row, value: Label, slider: HSlider oder null, back, forward: Button oder null}.
@@ -16,7 +16,8 @@ var reset_button: Button
 var _settings: GameSettings
 var _section: String = ""
 var _list: VBoxContainer = VBoxContainer.new()
-var _hint: Label
+var _panel: PanelContainer = PanelContainer.new()
+var _hint: Label ## immer nur eine Zeile, sonst springt das Menü
 var _problem: String = ""
 
 
@@ -33,13 +34,12 @@ func _init() -> void:
 	var center: CenterContainer = CenterContainer.new()
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.add_child(center)
-	var panel: PanelContainer = PanelContainer.new()
-	panel.custom_minimum_size = PANEL_SIZE
-	panel.add_theme_stylebox_override("panel", UiStyle.box(UiStyle.WOOD, Color(UiStyle.GOLD, 0.7), 28))
-	center.add_child(panel)
+	_panel.custom_minimum_size = PANEL_SIZE
+	_panel.add_theme_stylebox_override("panel", UiStyle.box(UiStyle.WOOD, Color(UiStyle.GOLD, 0.7), 28))
+	center.add_child(_panel)
 	var column: VBoxContainer = VBoxContainer.new()
 	column.add_theme_constant_override("separation", 12)
-	panel.add_child(column)
+	_panel.add_child(column)
 	var title: Label = UiStyle.label(PageStyle.TITLE_BOLD, 46, UiStyle.GOLD)
 	title.text = "Einstellungen"
 	column.add_child(title)
@@ -133,7 +133,7 @@ func show_section(section: String) -> void:
 func _add_row(key: String) -> void:
 	var spec: Dictionary = GameSettings.SPECS[key]
 	var row: PanelContainer = PanelContainer.new()
-	row.custom_minimum_size.y = 48
+	row.custom_minimum_size.y = 44
 	row.focus_mode = Control.FOCUS_ALL
 	_highlight(row, false)
 	_list.add_child(row)

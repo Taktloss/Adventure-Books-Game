@@ -6,7 +6,6 @@ extends Node3D
 const PLACES: Dictionary = {
 	"schuppe": [Vector3(-2.46, 0.0, 0.42), 24.0, 0.20],
 	"klopfer": [Vector3(-2.24, 0.0, -0.66), -14.0, 0.19],
-	"tasse": [Vector3(2.50, 0.0, 0.36), 12.0, 0.23],
 	"brief": [Vector3(2.02, 0.0, -0.66), 74.0, 0.22],
 	"schluessel": [Vector3(-2.42, 0.0, 1.14), 62.0, 0.19],
 }
@@ -121,74 +120,6 @@ func _build_klopfer(parent: Node3D) -> void:
 	knob.radius = 0.027
 	knob.height = 0.046
 	_mesh(knob, iron, n, Vector3(0.0, 0.024, 0.115))
-
-
-func _build_tasse(parent: Node3D) -> void:
-	var n := Node3D.new()
-	parent.add_child(n)
-	n.scale = Vector3.ONE * 1.4
-	# Umriss von außen unten über den Rand nach innen: (Radius, Höhe)
-	var outline: Array[Vector2] = [Vector2(0.0, 0.004), Vector2(0.060, 0.0), Vector2(0.066, 0.006), Vector2(0.064, 0.014), Vector2(0.086, 0.040),
-			Vector2(0.100, 0.080), Vector2(0.106, 0.125), Vector2(0.109, 0.160), Vector2(0.107, 0.165), Vector2(0.103, 0.160),
-			Vector2(0.099, 0.120), Vector2(0.092, 0.080), Vector2(0.070, 0.036), Vector2(0.0, 0.028)]
-	const N := 56
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for p in outline:
-		for i in N + 1:
-			var a := TAU * i / N
-			st.add_vertex(Vector3(sin(a) * p.x, p.y, cos(a) * p.x))
-	for j in outline.size() - 1:
-		for i in N:
-			var a := j * (N + 1) + i
-			for k: int in [a, a + N + 1, a + 1, a + 1, a + N + 1, a + N + 2]:
-				st.add_index(k)
-	st.generate_normals()
-	var glaze := StandardMaterial3D.new()
-	glaze.albedo_color = Color(0.80, 0.75, 0.66)
-	glaze.roughness = 0.28
-	glaze.cull_mode = BaseMaterial3D.CULL_DISABLED
-	_mesh(st.commit(), glaze, n)
-	var handle := TorusMesh.new()
-	handle.inner_radius = 0.034
-	handle.outer_radius = 0.054
-	var h := _mesh(handle, glaze, n, Vector3(0.147, 0.092, 0.0))
-	h.rotation.x = PI * 0.5
-	var tea := CylinderMesh.new()
-	tea.top_radius = 0.098
-	tea.bottom_radius = 0.098
-	tea.height = 0.002
-	var liquid := StandardMaterial3D.new()
-	liquid.albedo_color = Color(0.16, 0.055, 0.015)
-	liquid.roughness = 0.06
-	_mesh(tea, liquid, n, Vector3(0.0, 0.126, 0.0))
-	# Siebenzackiger Stern, auf die Wölbung gelegt, dem Betrachter zugewandt
-	var star := SurfaceTool.new()
-	star.begin(Mesh.PRIMITIVE_TRIANGLES)
-	const POINTS := 14
-	for i in POINTS:
-		for corner: Vector2 in [Vector2.ZERO, _star_point(i + 1), _star_point(i)]:
-			star.add_vertex(_on_cup(corner + Vector2(-0.85, 0.092)))
-	star.generate_normals()
-	var blue := StandardMaterial3D.new()
-	blue.albedo_color = Color(0.05, 0.20, 0.75)
-	blue.emission_enabled = true
-	blue.emission = Color(0.01, 0.04, 0.16)
-	blue.roughness = 0.25
-	blue.cull_mode = BaseMaterial3D.CULL_DISABLED
-	_mesh(star.commit(), blue, n)
-
-
-static func _star_point(i: int) -> Vector2:
-	var a := TAU * i / 14.0
-	var r := 0.052 if i % 2 == 0 else 0.022
-	return Vector2(sin(a) * r / 0.1, cos(a) * r)
-
-
-## x = Winkel, y = Höhe
-static func _on_cup(p: Vector2) -> Vector3:
-	var r := (lerpf(0.086, 0.100, (p.y - 0.040) / 0.040) if p.y < 0.080 else lerpf(0.100, 0.106, (p.y - 0.080) / 0.045)) + 0.0015
-	return Vector3(sin(p.x) * r, p.y, cos(p.x) * r)
 
 
 func _build_brief(n: Node3D) -> void:

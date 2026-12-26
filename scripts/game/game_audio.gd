@@ -40,11 +40,20 @@ const PLACES: Dictionary = {
 	"still": {"wind_loop": 0.03},
 }
 
+## Laute aus der Nacht, gedämpft vom Fenster links; die Schleifen dazu steuert das Wetter.
+const OUTSIDE: Array[String] = ["owl", "wolf", "bell", "hoofs", "gust", "thunder_far", "thunder_near"]
+const OUTSIDE_LOOPS: Array[String] = ["rain_loop", "wind_loop", "night_loop"]
+const OUTSIDE_BUS: String = "Draussen"
+## So viel dringt durch, wenn eine Buchseite ihren eigenen Schauplatz hat.
+const OUTSIDE_WHILE_AWAY: float = 0.25
+
 const AMBIENCE_BUS: String = "Umgebung"
 const EFFECTS_BUS: String = "Effekte"
 
 var fade_seconds: float = 2.5
 
+var _outside: Dictionary = {}  ## Schleife -> Spieler
+var _outside_goal: Dictionary = {}
 var _players: Dictionary = {}
 var _loops: Dictionary = {}
 var _tweens: Dictionary = {}
@@ -58,6 +67,7 @@ func _ready() -> void:
 		if AudioServer.get_bus_index(bus) < 0:
 			AudioServer.add_bus()
 			AudioServer.set_bus_name(AudioServer.bus_count - 1, bus)
+	_build_outside()
 	for sound: String in SOUNDS:
 		var stream: AudioStream = _load(sound)
 		if stream != null:
@@ -68,9 +78,7 @@ func _ready() -> void:
 				continue
 			var loop: AudioStreamWAV = _load(sound) as AudioStreamWAV
 			if loop != null:
-				loop.loop_mode = AudioStreamWAV.LOOP_FORWARD
-				loop.loop_begin = 0
-				loop.loop_end = roundi(loop.get_length() * loop.mix_rate)
+				_looped(loop)
 				_loops[sound] = _add_player(loop, AMBIENCE_BUS)
 				_loops[sound].volume_linear = 0.0
 
@@ -80,8 +88,63 @@ func play(sound: String) -> bool:
 		return false
 	var player: AudioStreamPlayer = _players[sound]
 	player.pitch_scale = randf_range(0.94, 1.06)
+	if sound in OUTSIDE:
+		player.volume_linear = _nearness()
 	player.play()
 	return true
+
+
+## Eigene Spur für draußen: dumpf und von links, wo das Fenster ist.
+func _build_outside() -> void:
+	if AudioServer.get_bus_index(OUTSIDE_BUS) < 0:
+		var index: int = AudioServer.bus_count
+		AudioServer.add_bus()
+		AudioServer.set_bus_name(index, OUTSIDE_BUS)
+		AudioServer.set_bus_send(index, AMBIENCE_BUS)
+		var wall: AudioEffectLowPassFilter = AudioEffectLowPassFilter.new()
+		wall.cutoff_hz = 2600.0
+		wall.resonance = 0.3
+		AudioServer.add_bus_effect(index, wall)
+		var side: AudioEffectPanner = AudioEffectPanner.new()
+		side.pan = -0.35
+		AudioServer.add_bus_effect(index, side)
+	for sound: String in OUTSIDE:
+		var stream: AudioStream = _load(sound)
+		if stream != null:
+			_players[sound] = _add_player(stream, OUTSIDE_BUS)
+	for sound: String in OUTSIDE_LOOPS:
+		var loop: AudioStreamWAV = _load(sound) as AudioStreamWAV
+		if loop != null:
+			_looped(loop)
+			_outside[sound] = _add_player(loop, OUTSIDE_BUS)
+			_outside[sound].volume_linear = 0.0
+
+
+## Schleife -> Lautstärke; was fehlt, verstummt.
+func set_outside(levels: Dictionary) -> void:
+	_outside_goal = levels
+
+
+func _nearness() -> float:
+	return 1.0 if _mood == "" and _place == "" else OUTSIDE_WHILE_AWAY
+
+
+func _process(delta: float) -> void:
+	for sound: String in _outside:
+		var player: AudioStreamPlayer = _outside[sound]
+		var goal: float = _outside_goal.get(sound, 0.0) * _nearness()
+		var volume: float = move_toward(player.volume_linear, goal, delta * 0.12)
+		if volume > 0.001 and not player.playing:
+			player.play()
+		elif volume <= 0.001 and player.playing:
+			player.stop()
+		player.volume_linear = volume
+
+
+static func _looped(loop: AudioStreamWAV) -> void:
+	loop.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	loop.loop_begin = 0
+	loop.loop_end = roundi(loop.get_length() * loop.mix_rate)
 
 
 func start_ambience() -> bool:
@@ -162,6 +225,7 @@ func stop_all() -> void:
 	for sound: String in _tweens:
 		_tweens[sound].kill()
 	_tweens.clear()
+	_outside_goal = {}
 	for child: Node in get_children():
 		(child as AudioStreamPlayer).stop()
 

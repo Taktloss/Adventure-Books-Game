@@ -7,6 +7,7 @@ extends Node3D
 ## Zeitraffer beendet und das Buch danach zugeklappt.
 
 signal sfx(name: String)
+signal outside(levels: Dictionary) ## Wetter: Schleife -> Lautstaerke
 signal arrived ## die Kamera steht wieder
 
 ## TITLE ist der weite Blick in den Schankraum hinter dem Hauptmenue.
@@ -32,6 +33,7 @@ const MOODS := {
 			"candle": [0.50, Color(0.55, 1.0, 0.45), 0.8], "fire": [0.45, Color(0.70, 1.0, 0.50)], "moon": [1.8, Color(0.50, 0.70, 1.0)],
 			"cone": 34.0, "water": 0.0, "page": ["damp", Color(1.0, 0.97, 0.92)]},
 }
+const FOG_COLOR := Color(0.44, 0.40, 0.37) # Raumlicht auf dem Rauch
 const BRISK := 1.25 ## Zuklappen: Deckel nach 1,1 s, Tisch nach 2,2 s
 const HURRY := 1.9          ## Tempo beim Zuklappen nach einem Abbruch
 
@@ -68,11 +70,14 @@ var _poses: Array[Transform3D] = [Transform3D.IDENTITY, Transform3D.IDENTITY, Tr
 var _fit_size := Vector2.ZERO
 var _clock := 0.0
 var _warmed := false
+var _veiled := false        ## Ladebild steht davor, unveil() deckt nach und nach auf
+var _quick := true          ## das letzte Bild beim Aufdecken ging schnell
 var _mood := 0.0            ## 0 = Tavernenlicht, 1 = "deep"
 var _mood_goal := 0.0
 var _damp := 0.0            ## zuletzt an die Seiten uebergebene Staerke
 var _mood_name := ""
 var _keepsakes := KeepsakeTable.new()
+var _fog := TableFog.new()
 var _dark := 0.0            ## 1 = alle Lichter fast erloschen
 var _after: Dictionary = {} ## Buchindex -> Aftermath
 var _idle := 0.0            ## Ruhe im Menue, fuer die seltene Regung
@@ -84,7 +89,10 @@ var _stir_kind := 0
 func _ready() -> void:
 	_set = TavernSet.new()
 	add_child(_set)
+	_set.weather.heard.connect(func(sound: String) -> void: sfx.emit(sound))
+	_set.weather.shifted.connect(func(levels: Dictionary) -> void: outside.emit(levels))
 	add_child(_keepsakes)
+	add_child(_fog)
 	_camera = Camera3D.new()
 	_camera.fov = FOV
 	_camera.near = 0.08
@@ -119,6 +127,72 @@ func _exit_tree() -> void:
 
 
 # --- Vertrag ---------------------------------------------------------------
+
+## Vor dem Einhaengen in den Baum: Es wird erst gezeichnet, was unveil() freigibt.
+func veil() -> void:
+	_veiled = true
+
+
+## Zeigt die Kulisse Material fuer Material, damit das Uebersetzen der Shader nicht in einem einzigen
+## Bild passiert. progress bekommt Werte von 0 bis 1.
+func unveil(progress: Callable) -> void:
+	var env := _set.environment
+	var effects: Array[String] = []
+	for effect: String in ["glow_enabled", "ssao_enabled", "ssr_enabled", "ssil_enabled", "sdfgi_enabled", "volumetric_fog_enabled"]:
+		if env.get(effect):
+			effects.append(effect)
+			env.set(effect, false)
+	var groups := {} # Shader oder Material -> Teile
+	for node: VisualInstance3D in find_children("*", "VisualInstance3D", true, false):
+		if node is Light3D:
+			continue
+		var key: Variant = _look_of(node)
+		if not groups.has(key):
+			groups[key] = []
+		groups[key].append(node)
+		RenderingServer.instance_set_visible(node.get_instance(), false)
+	var steps := groups.size() + effects.size() + 2
+	var done := 0
+	for flat: bool in [true, false]: # erst Menues und Buchseiten, dann der leere Raum
+		get_viewport().disable_3d = flat
+		done += 1
+		await _timed_frame()
+		progress.call(float(done) / steps)
+	for key: Variant in groups:
+		for node: Variant in groups[key]:
+			if is_instance_valid(node):
+				RenderingServer.instance_set_visible(node.get_instance(), node.is_visible_in_tree())
+		done += 1
+		if not _quick or done % 4 == 0: # vom letzten Mal bekannte Shader gehen zu viert
+			await _timed_frame()
+			progress.call(float(done) / steps)
+	for effect in effects:
+		env.set(effect, true)
+		done += 1
+		await _timed_frame()
+		progress.call(float(done) / steps)
+	_veiled = false
+	for i in 6: # die seltenen Stuecke aus _warm_up
+		await get_tree().process_frame
+
+
+func _timed_frame() -> void:
+	var from := Time.get_ticks_msec()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_quick = Time.get_ticks_msec() - from < 120
+
+
+static func _look_of(node: VisualInstance3D) -> Variant:
+	var mat: Material = null
+	if node is GeometryInstance3D:
+		mat = node.material_override
+	if mat == null and node is MeshInstance3D and node.mesh and node.mesh.get_surface_count() > 0:
+		mat = node.get_active_material(0)
+	if mat is ShaderMaterial:
+		return mat.shader
+	return mat if mat else node.get_class()
+
 
 func setup_books(infos: Array[Dictionary]) -> void:
 	for b in _books:
@@ -159,6 +233,8 @@ func _warm_up() -> void:
 	add_child(warm)
 	warm.position = Vector3(0.0, 0.012, 1.6)
 	_set.warm_mist(true)
+	while _veiled:
+		await get_tree().process_frame
 	for i in 4:
 		await get_tree().process_frame
 	_set.warm_mist(false)
@@ -282,6 +358,7 @@ func shake_sealed(index: int) -> void:
 	if index < 0 or index >= _books.size():
 		return
 	_shake[index] = 1.0
+	_fog.puff(_slots[index] * Book3D.CLOSED_CENTER, 0.75, 0.7)
 	sfx.emit("seal")
 
 
@@ -336,6 +413,7 @@ func open_book(index: int, left: Texture2D, right: Texture2D) -> void:
 		if fan > 0 and t > 1.85 and not emitted[1]:
 			emitted[1] = true
 			sfx.emit("page_turn")
+		_stir_leaf(book, 0, _page_ease(clampf((t - 1.72) / 1.05, 0.0, 1.0)))
 		book.left_share = 0.5 * smoothstep(0.35, 1.0, landed)
 		book.relax = smoothstep(0.1, 1.0, landed)
 		book.self_light = PAGE_GLOW * _light_mix
@@ -461,6 +539,7 @@ func turn_page(left: Texture2D, right: Texture2D, forward: bool, sheets: int) ->
 					sfx.emit("page_turn")
 			var p := _page_ease(u)
 			book.pose_leaf(i, p if forward else 1.0 - p, i, n, 0.95 + 0.06 * (i % 3))
+			_stir_leaf(book, i, p if forward else 1.0 - p)
 		var part := t / (single + gap * (n - 1))
 		var first := clampf(t / single, 0.0, 1.0)
 		var last := clampf((t - (n - 1) * gap) / single, 0.0, 1.0)
@@ -499,6 +578,7 @@ func roll_d20(result: int) -> void:
 	var emitted := [false]
 	await _animate(DieD20.DURATION + 0.55, func(t: float) -> void:
 		_die.pose(clampf(t / DieD20.DURATION, 0.0, 1.0), DIE_POS)
+		_fog.stir(&"die", _die.position, 0.24, 1.3)
 		if t > 0.40 and not emitted[0]:
 			emitted[0] = true
 			sfx.emit("dice_roll")
@@ -553,12 +633,29 @@ func set_motion(tempo: float, sway: bool) -> void:
 	_sway = sway
 
 
-## Schaltet einen Grafikeffekt: licht, spiegelungen, umgebungsschatten, nebel, leuchten, tiefe.
-func set_effect(effect: String, on: bool) -> void:
+## "wechselnd" oder ein Name aus Weather.KINDS.
+func set_weather(kind: String) -> void:
+	_set.weather.choose(kind)
+
+
+## Zugluft, schaukelnde Laterne und Naesse.
+func set_weather_indoors(on: bool) -> void:
+	_set.indoors = on
+
+
+func set_lightning(on: bool) -> void:
+	_set.weather.lightning = on
+
+
+## Schaltet einen Grafikeffekt: licht, spiegelungen, umgebungsschatten, nebel, schwaden, leuchten, tiefe.
+func set_effect(effect: String, value: Variant) -> void:
 	if effect == "tiefe":
-		_attributes.dof_blur_far_enabled = on
+		_attributes.dof_blur_far_enabled = value
+	elif effect == "schwaden":
+		_fog.strength = value
+		_set.set_table_fog(value > 0.0)
 	else:
-		_set.set_effect(effect, on)
+		_set.set_effect(effect, value)
 
 
 func set_brightness(brightness: float) -> void:
@@ -584,11 +681,10 @@ func _process(delta: float) -> void:
 	_grade.set_shader_parameter("amount", 1.0 - _light_mix)
 	_set.read_light.light_energy = 3.8 * _light_mix
 	_set.read_light.visible = _light_mix > 0.001
-	# Im weiten Blick steht die Lesekerze vorn im Bild und muss auch leuchten
-	var candle := maxf(_light_mix, _wide)
-	_set.reading_candle.visible = candle > 0.001
-	_set.reading_candle.base_energy = 0.75 * candle
-	_set.key_light.light_energy = lerpf(8.5, 2.2, _light_mix)
+	# Die Lesekerze steht nur beim Lesen da, sonst bleibt der Tisch vorn frei
+	_set.reading_group.visible = _light_mix > 0.001
+	_set.reading_candle.base_energy = 0.75 * _light_mix
+	_set.key_light.light_energy = lerpf(TavernSet.KEY, 2.2, _light_mix)
 	if _reading and _books[_open].sinks != Vector2.ZERO:
 		_books[_open].sinks = _books[_open].sinks.move_toward(Vector2.ZERO, delta / 0.7)
 		_books[_open].apply_ribbons()
@@ -617,6 +713,41 @@ func _process(delta: float) -> void:
 		if absf(hl - _books[i].highlight) > 0.0005:
 			_books[i].highlight = hl
 			_books[i].apply_pose()
+	_update_fog()
+
+
+## Meldet dem Nebel, was sich ueber dem Tisch bewegt.
+func _update_fog() -> void:
+	_fog.draught = _set.draught
+	var lying := PackedVector4Array()
+	for i in _books.size():
+		var at: Vector3 = _books[i].transform * Book3D.CLOSED_CENTER
+		_fog.stir(StringName("book%d" % i), at, 0.62)
+		if i != _open and lying.size() < TableFog.BOOKS:
+			var big: float = _books[i].transform.basis.get_scale().x
+			lying.append(Vector4(at.x, at.z, 0.52 * big, 0.73 * big))
+	_fog.set_books(lying)
+	if _open >= 0:
+		var book := _books[_open]
+		var swing := PI * book.cover_open
+		_fog.stir(&"cover", book.transform * Vector3(Book3D.HINGE + cos(swing) * 0.8, sin(swing) * 0.8, 0.0), 0.60, 1.2)
+		_fog.set_clear(book.transform.origin, Vector2(1.16, 0.78), smoothstep(0.55, 1.0, _light_mix))
+	else:
+		_fog.set_clear(READ_POS, Vector2(1.16, 0.78), 0.0)
+		if _view == View.MENU: # der Zeiger streicht wie eine Hand durch den Nebel
+			var mouse := get_viewport().get_mouse_position()
+			var from := _camera.project_ray_origin(mouse)
+			var ray := _camera.project_ray_normal(mouse)
+			if ray.y < -0.05 and _view_t >= 1.0:
+				_fog.stir(&"hand", from + ray * ((0.12 - from.y) / ray.y), 0.26, 0.55)
+	var tint: Color = MOODS[_mood_name].ambient if _mood_name else Color.WHITE
+	var look := FOG_COLOR.lerp(tint * 0.45, _mood * _light_mix)
+	_fog.set_look(look * (1.0 - 0.9 * _dark), 1.0 - 0.35 * _wide)
+
+
+## Freie Kante eines Blattes, 0 = rechts, 1 = links.
+func _stir_leaf(book: Book3D, index: int, turn: float) -> void:
+	_fog.stir(StringName("leaf%d" % index), book.transform * Vector3(cos(PI * turn) * 0.95, 0.12 + sin(PI * turn) * 0.7, 0.0), 0.62, 1.1)
 
 
 func _update_mood(delta: float) -> void:

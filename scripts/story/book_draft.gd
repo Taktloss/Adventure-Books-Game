@@ -12,6 +12,8 @@ const SMALL_FONT: int = 34
 var id: String
 var folder: String
 var data: Dictionary
+## Seite -> Ergebnis von measure().
+var _measured: Dictionary = {}
 
 
 func _init(book_id: String, book_folder: String, raw: Dictionary) -> void:
@@ -22,10 +24,10 @@ func _init(book_id: String, book_folder: String, raw: Dictionary) -> void:
 
 ## Leer, wenn sich die Daten bearbeiten lassen, sonst der Grund.
 func blocked_by() -> String:
-	var story: Story = _story()
-	if story == null:
+	var whole: Story = story()
+	if whole == null:
 		return Story.last_error
-	return "Das Buch hat keine Seiten." if story.pages.is_empty() else ""
+	return "Das Buch hat keine Seiten." if whole.pages.is_empty() else ""
 
 
 #region Lesen und Setzen
@@ -326,19 +328,19 @@ const _PLAIN: Array = [
 ]
 
 
-func _story() -> Story:
+func story() -> Story:
 	return Story.from_data(Abook.normalized(data), folder)
 
 
 ## Alles, was auffällt: {text, page ("" = Buchdaten), severe}. severe = so ist das Buch nicht spielbar.
 func problems() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	var story: Story = _story()
-	if story == null:
+	var whole: Story = story()
+	if whole == null:
 		_note(out, Story.last_error, true)
 		return out
-	var errors: PackedStringArray = story.errors()
-	for text: String in story.validate():
+	var errors: PackedStringArray = whole.errors()
+	for text: String in whole.validate():
 		_note(out, text, errors.has(text))
 	var package: String = Abook.check_book(Abook.normalized(data), _files())
 	if package != "" and not errors.has(package):
@@ -362,7 +364,7 @@ func problems() -> Array[Dictionary]:
 				_note(out, "Seite %s: „%s“ wird verlangt, ist aber nirgends zu finden" % [page_id, item], false)
 		_check_effects(out, page_id, page, flags)
 		if errors.is_empty():
-			_check_layout(out, story, page_id)
+			_check_layout(out, whole, page_id)
 	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["severe"] and not b["severe"])
 	return out
 
@@ -406,18 +408,51 @@ func _check_effects(out: Array[Dictionary], page_id: String, page: Dictionary, f
 			_note(out, "Seite %s: Ein Text für den zweiten Durchgang ist noch leer" % page_id, false)
 
 
-## Setzt die Seite zur Probe: für neue Leser, für Verstörte und für jeden Text ab dem zweiten Durchgang.
-static func _check_layout(out: Array[Dictionary], story: Story, page_id: String) -> void:
+## Seiten, die seit der letzten Änderung noch nicht zur Probe gesetzt wurden. Leer, solange das Buch nicht spielbar ist.
+func unmeasured() -> Array[String]:
+	var whole: Story = story()
+	if whole == null or not whole.errors().is_empty():
+		return []
+	return page_ids().filter(func(page_id: String) -> bool:
+		return not _measured.has(page_id) or _measured[page_id]["key"] != _layout_key(whole, page_id))
+
+
+## Alles, wovon der Satz einer Seite abhängt.
+static func _layout_key(whole: Story, page_id: String) -> int:
+	return hash([whole.page(page_id), whole.targets(page_id).map(whole.page_number), whole.page_number(page_id), whole.title, whole.emblem,
+		whole.mood, whole.hero_name, whole.max_hp, whole.max_sanity, whole.mad_at, whole.sanity_name, whole.attributes, whole.items,
+		whole.death_page, whole.madness_page, whole.madness_text])
+
+
+## Setzt die Seite zur Probe, falls sie sich geändert hat: {key, small (Schrift wird klein), full (kein Platz für Notizen)}.
+func measure(whole: Story, page_id: String) -> Dictionary:
+	var key: int = _layout_key(whole, page_id)
+	if not _measured.has(page_id) or _measured[page_id]["key"] != key:
+		_measured[page_id] = _set_page(whole, page_id)
+		_measured[page_id]["key"] = key
+	return _measured[page_id]
+
+
+func _check_layout(out: Array[Dictionary], whole: Story, page_id: String) -> void:
+	var result: Dictionary = measure(whole, page_id)
+	if result["small"]:
+		_note(out, "Seite %s: sehr viel Text, die Schrift wird klein" % page_id, false)
+	if result["full"]:
+		_note(out, "Seite %s: Für die Randnotizen ist kein Platz, kürze sie oder den Text" % page_id, false)
+
+
+## Für neue Leser, für Verstörte und für jeden Text ab dem zweiten Durchgang.
+static func _set_page(whole: Story, page_id: String) -> Dictionary:
 	var memories: Array[Dictionary] = [{}]
-	for key: String in story.page(page_id)["again"]:
+	for key: String in whole.page(page_id)["again"]:
 		memories.append({"runs": 1, "last": key})
 	var small: bool = false
 	var full: bool = false
 	for memory: Dictionary in memories:
-		for sanity: int in ([story.max_sanity] if story.max_sanity == 0 else [story.max_sanity, 1]):
-			var state: GameState = GameState.create(story, memory)
+		for sanity: int in ([whole.max_sanity] if whole.max_sanity == 0 else [whole.max_sanity, 1]):
+			var state: GameState = GameState.create(whole, memory)
 			state.page_id = page_id
-			state.hp = story.max_hp
+			state.hp = whole.max_hp
 			state.sanity = sanity
 			state.entry_sanity = sanity
 			var page: RightPage = RightPage.new()
@@ -425,9 +460,6 @@ static func _check_layout(out: Array[Dictionary], story: Story, page_id: String)
 			small = small or page.font_size < SMALL_FONT
 			full = full or page.note_rects().size() < state.page_notes().size()
 			page.free()
-	if small:
-		_note(out, "Seite %s: sehr viel Text, die Schrift wird klein" % page_id, false)
-	if full:
-		_note(out, "Seite %s: Für die Randnotizen ist kein Platz, kürze sie oder den Text" % page_id, false)
+	return {"small": small, "full": full}
 
 #endregion
