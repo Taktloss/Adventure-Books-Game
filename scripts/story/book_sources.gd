@@ -31,6 +31,9 @@ func _init(user_dir: String = "user://") -> void:
 static func _make(entry: Variant) -> BookSource:
 	if entry is Dictionary and entry.get("type") is String and entry["type"] == FolderSource.TYPE and entry.get("path") is String:
 		return FolderSource.new(entry["path"])
+	if entry is Dictionary and entry.get("type") is String and entry["type"] == WebSource.TYPE and entry.get("address") is String \
+			and not WebSource.locate(entry["address"]).is_empty():
+		return WebSource.new(entry["address"])
 	return null
 
 

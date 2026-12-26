@@ -50,6 +50,8 @@ Am Anfang ist nur das erste Buch offen, jedes Ende in einem Buch öffnet das nä
 - **Klangkulisse:** Kamin, Regen, Brandung oder Gruft, leise und passend zur Seite.
 - **Eine Taverne, die sich erinnert:** Beendete Bücher lassen etwas auf dem Tisch zurück. Schau genau hin.
 - **Buchwerkstatt:** Schreib eigene Bücher ohne Programmieren und verschick sie als `.abook`-Datei.
+- **Neue Bücher:** Trag GitHub-Repos, Webadressen oder Ordner als Quellen ein und hol dir von dort Bücher auf den Tisch.
+- **Updates:** Das Spiel sagt Bescheid, wenn es eine neue Fassung gibt, und tauscht sich auf Klick selbst aus. Abschaltbar.
 - **Barrierefrei:** Lesefenster mit großer Schrift und starkem Kontrast, klare Schriftart, Vorlesen und Tastaturbedienung.
 
 ## Loslegen

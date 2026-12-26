@@ -40,7 +40,7 @@ func _init(editor: BookEditor) -> void:
 		await _editor.import_file()
 		_refresh())
 	right.add_child(import_button)
-	sources_button = Widgets.button("Quellen", _editor.show_sources)
+	sources_button = Widgets.button("Neue Bücher holen", _editor.show_sources)
 	right.add_child(sources_button)
 	var gap: Control = Control.new()
 	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL

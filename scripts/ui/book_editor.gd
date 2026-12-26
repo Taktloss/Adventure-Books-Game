@@ -19,6 +19,8 @@ var store: BookStore
 var sources: BookSources
 ## Aktuelle Ansicht: BookEditorList, BookEditorSources, BookEditorBook, BookEditorCover, BookEditorPicture.
 var view: Control
+## Aus dem Hauptmenü gleich zu den Quellen: Zurück führt dann wieder dorthin.
+var only_sources: bool = false
 
 ## In Tests ersetzbar: func(mode: FileDialog.FileMode, filters, file_name) -> String ("" = abgebrochen).
 var pick: Callable = _pick_with_dialog
@@ -72,8 +74,15 @@ func setup(user_dir: String = "user://", bundled_dirs: Array[String] = ["res://s
 
 
 func open() -> void:
+	only_sources = false
 	show()
 	show_books()
+
+
+func open_sources() -> void:
+	only_sources = true
+	show()
+	show_sources()
 
 
 ## Speichert Offenes und schließt.

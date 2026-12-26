@@ -2,6 +2,7 @@ config_version=5
 
 [application]
 config/name="Adventure Books"
+config/version="1.3"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="godot/app_userdata/Das Abenteuerbuch"
 config/icon="res://assets/title/icon.png"

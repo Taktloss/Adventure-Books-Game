@@ -84,12 +84,33 @@ Unter „Besondere Effekte“ hat jede Seite und Entscheidung verwandelnde Sätz
 verstörte Leser und für den zweiten Durchgang; die Vorlage „Lebendiges Buch“ führt alle vor. „Als zweiter Durchgang“
 probiert ein Buch so aus, als hätte man es schon einmal beendet.
 
-„Weitergeben“ schreibt eine `.abook`-Datei zum Verschicken; „Datei öffnen (.abook)“ liest sie ein. Unter „Quellen“
-lassen sich mehrere Ordner mit `.abook`-Dateien eintragen. Fremde Pakete werden vollständig geprüft, bevor etwas
+„Weitergeben“ schreibt eine `.abook`-Datei zum Verschicken; „Datei öffnen (.abook)“ liest sie ein. Unter „Neue Bücher“ (auch im
+Hauptmenü) lassen sich beliebig viele Quellen eintragen, siehe unten. Fremde Pakete werden vollständig geprüft, bevor etwas
 gespeichert wird (`scripts/story/abook.gd`). Eine neue Art von Quelle ist eine Unterklasse von `BookSource` und ein
 Zweig in `BookSources._make()`.
 
 Eigene Bücher liegen neben den Spielständen in `books/<id>/`.
+
+### Eine Quelle anbieten
+
+Eine Quelle ist ein Ordner, ein öffentliches GitHub-Repo (`github.com/name/repo`, auch `…/tree/main/ordner`), eine Webadresse mit
+Bücherliste oder ein direkter Link auf eine `.abook`-Datei.
+
+- **Am einfachsten:** `.abook`-Dateien in ein öffentliches GitHub-Repo legen. Das Spiel zeigt dann die Dateinamen.
+- **Schöner:** Den Ordner im Spiel als Quelle eintragen und „Bücherliste schreiben“ drücken. Das legt `buecher.json` mit Titeln, Fassungen
+  und Prüfsummen daneben. Alles zusammen hochladen, bei neuen Büchern wiederholen. Mit Liste geht jeder Webspace mit `https`.
+
+`scripts/story/web_source.gd` lädt nur Dateien neben oder unter der Liste. Die Pakete durchlaufen dieselbe Prüfung wie verschickte Bücher.
+
+## Updates
+
+`scripts/game/updater.gd` fragt beim Start des fertigen Spiels (nicht aus dem Projekt heraus) die GitHub-API nach dem neuesten Release. Ist
+`tag_name` neuer als `config/version` in `project.godot`, erscheint „Update“ im Hauptmenü. Der Rest passiert erst auf Klick: laden, Prüfsumme
+vergleichen, nach `aktualisierung/` entpacken, neue Fassung starten; die kopiert sich an den richtigen Platz (`update_installer.gd`) und
+startet das Spiel neu. Klappt der Austausch nicht, bleibt die alte Fassung.
+
+Für ein neues Release deshalb: `config/version` erhöhen, Tag `v<Version>` setzen, die beiden ZIPs unter ihren festen Namen anhängen und den
+Release erst freigeben, wenn beide oben sind. Die Punkte im Begleittext (`- …`) zeigt das Spiel als Neuigkeiten.
 
 ## Version zum Weitergeben
 

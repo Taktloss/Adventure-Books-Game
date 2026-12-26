@@ -57,7 +57,30 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	_run()
+	if UpdateInstaller.wanted():
+		_install_update()
+	else:
+		_run()
+
+
+## Diese Fassung liegt noch im Austauschordner: erst an den richtigen Platz kopieren, dann dort neu starten.
+func _install_update() -> void:
+	_hint.text = "Bitte nicht ausschalten."
+	_line.text = "Das Update wird eingespielt …"
+	var program: String = OS.get_executable_path()
+	var target: String = UpdateInstaller.target_of(program)
+	var installer: UpdateInstaller = UpdateInstaller.new()
+	await get_tree().create_timer(1.0).timeout # das alte Spiel beendet sich gerade
+	var thread: Thread = Thread.new()
+	thread.start(installer.install.bind(program.get_base_dir(), target))
+	while thread.is_alive():
+		progress = installer.progress
+		await get_tree().process_frame
+	var trouble: String = thread.wait_to_finish()
+	if trouble != "":
+		printerr("Update: ", trouble)
+	OS.create_process(target.path_join(program.get_file()), [] if trouble == "" else ["--", UpdateInstaller.FAILED])
+	get_tree().quit()
 
 
 ## Während des Ladens kommt nichts bei den Menüs darunter an.

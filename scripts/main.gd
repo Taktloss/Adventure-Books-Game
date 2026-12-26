@@ -61,6 +61,8 @@ var party: Party
 var hero_panel: HeroPanel = HeroPanel.new()
 var party_panel: PartyPanel = PartyPanel.new()
 var way_panel: WayMapPanel = WayMapPanel.new()
+var updater: Updater = Updater.new()
+var update_panel: UpdatePanel = UpdatePanel.new()
 ## Bücher aus diesem Ordner liegen versiegelt, bis im vorigen ein Ende erreicht ist.
 var unlock_dir: String = "res://stories"
 ## Ordner des geheimen Buches, siehe Keepsakes.
@@ -115,6 +117,9 @@ func _ready() -> void:
 	add_child(way_panel)
 	add_child(hero_panel)
 	add_child(party_panel)
+	add_child(updater)
+	add_child(update_panel)
+	update_panel.setup(updater)
 	add_child(banner)
 	add_child(speaker)
 	add_child(settings_menu)
@@ -131,6 +136,7 @@ func _ready() -> void:
 		_show_title(true)
 	else:
 		title.hide()
+	_look_for_updates()
 
 
 func _notification(what: int) -> void:
@@ -185,6 +191,9 @@ func _press(key: Key) -> void:
 		if key == KEY_ESCAPE:
 			hero_panel.close()
 			party_panel.close()
+	elif update_panel.visible:
+		if key == KEY_ESCAPE:
+			update_panel.close()
 	elif way_panel.visible:
 		if key in [KEY_ESCAPE, KEY_K, KEY_ENTER, KEY_KP_ENTER]:
 			way_panel.close()
@@ -296,7 +305,7 @@ func _refresh_hover() -> void:
 ## Liegt ein Menü über Tisch und Buch?
 func _is_covered() -> bool:
 	return settings_menu.visible or editor.visible or achievements_menu.visible or way_panel.visible \
-		or hero_panel.visible or party_panel.visible
+		or hero_panel.visible or party_panel.visible or update_panel.visible
 
 
 #region Hauptmenü und Einstellungen
@@ -385,6 +394,9 @@ func _apply(key: String) -> void:
 		"spiel/tempo", "spiel/kamera":
 			if tavern.has_method("set_motion"):
 				tavern.set_motion(settings.value("spiel/tempo"), settings.value("spiel/kamera"))
+		"spiel/updates":
+			if value and is_node_ready() and Updater.is_packaged():
+				updater.check()
 		"spiel/alle_buecher":
 			if not is_node_ready():
 				return
@@ -497,6 +509,10 @@ func _connect_menus() -> void:
 	title.achievements_pressed.connect(_open_achievements)
 	title.hero_pressed.connect(_open_hero)
 	title.party_pressed.connect(_open_party)
+	title.update_pressed.connect(_open_update)
+	updater.found.connect(func() -> void: title.show_update(updater.offer["version"]))
+	updater.handed_over.connect(_quit)
+	update_panel.closed.connect(func() -> void: title.show_content(true))
 	hero_panel.closed.connect(_on_hero_closed)
 	party_panel.closed.connect(_on_party_closed)
 	achievements_menu.closed.connect(func() -> void: title.show_content(true))
@@ -507,6 +523,7 @@ func _connect_menus() -> void:
 	title.quit_pressed.connect(_quit)
 	settings_menu.closed.connect(_on_settings_closed)
 	title.editor_pressed.connect(_open_editor)
+	title.sources_pressed.connect(_open_editor.bind(true))
 	editor.books_changed.connect(func() -> void: _books_stale = true)
 	editor.closed.connect(_on_editor_closed)
 	editor.play_requested.connect(_try_out)
@@ -521,12 +538,15 @@ func _connect_menus() -> void:
 
 #region Buchwerkstatt
 
-func _open_editor() -> void:
+func _open_editor(only_sources: bool = false) -> void:
 	if state != State.TITLE or _is_covered():
 		return
 	audio.play("click")
 	title.show_content(false)
-	editor.open()
+	if only_sources:
+		editor.open_sources()
+	else:
+		editor.open()
 
 
 func _on_editor_closed() -> void:
@@ -1035,6 +1055,28 @@ func _on_hero_closed() -> void:
 	title.show_content(true)
 	if not hero.save():
 		overlay.show_toast("Dein Held konnte nicht gespeichert werden.")
+
+
+func _open_update() -> void:
+	if state != State.TITLE or _is_covered():
+		return
+	audio.play("click")
+	title.show_content(false)
+	update_panel.open()
+	speaker.announce(update_panel.text())
+
+
+## Reste des letzten Updates wegräumen, dann nach dem nächsten sehen.
+func _look_for_updates() -> void:
+	if not Updater.is_packaged():
+		return
+	updater.fell_through = OS.get_cmdline_user_args().has(UpdateInstaller.FAILED)
+	for _try: int in 10:
+		if UpdateInstaller.clean(OS.get_executable_path().get_base_dir()):
+			break
+		await get_tree().create_timer(1.0).timeout
+	if settings.value("spiel/updates"):
+		updater.check()
 
 
 func _open_party() -> void:

@@ -965,7 +965,7 @@ func test_title_with_keys() -> void:
 	await _start_at_title()
 	_key(KEY_DOWN)
 	eq(tree.root.gui_get_focus_owner(), main.title.books_button, "erste Taste wählt den ersten Knopf")
-	for _step: int in 5:
+	for _step: int in 6:
 		_key(KEY_DOWN)
 	_key(KEY_ENTER)
 	ok(main.settings_menu.visible, "Einstellungen offen")
@@ -1185,3 +1185,21 @@ func test_table_fog() -> void:
 	var high: Array = TableFog.wind(Vector3(0, 2, 0), Vector3(0.1, 2, 0), 0.1, 0.6, 1.0)
 	ok(high[1].length() < along[1].length() * 0.1, "hoch über dem Tisch bleibt er ruhig")
 	ok(TableFog.wind(Vector3.ZERO, Vector3(9, 0, 9), 0.0, 0.6, 1.0)[1].length() < 3.0, "ein Sprung wird kein Sturm")
+
+
+func test_update_entry() -> void:
+	at_title = true
+	await _stop()
+	await _start(["res://tests/fixtures/gut"])
+	ok(not main.title.update_button.visible, "ohne Neues kein Knopf")
+	main.updater.offer = {"version": "9.1", "url": "", "size": 2000000, "sha256": "", "news": ["Mehr Nebel"] as Array[String]}
+	main.updater.found.emit()
+	ok(main.title.update_button.visible, "Knopf da")
+	main.title.update_button.pressed.emit()
+	ok(main.update_panel.visible and main._is_covered(), "Fenster offen")
+	ok(main.update_panel.text().contains("9.1") and main.update_panel.text().contains("Mehr Nebel"), "sagt, was neu ist")
+	main.update_panel.go_button.pressed.emit()
+	eq(main.updater.step, Updater.Step.FAILED, "aus dem Projekt heraus wird nichts ersetzt")
+	ok(main.update_panel._state.text.contains("unverändert"), "beruhigt")
+	_key(KEY_ESCAPE)
+	ok(not main.update_panel.visible and not main.title.update_button.disabled, "zurück im Menü")

@@ -12,6 +12,12 @@ Bücher von Freunden lesen
   Hauptmenü > Buchwerkstatt > "Datei öffnen (.abook)", dann liegt das Buch auf dem Tisch.
   Eigene Bücher gibst du dort mit "Weitergeben" weiter.
 
+  Unter "Neue Bücher" im Hauptmenü lassen sich GitHub-Repos und Webadressen eintragen, aus denen du Bücher holst.
+
+Updates
+  Beim Start fragt das Spiel bei GitHub nach einer neuen Fassung. Gibt es eine, steht "Update" im Hauptmenü; geladen wird
+  nur, wenn du zustimmst. Spielstände und eigene Bücher bleiben. Abschalten: Einstellungen > Gameplay > "Nach Updates suchen".
+
 Voraussetzungen
   Eine Grafikkarte mit Vulkan (Windows auch Direct3D 12). Läuft es ruckelig:
   Einstellungen > Grafik > Grafikstufe "Niedrig" oder "Mittel".

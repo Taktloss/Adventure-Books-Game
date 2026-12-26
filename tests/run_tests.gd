@@ -3,7 +3,7 @@ extends SceneTree
 ## Ein Test besteht nur, wenn er bis zum Ende läuft und dabei kein Skriptfehler protokolliert wird.
 ## (GDScript bricht bei einem Laufzeitfehler nur die Funktion ab, der Aufrufer merkt davon nichts.)
 
-const SUITES: Array[String] = ["runner", "story", "state", "sanity", "extras", "save", "settings", "page_view", "picture", "audio", "abook", "editor", "main", "speech", "keepsakes", "ways", "hero", "integration"]
+const SUITES: Array[String] = ["runner", "story", "state", "sanity", "extras", "save", "settings", "page_view", "picture", "audio", "abook", "editor", "main", "speech", "keepsakes", "ways", "hero", "update", "sources", "integration"]
 const TIMEOUT_SECONDS: int = 300
 
 

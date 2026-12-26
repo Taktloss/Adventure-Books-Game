@@ -548,6 +548,16 @@ func test_sources_view() -> void:
 	await _answer(0)
 	eq(view.entries.size(), 1, "Quelle entfernt")
 	eq(BookSources.new(dir).sources.size(), 1, "gespeichert")
+	eq(view.entries[0]["books"][id].text, "Noch einmal holen", "steht schon im Regal")
+	view.address_line.text = "quatsch"
+	await _click(view.address_button)
+	ok(editor.toast_text().contains("github.com/name/repo"), "Beispiel statt Rätselraten")
+	eq(view.entries.size(), 1, "nichts eingetragen")
+	editor.open_sources()
+	await _frames()
+	view = editor.view
+	await _click(view.back_button)
+	ok(not editor.visible, "aus dem Hauptmenü geht es dorthin zurück")
 
 
 func test_cover_import() -> void:

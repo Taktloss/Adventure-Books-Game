@@ -2,8 +2,10 @@ class_name TitleMenu
 extends CanvasLayer
 ## Hauptmenü: Emblem und Knöpfe am Rand, dazwischen der freie Blick in die Taverne.
 
+signal update_pressed
 signal continue_pressed
 signal books_pressed
+signal sources_pressed
 signal editor_pressed
 signal hero_pressed
 signal party_pressed
@@ -17,8 +19,10 @@ const EMBLEM_LIFT: int = 120 ## Abstand nach unten; darüber bleibt das Fenster 
 const MARGIN: int = 56
 const FADE_SECONDS: float = 0.7
 
+var update_button: Button
 var continue_button: Button
 var books_button: Button
+var sources_button: Button
 var editor_button: Button
 var hero_button: Button
 var party_button: Button
@@ -70,12 +74,16 @@ func _init() -> void:
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	column.alignment = BoxContainer.ALIGNMENT_CENTER
 	column.custom_minimum_size.x = 340
-	column.add_theme_constant_override("separation", 12)
+	column.add_theme_constant_override("separation", 9)
 	row.add_child(column)
+	update_button = _entry(column, "", update_pressed)
+	update_button.add_theme_color_override("font_color", UiStyle.GOLD)
+	update_button.hide()
 	continue_button = _entry(column, "Weiterlesen", continue_pressed)
 	_continue_title = UiStyle.label(PageStyle.SMALL, 26, UiStyle.CREAM)
 	column.add_child(_continue_title)
 	books_button = _entry(column, "Bücher", books_pressed)
+	sources_button = _entry(column, "Neue Bücher", sources_pressed)
 	hero_button = _entry(column, "Dein Held", hero_pressed)
 	party_button = _entry(column, "Spieleabend", party_pressed)
 	editor_button = _entry(column, "Buchwerkstatt", editor_pressed)
@@ -93,6 +101,12 @@ func open(last_book: String) -> void:
 	show()
 	show_content(true)
 	_fade(1.0)
+
+
+## Es gibt eine neue Fassung.
+func show_update(version: String) -> void:
+	update_button.text = "Update %s" % version
+	update_button.show()
 
 
 func close() -> void:
@@ -127,11 +141,11 @@ func _fade(target: float) -> void:
 
 
 func _buttons() -> Array[Button]:
-	return [continue_button, books_button, hero_button, party_button, editor_button, achievements_button, settings_button, quit_button]
+	return [update_button, continue_button, books_button, sources_button, hero_button, party_button, editor_button, achievements_button, settings_button, quit_button]
 
 
 func _entry(column: VBoxContainer, text: String, pressed: Signal) -> Button:
-	var out: Button = UiStyle.button(text, 38)
+	var out: Button = UiStyle.button(text, 36)
 	out.focus_mode = Control.FOCUS_ALL
 	out.add_theme_font_override("font", PageStyle.TITLE_BOLD)
 	out.pressed.connect(func() -> void: pressed.emit())

@@ -32,6 +32,8 @@ const SPECS: Dictionary = {
 		"hint": "Bei Sturm flackern die Flammen, die Laterne schaukelt, der Nebel zieht schneller, Regen macht nass."},
 	"spiel/alle_buecher": {"label": "Alle Bücher öffnen", "default": false, "options": ON_OFF,
 		"hint": "Öffnet versiegelte Bücher sofort, ohne vorher ein anderes zu beenden."},
+	"spiel/updates": {"label": "Nach Updates suchen", "default": true, "options": ON_OFF,
+		"hint": "Fragt beim Start bei GitHub nach einer neuen Fassung. Geladen wird nur, wenn du zustimmst."},
 	"zugang/lesefenster": {"label": "Lesefenster", "default": false, "options": ON_OFF,
 		"hint": "Zeigt jede Seite groß über dem Buch. Beim Lesen schaltet auch die Taste L um."},
 	"zugang/groesse": {"label": "Schriftgröße", "default": 36, "options": [[28, "Normal"], [36, "Groß"], [46, "Sehr groß"], [60, "Riesig"]],
